@@ -1,0 +1,44 @@
+{
+  "repository": "openai/math",
+  "commit": "fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb",
+  "fetched": "2026-11-29 via the GitHub contents API (raw)",
+  "matches_predecessor_pins": "the four section hashes equal rows/132/explicit_labelling/source/SHA256SUMS and the rows.tsv row 132 pins",
+  "license": "Apache-2.0 (openai/math)",
+  "files": [
+    {
+      "file": "paper.tex",
+      "upstream_path": "preprints/A-superquadratic-separation-between-sensitivity-and-block-sensitivity-September-25-2026/build/paper.tex",
+      "sha256": "680cbf5dff0a7be28cd75a4b2ef69c50f870d490eeeb3761e1961acc78856fb4",
+      "git_blob_sha1": "37e9053df8e02882ca6cad74c8e963366c59ee5f",
+      "lines": 39
+    },
+    {
+      "file": "00-introduction.tex",
+      "upstream_path": "preprints/A-superquadratic-separation-between-sensitivity-and-block-sensitivity-September-25-2026/build/sections/00-introduction.tex",
+      "sha256": "dd01765eb021cada2599f14f75238db34a82057b5496cab91043529406c122ea",
+      "git_blob_sha1": "c0130588575857a7a68e3ff2dcc016dac5026bf4",
+      "lines": 139
+    },
+    {
+      "file": "01-construction.tex",
+      "upstream_path": "preprints/A-superquadratic-separation-between-sensitivity-and-block-sensitivity-September-25-2026/build/sections/01-construction.tex",
+      "sha256": "c6e9dcfc8e7da0509259e94082eb008330ea53012c0e084e659b36d2970193c3",
+      "git_blob_sha1": "de207d277f48fef7956018d61b26038580c0d19a",
+      "lines": 193
+    },
+    {
+      "file": "02-recurrences.tex",
+      "upstream_path": "preprints/A-superquadratic-separation-between-sensitivity-and-block-sensitivity-September-25-2026/build/sections/02-recurrences.tex",
+      "sha256": "ea1e88293d6de95e93062685862eb8dce8056e8a9318a17f5d4ed71e5e54b8cc",
+      "git_blob_sha1": "7bdec637579b49049319b36528c109d0d1e0bdfd",
+      "lines": 149
+    },
+    {
+      "file": "03-separation.tex",
+      "upstream_path": "preprints/A-superquadratic-separation-between-sensitivity-and-block-sensitivity-September-25-2026/build/sections/03-separation.tex",
+      "sha256": "009de287a9b582610a0d984b310ad13e7abc4ccb343a0196bcfb4c623566eeec",
+      "git_blob_sha1": "89127d0c4254479ecc14f0186fc7f7b8ed940767",
+      "lines": 275
+    }
+  ]
+}

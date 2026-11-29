@@ -1,0 +1,26 @@
+[ok] interface anchors: 23 cited ranges contain their quoted text; missing=[]
+[ok] 03:55-56 with t = h+2: t^2 <= 4M for all M in [57, 65536]; largest failure M = 56 < 81
+[ok] dyadic lemma for t (all M >= 128): (2*7+5)^2 = 361 <= 2^9 = 512; 2(2m+5)^2 - (2m+7)^2 = [1, 12, 4] (low first), >= 0
+[ok] label range with r = ceil(sqrt M): h > ceil(sqrt M) exactly for M in [81, 289] (209 values) among 81 <= M <= 65536
+[ok] dyadic lemma for h <= ceil(sqrt M) (all M >= 512): (2*9+2)^2 = 400 < 2^9 = 512; 2(2m+2)^2 - (2m+4)^2 = [-8, 0, 4], >= 0 for m >= 2
+[ok] widened r = max(ceil(sqrt M), h): max(r, t)^2 <= 4M for all 81 <= M <= 65536
+[ok] t = 16 among M >= 81: >= h+2 (literal lem:labelling) exactly for M in [81, 90]; >= h+1 (#T <= t, enough for t S'_0) exactly for M in [81, 127]
+[ok] 03:63-102 comparison induction, eps = 2/3^(d+1): U_l < 2L, V_l <= eps L(3^l-1) for all l <= d, d = 1..30; U_1/L = 11/9, U_2/L = 1003/729
+[ok] instance d=1, M=81: h=14, t=16, r=14 (manuscript r ok: False), eps=16/81, profile S_l,b <= 2L M^(l+b) for all l, s(f) <= 23571, bs(f,0) >= 86100003, bs/s^2 >= 0.1549, n = 3616200126
+[ok] instance d=2, M=729: h=21, t=23, r=27 (manuscript r ok: True), eps=1/27, profile S_l,b <= 2L M^(l+b) for all l, s(f) <= 1829699604, bs(f,0) >= <18-digit integer>, bs/s^2 >= 0.1793, n = <22-digit integer>
+[ok] instance d=3, M=6561: h=27, t=29, r=81 (manuscript r ok: True), eps=1/81, profile S_l,b <= 2L M^(l+b) for all l, s(f) <= <16-digit integer>, bs(f,0) >= <32-digit integer>, bs/s^2 >= 0.2782, n = <38-digit integer>
+[ok] instance d=4, M=59049: h=33, t=35, r=243 (manuscript r ok: True), eps=1/243, profile S_l,b <= 2L M^(l+b) for all l, s(f) <= <25-digit integer>, bs(f,0) >= <49-digit integer>, bs/s^2 >= 0.3860, n = <60-digit integer>
+[ok] instance d=5, M=531441: h=40, t=42, r=729 (manuscript r ok: True), eps=1/729, profile S_l,b <= 2L M^(l+b) for all l, s(f) <= <36-digit integer>, bs(f,0) >= <71-digit integer>, bs/s^2 >= 0.6214, n = <86-digit integer>
+[ok] instance d=6, M=4782969: h=46, t=48, r=2187 (manuscript r ok: True), eps=1/2187, profile S_l,b <= 2L M^(l+b) for all l, s(f) <= <48-digit integer>, bs(f,0) >= <96-digit integer>, bs/s^2 >= 0.9494, n = <117-digit integer>
+[ok] instance d=7, M=43046721: h=52, t=54, r=6561 (manuscript r ok: True), eps=1/6561, profile S_l,b <= 2L M^(l+b) for all l, s(f) <= <63-digit integer>, bs(f,0) >= <125-digit integer>, bs/s^2 >= 1.5526, n = <152-digit integer>
+[ok] instance d=8, M=387420489: h=59, t=61, r=19683 (manuscript r ok: True), eps=1/19683, profile S_l,b <= 2L M^(l+b) for all l, s(f) <= <79-digit integer>, bs(f,0) >= <157-digit integer>, bs/s^2 >= 2.5142, n = <193-digit integer>
+[ok] instance d=9, M=3486784401: h=65, t=67, r=59049 (manuscript r ok: True), eps=1/59049, profile S_l,b <= 2L M^(l+b) for all l, s(f) <= <97-digit integer>, bs(f,0) >= <194-digit integer>, bs/s^2 >= 4.2058, n = <238-digit integer>
+[ok] instance d=10, M=31381059609: h=71, t=73, r=177147 (manuscript r ok: True), eps=1/177147, profile S_l,b <= 2L M^(l+b) for all l, s(f) <= <117-digit integer>, bs(f,0) >= <234-digit integer>, bs/s^2 >= 7.0677, n = <288-digit integer>
+[ok] cyclic M=5 (k=51, h=6): (1, 33, 34, 35, 37, 41, 49) is a bad set of size h+1 = 7; lem:labelling at t = 8 needs every bad set smaller than t
+[ok] explicit toy f (d=1, M=3, r=5, n=2565): f(0)=0, all 171 = M^2 k^d blocks have size 15, lie in [0, n), are disjoint and flip f
+[ok] explicit toy f (d=2, M=3, r=5, n=324900): f(0)=0, all 3249 = M^2 k^d blocks have size 100, lie in [0, n), are disjoint and flip f
+[ok] explicit f (d=1, M=3, r=5, n=2565): filling child (5,3) of row 1's gate 1 -> 5 undoes the row-1 block, filling child (5,1) does not
+[ok] explicit f (d=1, M=81, r=14, n=3616200126): f(0)=0, 16 sampled blocks flip f; filling child (4097,13) of row 1's gate 1 -> 4097 undoes the row-1 block, filling child (4097,12) does not
+[ok] summary hash equals the pinned hash of the independent implementation
+sha256(summary) = 54c3f8b58c4c8089a0f0f7e521c3c005876c8ac661153ae188fc1337f8f9ad82
+RESULT: holds

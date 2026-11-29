@@ -1,0 +1,84 @@
+{
+  "packet": "research/family132_parameter_substitution",
+  "date": "2026-11-29",
+  "python": "3.13.15",
+  "dependencies": "standard library only",
+  "result": "holds",
+  "summary_sha256": "54c3f8b58c4c8089a0f0f7e521c3c005876c8ac661153ae188fc1337f8f9ad82",
+  "summary_hash_agreement": [
+    "check.py",
+    "independent/independent_check.py"
+  ],
+  "output_sha256": "1cd6033cf1ed732bea7b66b0190896f6dc93e87a5fc751f6fc20e1ac818d01b5",
+  "independent_output_sha256": "dc7f7dc1b183e5a287d13fbd24f7109ec0b9ad20cba5f34603ab36266611c540",
+  "normal_and_O_outputs_identical": true,
+  "controls": {
+    "check.py": {
+      "t-16": {
+        "normal": 1,
+        "-O": 1
+      },
+      "r-manuscript": {
+        "normal": 1,
+        "-O": 1
+      },
+      "M-9-pow-d": {
+        "normal": 1,
+        "-O": 1
+      },
+      "eps-3-pow-d": {
+        "normal": 1,
+        "-O": 1
+      },
+      "t-h-plus-1": {
+        "normal": 1,
+        "-O": 1
+      },
+      "anchor-shift": {
+        "normal": 1,
+        "-O": 1
+      }
+    },
+    "independent/independent_check.py": {
+      "t-16": {
+        "normal": 1,
+        "-O": 1
+      },
+      "r-manuscript": {
+        "normal": 1,
+        "-O": 1
+      },
+      "M-9-pow-d": {
+        "normal": 1,
+        "-O": 1
+      },
+      "eps-3-pow-d": {
+        "normal": 1,
+        "-O": 1
+      }
+    }
+  },
+  "tests": {
+    "test_check.py": "32 tests, normal and -O",
+    "independent/test_independent.py": "11 tests, normal and -O"
+  },
+  "coverage": "check.py branch coverage 99% (only the __main__ guard missed), coverage==7.10.7; logs/coverage.txt",
+  "reproduce": "bash reproduce.sh, exit 0, about 31 s; logs/reproduce.txt",
+  "source_pins": "source/SHA256SUMS and source-pins.json (openai/math fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb)",
+  "evidence_kinds": {
+    "finite_computation": "parameter scans M <= 65536, dyadic base cases and step polynomials, comparison recursion d <= 30 in rationals, integer profile recurrence d <= 10, cyclic M=5 witness, explicit evaluator on toy instances and samples at M=81",
+    "written_proof": "PROOF.md (Claude)",
+    "inherited": "Lemma A: rows/132/explicit_labelling (PR #46, #48), rows/132/pico_lemma_a (PR #47), rows/132/lean (PR #51)",
+    "ai_review": "REVIEW.md (OpenAI Codex, two read-only passes; no blocker; first pass 1 major, 5 minor, 1 nit; second pass 5 minor; all verified and addressed)",
+    "human_review": null,
+    "upstream_acceptance": null,
+    "archival": null
+  },
+  "not_checked": [
+    "prop:recurrences apart from 02:60-80",
+    "lem:base",
+    "lem:blocks beyond toy instances and samples",
+    "lem:composition",
+    "exact s(f) and bs(f) of any instance"
+  ]
+}
