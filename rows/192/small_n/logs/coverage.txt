@@ -1,0 +1,7 @@
+$ uv tool run --from coverage==7.10.7 coverage run --branch --source=check -m unittest discover -s . -p "test_*.py"
+$ uv tool run --from coverage==7.10.7 coverage report -m
+Name       Stmts   Miss Branch BrPart  Cover   Missing
+------------------------------------------------------
+check.py     230      1     80      1    99%   414
+------------------------------------------------------
+TOTAL        230      1     80      1    99%
