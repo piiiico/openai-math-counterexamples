@@ -1,0 +1,8 @@
+Command: uv tool run --from coverage==7.10.7 coverage run --branch --include=check.py -m unittest discover -s . -p 'test_*.py'  (then coverage report -m)
+Run: 2026-11-29T20:25Z, Python 3.13.15, commit before 61cc80f (same check.py and test_check.py)
+Name       Stmts   Miss Branch BrPart  Cover   Missing
+------------------------------------------------------
+check.py     252      2     80      3    98%   248, 425->428, 434
+------------------------------------------------------
+TOTAL        252      2     80      3    98%
+Uncovered: line 248 (a recorded witness failing re-verification; defensive), 425->428 (main() without --summary-json, exercised by every CLI run in reproduce.sh) and 434 (the __main__ guard).

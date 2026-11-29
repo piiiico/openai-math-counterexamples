@@ -1,0 +1,260 @@
+ok: m2_counting: 7 nonzero residues give at most 42 ordered differences < 98 requested, so no lift works at m = 2
+ok: union bound: exact values for m = 2..40 computed, first_m = 28
+ok: union bound: fails for every m < 28 and holds for every m in 28..40
+ok: union bound: f(28) < 1 exactly
+ok: union bound: ratio bound g(28) = (59/57)^3 (1-c)^812 < 1 exactly
+ok: union bound: k_(m+1) - k_m >= m^2 + m holds exactly for m = 2..199 (spot check of the floor estimate)
+ok: union bound: holds for every m >= 28 (f(28) < 1 and g decreasing below 1)
+ok: lean_64: 129^3 (15598/15625)^32000 < 1 exactly
+ok: lean_64: exponent 32000 <= k_64 = 87380
+ok: lean_64: 1 - c = 15598/15625
+ok: m=2 (negative control, all offsets 0): structure valid (keys, schema, m, 4 rows of length 6, digits 0-4)
+ok: m=2 (negative control, all offsets 0): residue_transversal (the 8 points reduce mod 2 to every residue exactly once)
+ok: m=2 (negative control, all offsets 0): every t(v) is congruent to v mod 2
+ok: m=2 (negative control, all offsets 0): lean_alphabet (every (t(v)_i - v_i)/2 is an integer in [-2, 2])
+ok: m=2 (negative control, all offsets 0): requested_count 98 = (2m+1)^3 - 27
+ok: m=2 (negative control, all offsets 0): witness scan visited all 98 requested vectors
+FAIL: m=2 (negative control, all offsets 0): difference property holds (uncovered = 74 of 98)
+ok: m=2 (negative control, all offsets 0): all 24 recorded witnesses satisfy the definition directly
+ok: m=2 (negative control, all offsets 0): plain lexicographic scan reproduces w(d) on all 98 requested vectors
+ok: m=2 (negative control, all offsets 0): full enumeration and least-witness table agree on coverage (24 vs 24 of 98)
+ok: m=2 (negative control, all offsets 0): full enumeration and least-witness table give the same covered set
+ok: m=4 (transversals/m4.json): structure valid (keys, schema, m, 16 rows of length 12, digits 0-4)
+ok: m=4 (transversals/m4.json): residue_transversal (the 64 points reduce mod 4 to every residue exactly once)
+ok: m=4 (transversals/m4.json): every t(v) is congruent to v mod 4
+ok: m=4 (transversals/m4.json): lean_alphabet (every (t(v)_i - v_i)/4 is an integer in [-2, 2])
+ok: m=4 (transversals/m4.json): requested_count 702 = (2m+1)^3 - 27
+ok: m=4 (transversals/m4.json): witness scan visited all 702 requested vectors
+ok: m=4 (transversals/m4.json): difference property holds (uncovered = 0 of 702)
+ok: m=4 (transversals/m4.json): all 702 recorded witnesses satisfy the definition directly
+ok: m=4 (transversals/m4.json): plain lexicographic scan reproduces w(d) on all 702 requested vectors
+ok: m=4 (transversals/m4.json): full enumeration and least-witness table agree on coverage (702 vs 702 of 702)
+ok: m=4 (transversals/m4.json): full enumeration and least-witness table give the same covered set
+ok: m=5 (transversals/m5.json): structure valid (keys, schema, m, 25 rows of length 15, digits 0-4)
+ok: m=5 (transversals/m5.json): residue_transversal (the 125 points reduce mod 5 to every residue exactly once)
+ok: m=5 (transversals/m5.json): every t(v) is congruent to v mod 5
+ok: m=5 (transversals/m5.json): lean_alphabet (every (t(v)_i - v_i)/5 is an integer in [-2, 2])
+ok: m=5 (transversals/m5.json): requested_count 1304 = (2m+1)^3 - 27
+ok: m=5 (transversals/m5.json): witness scan visited all 1304 requested vectors
+ok: m=5 (transversals/m5.json): difference property holds (uncovered = 0 of 1304)
+ok: m=5 (transversals/m5.json): all 1304 recorded witnesses satisfy the definition directly
+ok: m=5 (transversals/m5.json): plain lexicographic scan reproduces w(d) on all 1304 requested vectors
+ok: m=5 (transversals/m5.json): full enumeration and least-witness table agree on coverage (1304 vs 1304 of 1304)
+ok: m=5 (transversals/m5.json): full enumeration and least-witness table give the same covered set
+ok: m=6 (SHA-256 rule): structure valid (keys, schema, m, 36 rows of length 18, digits 0-4)
+ok: m=6 (SHA-256 rule): residue_transversal (the 216 points reduce mod 6 to every residue exactly once)
+ok: m=6 (SHA-256 rule): every t(v) is congruent to v mod 6
+ok: m=6 (SHA-256 rule): lean_alphabet (every (t(v)_i - v_i)/6 is an integer in [-2, 2])
+ok: m=6 (SHA-256 rule): requested_count 2170 = (2m+1)^3 - 27
+ok: m=6 (SHA-256 rule): witness scan visited all 2170 requested vectors
+ok: m=6 (SHA-256 rule): difference property holds (uncovered = 0 of 2170)
+ok: m=6 (SHA-256 rule): all 2170 recorded witnesses satisfy the definition directly
+ok: m=6 (SHA-256 rule): plain lexicographic scan reproduces w(d) on all 2170 requested vectors
+ok: m=6 (SHA-256 rule): full enumeration and least-witness table agree on coverage (2170 vs 2170 of 2170)
+ok: m=6 (SHA-256 rule): full enumeration and least-witness table give the same covered set
+ok: m=7 (SHA-256 rule): structure valid (keys, schema, m, 49 rows of length 21, digits 0-4)
+ok: m=7 (SHA-256 rule): residue_transversal (the 343 points reduce mod 7 to every residue exactly once)
+ok: m=7 (SHA-256 rule): every t(v) is congruent to v mod 7
+ok: m=7 (SHA-256 rule): lean_alphabet (every (t(v)_i - v_i)/7 is an integer in [-2, 2])
+ok: m=7 (SHA-256 rule): requested_count 3348 = (2m+1)^3 - 27
+ok: m=7 (SHA-256 rule): witness scan visited all 3348 requested vectors
+ok: m=7 (SHA-256 rule): difference property holds (uncovered = 0 of 3348)
+ok: m=7 (SHA-256 rule): all 3348 recorded witnesses satisfy the definition directly
+ok: m=7 (SHA-256 rule): plain lexicographic scan reproduces w(d) on all 3348 requested vectors
+ok: m=7 (SHA-256 rule): full enumeration and least-witness table agree on coverage (3348 vs 3348 of 3348)
+ok: m=7 (SHA-256 rule): full enumeration and least-witness table give the same covered set
+ok: m=8 (SHA-256 rule): structure valid (keys, schema, m, 64 rows of length 24, digits 0-4)
+ok: m=8 (SHA-256 rule): residue_transversal (the 512 points reduce mod 8 to every residue exactly once)
+ok: m=8 (SHA-256 rule): every t(v) is congruent to v mod 8
+ok: m=8 (SHA-256 rule): lean_alphabet (every (t(v)_i - v_i)/8 is an integer in [-2, 2])
+ok: m=8 (SHA-256 rule): requested_count 4886 = (2m+1)^3 - 27
+ok: m=8 (SHA-256 rule): witness scan visited all 4886 requested vectors
+ok: m=8 (SHA-256 rule): difference property holds (uncovered = 0 of 4886)
+ok: m=8 (SHA-256 rule): all 4886 recorded witnesses satisfy the definition directly
+ok: m=8 (SHA-256 rule): plain lexicographic scan reproduces w(d) on all 4886 requested vectors
+ok: m=8 (SHA-256 rule): full enumeration and least-witness table agree on coverage (4886 vs 4886 of 4886)
+ok: m=8 (SHA-256 rule): full enumeration and least-witness table give the same covered set
+ok: m=9 (SHA-256 rule): structure valid (keys, schema, m, 81 rows of length 27, digits 0-4)
+ok: m=9 (SHA-256 rule): residue_transversal (the 729 points reduce mod 9 to every residue exactly once)
+ok: m=9 (SHA-256 rule): every t(v) is congruent to v mod 9
+ok: m=9 (SHA-256 rule): lean_alphabet (every (t(v)_i - v_i)/9 is an integer in [-2, 2])
+ok: m=9 (SHA-256 rule): requested_count 6832 = (2m+1)^3 - 27
+ok: m=9 (SHA-256 rule): witness scan visited all 6832 requested vectors
+ok: m=9 (SHA-256 rule): difference property holds (uncovered = 0 of 6832)
+ok: m=9 (SHA-256 rule): all 6832 recorded witnesses satisfy the definition directly
+ok: m=9 (SHA-256 rule): plain lexicographic scan reproduces w(d) on sampled 7 requested vectors
+ok: m=10 (SHA-256 rule): structure valid (keys, schema, m, 100 rows of length 30, digits 0-4)
+ok: m=10 (SHA-256 rule): residue_transversal (the 1000 points reduce mod 10 to every residue exactly once)
+ok: m=10 (SHA-256 rule): every t(v) is congruent to v mod 10
+ok: m=10 (SHA-256 rule): lean_alphabet (every (t(v)_i - v_i)/10 is an integer in [-2, 2])
+ok: m=10 (SHA-256 rule): requested_count 9234 = (2m+1)^3 - 27
+ok: m=10 (SHA-256 rule): witness scan visited all 9234 requested vectors
+ok: m=10 (SHA-256 rule): difference property holds (uncovered = 0 of 9234)
+ok: m=10 (SHA-256 rule): all 9234 recorded witnesses satisfy the definition directly
+ok: m=10 (SHA-256 rule): plain lexicographic scan reproduces w(d) on sampled 10 requested vectors
+ok: m=11 (SHA-256 rule): structure valid (keys, schema, m, 121 rows of length 33, digits 0-4)
+ok: m=11 (SHA-256 rule): residue_transversal (the 1331 points reduce mod 11 to every residue exactly once)
+ok: m=11 (SHA-256 rule): every t(v) is congruent to v mod 11
+ok: m=11 (SHA-256 rule): lean_alphabet (every (t(v)_i - v_i)/11 is an integer in [-2, 2])
+ok: m=11 (SHA-256 rule): requested_count 12140 = (2m+1)^3 - 27
+ok: m=11 (SHA-256 rule): witness scan visited all 12140 requested vectors
+ok: m=11 (SHA-256 rule): difference property holds (uncovered = 0 of 12140)
+ok: m=11 (SHA-256 rule): all 12140 recorded witnesses satisfy the definition directly
+ok: m=11 (SHA-256 rule): plain lexicographic scan reproduces w(d) on sampled 12 requested vectors
+ok: m=12 (SHA-256 rule): structure valid (keys, schema, m, 144 rows of length 36, digits 0-4)
+ok: m=12 (SHA-256 rule): residue_transversal (the 1728 points reduce mod 12 to every residue exactly once)
+ok: m=12 (SHA-256 rule): every t(v) is congruent to v mod 12
+ok: m=12 (SHA-256 rule): lean_alphabet (every (t(v)_i - v_i)/12 is an integer in [-2, 2])
+ok: m=12 (SHA-256 rule): requested_count 15598 = (2m+1)^3 - 27
+ok: m=12 (SHA-256 rule): witness scan visited all 15598 requested vectors
+ok: m=12 (SHA-256 rule): difference property holds (uncovered = 0 of 15598)
+ok: m=12 (SHA-256 rule): all 15598 recorded witnesses satisfy the definition directly
+ok: m=12 (SHA-256 rule): plain lexicographic scan reproduces w(d) on sampled 16 requested vectors
+ok: m=13 (SHA-256 rule): structure valid (keys, schema, m, 169 rows of length 39, digits 0-4)
+ok: m=13 (SHA-256 rule): residue_transversal (the 2197 points reduce mod 13 to every residue exactly once)
+ok: m=13 (SHA-256 rule): every t(v) is congruent to v mod 13
+ok: m=13 (SHA-256 rule): lean_alphabet (every (t(v)_i - v_i)/13 is an integer in [-2, 2])
+ok: m=13 (SHA-256 rule): requested_count 19656 = (2m+1)^3 - 27
+ok: m=13 (SHA-256 rule): witness scan visited all 19656 requested vectors
+ok: m=13 (SHA-256 rule): difference property holds (uncovered = 0 of 19656)
+ok: m=13 (SHA-256 rule): all 19656 recorded witnesses satisfy the definition directly
+ok: m=13 (SHA-256 rule): plain lexicographic scan reproduces w(d) on sampled 20 requested vectors
+ok: m=14 (SHA-256 rule): structure valid (keys, schema, m, 196 rows of length 42, digits 0-4)
+ok: m=14 (SHA-256 rule): residue_transversal (the 2744 points reduce mod 14 to every residue exactly once)
+ok: m=14 (SHA-256 rule): every t(v) is congruent to v mod 14
+ok: m=14 (SHA-256 rule): lean_alphabet (every (t(v)_i - v_i)/14 is an integer in [-2, 2])
+ok: m=14 (SHA-256 rule): requested_count 24362 = (2m+1)^3 - 27
+ok: m=14 (SHA-256 rule): witness scan visited all 24362 requested vectors
+ok: m=14 (SHA-256 rule): difference property holds (uncovered = 0 of 24362)
+ok: m=14 (SHA-256 rule): all 24362 recorded witnesses satisfy the definition directly
+ok: m=14 (SHA-256 rule): plain lexicographic scan reproduces w(d) on sampled 24 requested vectors
+ok: m=15 (SHA-256 rule): structure valid (keys, schema, m, 225 rows of length 45, digits 0-4)
+ok: m=15 (SHA-256 rule): residue_transversal (the 3375 points reduce mod 15 to every residue exactly once)
+ok: m=15 (SHA-256 rule): every t(v) is congruent to v mod 15
+ok: m=15 (SHA-256 rule): lean_alphabet (every (t(v)_i - v_i)/15 is an integer in [-2, 2])
+ok: m=15 (SHA-256 rule): requested_count 29764 = (2m+1)^3 - 27
+ok: m=15 (SHA-256 rule): witness scan visited all 29764 requested vectors
+ok: m=15 (SHA-256 rule): difference property holds (uncovered = 0 of 29764)
+ok: m=15 (SHA-256 rule): all 29764 recorded witnesses satisfy the definition directly
+ok: m=15 (SHA-256 rule): plain lexicographic scan reproduces w(d) on sampled 30 requested vectors
+ok: m=16 (SHA-256 rule): structure valid (keys, schema, m, 256 rows of length 48, digits 0-4)
+ok: m=16 (SHA-256 rule): residue_transversal (the 4096 points reduce mod 16 to every residue exactly once)
+ok: m=16 (SHA-256 rule): every t(v) is congruent to v mod 16
+ok: m=16 (SHA-256 rule): lean_alphabet (every (t(v)_i - v_i)/16 is an integer in [-2, 2])
+ok: m=16 (SHA-256 rule): requested_count 35910 = (2m+1)^3 - 27
+ok: m=16 (SHA-256 rule): witness scan visited all 35910 requested vectors
+ok: m=16 (SHA-256 rule): difference property holds (uncovered = 0 of 35910)
+ok: m=16 (SHA-256 rule): all 35910 recorded witnesses satisfy the definition directly
+ok: m=16 (SHA-256 rule): plain lexicographic scan reproduces w(d) on sampled 36 requested vectors
+ok: m=17 (SHA-256 rule): structure valid (keys, schema, m, 289 rows of length 51, digits 0-4)
+ok: m=17 (SHA-256 rule): residue_transversal (the 4913 points reduce mod 17 to every residue exactly once)
+ok: m=17 (SHA-256 rule): every t(v) is congruent to v mod 17
+ok: m=17 (SHA-256 rule): lean_alphabet (every (t(v)_i - v_i)/17 is an integer in [-2, 2])
+ok: m=17 (SHA-256 rule): requested_count 42848 = (2m+1)^3 - 27
+ok: m=17 (SHA-256 rule): witness scan visited all 42848 requested vectors
+ok: m=17 (SHA-256 rule): difference property holds (uncovered = 0 of 42848)
+ok: m=17 (SHA-256 rule): all 42848 recorded witnesses satisfy the definition directly
+ok: m=17 (SHA-256 rule): plain lexicographic scan reproduces w(d) on sampled 42 requested vectors
+ok: m=18 (SHA-256 rule): structure valid (keys, schema, m, 324 rows of length 54, digits 0-4)
+ok: m=18 (SHA-256 rule): residue_transversal (the 5832 points reduce mod 18 to every residue exactly once)
+ok: m=18 (SHA-256 rule): every t(v) is congruent to v mod 18
+ok: m=18 (SHA-256 rule): lean_alphabet (every (t(v)_i - v_i)/18 is an integer in [-2, 2])
+ok: m=18 (SHA-256 rule): requested_count 50626 = (2m+1)^3 - 27
+ok: m=18 (SHA-256 rule): witness scan visited all 50626 requested vectors
+ok: m=18 (SHA-256 rule): difference property holds (uncovered = 0 of 50626)
+ok: m=18 (SHA-256 rule): all 50626 recorded witnesses satisfy the definition directly
+ok: m=18 (SHA-256 rule): plain lexicographic scan reproduces w(d) on sampled 50 requested vectors
+ok: m=19 (SHA-256 rule): structure valid (keys, schema, m, 361 rows of length 57, digits 0-4)
+ok: m=19 (SHA-256 rule): residue_transversal (the 6859 points reduce mod 19 to every residue exactly once)
+ok: m=19 (SHA-256 rule): every t(v) is congruent to v mod 19
+ok: m=19 (SHA-256 rule): lean_alphabet (every (t(v)_i - v_i)/19 is an integer in [-2, 2])
+ok: m=19 (SHA-256 rule): requested_count 59292 = (2m+1)^3 - 27
+ok: m=19 (SHA-256 rule): witness scan visited all 59292 requested vectors
+ok: m=19 (SHA-256 rule): difference property holds (uncovered = 0 of 59292)
+ok: m=19 (SHA-256 rule): all 59292 recorded witnesses satisfy the definition directly
+ok: m=19 (SHA-256 rule): plain lexicographic scan reproduces w(d) on sampled 59 requested vectors
+ok: m=20 (SHA-256 rule): structure valid (keys, schema, m, 400 rows of length 60, digits 0-4)
+ok: m=20 (SHA-256 rule): residue_transversal (the 8000 points reduce mod 20 to every residue exactly once)
+ok: m=20 (SHA-256 rule): every t(v) is congruent to v mod 20
+ok: m=20 (SHA-256 rule): lean_alphabet (every (t(v)_i - v_i)/20 is an integer in [-2, 2])
+ok: m=20 (SHA-256 rule): requested_count 68894 = (2m+1)^3 - 27
+ok: m=20 (SHA-256 rule): witness scan visited all 68894 requested vectors
+ok: m=20 (SHA-256 rule): difference property holds (uncovered = 0 of 68894)
+ok: m=20 (SHA-256 rule): all 68894 recorded witnesses satisfy the definition directly
+ok: m=20 (SHA-256 rule): plain lexicographic scan reproduces w(d) on sampled 68 requested vectors
+ok: m=21 (SHA-256 rule): structure valid (keys, schema, m, 441 rows of length 63, digits 0-4)
+ok: m=21 (SHA-256 rule): residue_transversal (the 9261 points reduce mod 21 to every residue exactly once)
+ok: m=21 (SHA-256 rule): every t(v) is congruent to v mod 21
+ok: m=21 (SHA-256 rule): lean_alphabet (every (t(v)_i - v_i)/21 is an integer in [-2, 2])
+ok: m=21 (SHA-256 rule): requested_count 79480 = (2m+1)^3 - 27
+ok: m=21 (SHA-256 rule): witness scan visited all 79480 requested vectors
+ok: m=21 (SHA-256 rule): difference property holds (uncovered = 0 of 79480)
+ok: m=21 (SHA-256 rule): all 79480 recorded witnesses satisfy the definition directly
+ok: m=21 (SHA-256 rule): plain lexicographic scan reproduces w(d) on sampled 78 requested vectors
+ok: m=22 (SHA-256 rule): structure valid (keys, schema, m, 484 rows of length 66, digits 0-4)
+ok: m=22 (SHA-256 rule): residue_transversal (the 10648 points reduce mod 22 to every residue exactly once)
+ok: m=22 (SHA-256 rule): every t(v) is congruent to v mod 22
+ok: m=22 (SHA-256 rule): lean_alphabet (every (t(v)_i - v_i)/22 is an integer in [-2, 2])
+ok: m=22 (SHA-256 rule): requested_count 91098 = (2m+1)^3 - 27
+ok: m=22 (SHA-256 rule): witness scan visited all 91098 requested vectors
+ok: m=22 (SHA-256 rule): difference property holds (uncovered = 0 of 91098)
+ok: m=22 (SHA-256 rule): all 91098 recorded witnesses satisfy the definition directly
+ok: m=22 (SHA-256 rule): plain lexicographic scan reproduces w(d) on sampled 90 requested vectors
+ok: m=23 (SHA-256 rule): structure valid (keys, schema, m, 529 rows of length 69, digits 0-4)
+ok: m=23 (SHA-256 rule): residue_transversal (the 12167 points reduce mod 23 to every residue exactly once)
+ok: m=23 (SHA-256 rule): every t(v) is congruent to v mod 23
+ok: m=23 (SHA-256 rule): lean_alphabet (every (t(v)_i - v_i)/23 is an integer in [-2, 2])
+ok: m=23 (SHA-256 rule): requested_count 103796 = (2m+1)^3 - 27
+ok: m=23 (SHA-256 rule): witness scan visited all 103796 requested vectors
+ok: m=23 (SHA-256 rule): difference property holds (uncovered = 0 of 103796)
+ok: m=23 (SHA-256 rule): all 103796 recorded witnesses satisfy the definition directly
+ok: m=23 (SHA-256 rule): plain lexicographic scan reproduces w(d) on sampled 102 requested vectors
+ok: m=24 (SHA-256 rule): structure valid (keys, schema, m, 576 rows of length 72, digits 0-4)
+ok: m=24 (SHA-256 rule): residue_transversal (the 13824 points reduce mod 24 to every residue exactly once)
+ok: m=24 (SHA-256 rule): every t(v) is congruent to v mod 24
+ok: m=24 (SHA-256 rule): lean_alphabet (every (t(v)_i - v_i)/24 is an integer in [-2, 2])
+ok: m=24 (SHA-256 rule): requested_count 117622 = (2m+1)^3 - 27
+ok: m=24 (SHA-256 rule): witness scan visited all 117622 requested vectors
+ok: m=24 (SHA-256 rule): difference property holds (uncovered = 0 of 117622)
+ok: m=24 (SHA-256 rule): all 117622 recorded witnesses satisfy the definition directly
+ok: m=24 (SHA-256 rule): plain lexicographic scan reproduces w(d) on sampled 116 requested vectors
+ok: m=25 (SHA-256 rule): structure valid (keys, schema, m, 625 rows of length 75, digits 0-4)
+ok: m=25 (SHA-256 rule): residue_transversal (the 15625 points reduce mod 25 to every residue exactly once)
+ok: m=25 (SHA-256 rule): every t(v) is congruent to v mod 25
+ok: m=25 (SHA-256 rule): lean_alphabet (every (t(v)_i - v_i)/25 is an integer in [-2, 2])
+ok: m=25 (SHA-256 rule): requested_count 132624 = (2m+1)^3 - 27
+ok: m=25 (SHA-256 rule): witness scan visited all 132624 requested vectors
+ok: m=25 (SHA-256 rule): difference property holds (uncovered = 0 of 132624)
+ok: m=25 (SHA-256 rule): all 132624 recorded witnesses satisfy the definition directly
+ok: m=25 (SHA-256 rule): plain lexicographic scan reproduces w(d) on sampled 130 requested vectors
+ok: m=26 (SHA-256 rule): structure valid (keys, schema, m, 676 rows of length 78, digits 0-4)
+ok: m=26 (SHA-256 rule): residue_transversal (the 17576 points reduce mod 26 to every residue exactly once)
+ok: m=26 (SHA-256 rule): every t(v) is congruent to v mod 26
+ok: m=26 (SHA-256 rule): lean_alphabet (every (t(v)_i - v_i)/26 is an integer in [-2, 2])
+ok: m=26 (SHA-256 rule): requested_count 148850 = (2m+1)^3 - 27
+ok: m=26 (SHA-256 rule): witness scan visited all 148850 requested vectors
+ok: m=26 (SHA-256 rule): difference property holds (uncovered = 0 of 148850)
+ok: m=26 (SHA-256 rule): all 148850 recorded witnesses satisfy the definition directly
+ok: m=26 (SHA-256 rule): plain lexicographic scan reproduces w(d) on sampled 146 requested vectors
+ok: m=27 (SHA-256 rule): structure valid (keys, schema, m, 729 rows of length 81, digits 0-4)
+ok: m=27 (SHA-256 rule): residue_transversal (the 19683 points reduce mod 27 to every residue exactly once)
+ok: m=27 (SHA-256 rule): every t(v) is congruent to v mod 27
+ok: m=27 (SHA-256 rule): lean_alphabet (every (t(v)_i - v_i)/27 is an integer in [-2, 2])
+ok: m=27 (SHA-256 rule): requested_count 166348 = (2m+1)^3 - 27
+ok: m=27 (SHA-256 rule): witness scan visited all 166348 requested vectors
+ok: m=27 (SHA-256 rule): difference property holds (uncovered = 0 of 166348)
+ok: m=27 (SHA-256 rule): all 166348 recorded witnesses satisfy the definition directly
+ok: m=27 (SHA-256 rule): plain lexicographic scan reproduces w(d) on sampled 163 requested vectors
+ok: m=64 (transversals/m64.json): structure valid (keys, schema, m, 4096 rows of length 192, digits 0-4)
+ok: m=64 (transversals/m64.json): residue_transversal (the 262144 points reduce mod 64 to every residue exactly once)
+ok: m=64 (transversals/m64.json): every t(v) is congruent to v mod 64
+ok: m=64 (transversals/m64.json): lean_alphabet (every (t(v)_i - v_i)/64 is an integer in [-2, 2])
+ok: m=64 (transversals/m64.json): requested_count 2146662 = (2m+1)^3 - 27
+ok: m=64 (transversals/m64.json): witness scan visited all 2146662 requested vectors
+ok: m=64 (transversals/m64.json): difference property holds (uncovered = 0 of 2146662)
+ok: m=64 (transversals/m64.json): all 2146662 recorded witnesses satisfy the definition directly
+ok: m=64 (transversals/m64.json): plain lexicographic scan reproduces w(d) on sampled 2103 requested vectors
+ok: transversals/m64.json equals the SHA-256 rule at m = 64
+ok: m = 6..27 entries equal the SHA-256 rule (by construction)
+summary_sha256 = 7d5d3820b35ccde7f37d3481494974bb9a266844ca11c2c8e0705827f8a9e17d
+RESULT: fails
