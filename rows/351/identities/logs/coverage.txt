@@ -1,0 +1,7 @@
+# uv run --no-project --python 3.13 --with-requirements requirements.txt --with coverage==7.10.7 python -m coverage run --branch --include=check.py check.py
+# (normal run, no control; missing lines are failure and control branches)
+Name       Stmts   Miss Branch BrPart  Cover   Missing
+------------------------------------------------------
+check.py     813     16    124      8    97%   57, 74-76, 437, 808, 973, 1194-1195, 1204, 1209-1214, 1219->exit
+------------------------------------------------------
+TOTAL        813     16    124      8    97%
