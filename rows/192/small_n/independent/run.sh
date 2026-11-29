@@ -28,7 +28,8 @@ log() { printf '%s\n' "$*" >&2; }
 elapsed() { awk -v a="$1" -v b="$(date +%s.%N)" 'BEGIN { printf "%.1f", b - a }'; }
 
 log "== build: $("$CC" --version | head -n1); $("$PY" --version)"
-"$CC" -std=c11 -O2 -fopenmp -Wall -Wextra -Werror -o "$work/f192" "$here/f192.c" \
+# F192_CFLAGS=-DF192_SCALAR forces the portable byte-wise path on x86.
+"$CC" -std=c11 -O2 -fopenmp -Wall -Wextra -Werror ${F192_CFLAGS:-} -o "$work/f192" "$here/f192.c" \
     || { log "build failed"; exit 1; }
 
 log "== C self-test"

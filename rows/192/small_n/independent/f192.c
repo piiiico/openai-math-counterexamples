@@ -33,9 +33,13 @@
  * chi_S(t) = prod_{i in S} x_i(t). Walsh coefficients W(S) = 2^n fhat(S).
  *
  * Exact integer arithmetic only.
+ *
+ * Portability: the scan uses SSE2 when the compiler provides it
+ * (__SSE2__, every x86-64 target). Elsewhere, or with -DF192_SCALAR, a
+ * byte-wise fallback with the same semantics (wrapping 8-bit add and sub,
+ * a zero-byte mask) is used. Both paths give identical output.
  */
 #define _POSIX_C_SOURCE 199309L
-#include <emmintrin.h>
 #include <limits.h>
 #include <omp.h>
 #include <stdint.h>
@@ -43,6 +47,45 @@
 #include <stdlib.h>
 #include <string.h>
 #include <time.h>
+
+#if defined(__SSE2__) && !defined(F192_SCALAR)
+#include <emmintrin.h>
+typedef __m128i v16;
+static inline v16 v16_load(const void *p) { return _mm_load_si128((const __m128i *)p); }
+static inline void v16_store(void *p, v16 a) { _mm_store_si128((__m128i *)p, a); }
+static inline v16 v16_add(v16 a, v16 b) { return _mm_add_epi8(a, b); }
+static inline v16 v16_sub(v16 a, v16 b) { return _mm_sub_epi8(a, b); }
+/* bit i set iff byte i of a is zero */
+static inline uint32_t v16_zero_mask(v16 a)
+{
+    return (uint32_t)_mm_movemask_epi8(_mm_cmpeq_epi8(a, _mm_setzero_si128()));
+}
+#define F192_VECTOR "sse2"
+#else
+typedef struct { uint8_t b[16]; } v16;
+static inline v16 v16_load(const void *p) { v16 r; memcpy(r.b, p, 16); return r; }
+static inline void v16_store(void *p, v16 a) { memcpy(p, a.b, 16); }
+static inline v16 v16_add(v16 a, v16 b)
+{
+    for (int i = 0; i < 16; i++)
+        a.b[i] = (uint8_t)(a.b[i] + b.b[i]);
+    return a;
+}
+static inline v16 v16_sub(v16 a, v16 b)
+{
+    for (int i = 0; i < 16; i++)
+        a.b[i] = (uint8_t)(a.b[i] - b.b[i]);
+    return a;
+}
+static inline uint32_t v16_zero_mask(v16 a)
+{
+    uint32_t m = 0;
+    for (int i = 0; i < 16; i++)
+        m |= (uint32_t)(a.b[i] == 0) << i;
+    return m;
+}
+#define F192_VECTOR "scalar"
+#endif
 
 #define MAXN 5
 #define CHUNK_BITS 8 /* n = 5: 2^8 chunks of 2^24 truth tables */
@@ -194,14 +237,12 @@ run_chunk(const Tables *T, int lowbits, uint32_t start_mask, Acc *acc,
     int L = 0;
     for (int b = 0; b < T->n; b++)
         L += W[1u << b];
-    __m128i w0 = _mm_load_si128((const __m128i *)W);
-    __m128i w1 = _mm_load_si128((const __m128i *)(W + 16));
-    const __m128i zero = _mm_setzero_si128();
+    v16 w0 = v16_load(W);
+    v16 w1 = v16_load(W + 16);
     const uint64_t steps = (uint64_t)1 << lowbits;
     uint32_t mask = start_mask;
     for (uint64_t j = 0;;) {
-        uint32_t z = (uint32_t)_mm_movemask_epi8(_mm_cmpeq_epi8(w0, zero)) |
-                     ((uint32_t)_mm_movemask_epi8(_mm_cmpeq_epi8(w1, zero)) << 16);
+        uint32_t z = v16_zero_mask(w0) | (v16_zero_mask(w1) << 16);
         uint32_t nz = ~z & T->full;
         int d = degree_from_nz(nz, T->lev);
         acc->count[d]++;
@@ -215,8 +256,8 @@ run_chunk(const Tables *T, int lowbits, uint32_t start_mask, Acc *acc,
             int8_t Wd[32] __attribute__((aligned(16)));
             int8_t Wi[32] __attribute__((aligned(16)));
             walsh_direct(T, mask, Wd);
-            _mm_store_si128((__m128i *)Wi, w0);
-            _mm_store_si128((__m128i *)(Wi + 16), w1);
+            v16_store(Wi, w0);
+            v16_store(Wi + 16, w1);
             int Ld = 0, dd = 0;
             for (int b = 0; b < T->n; b++)
                 Ld += Wd[1u << b];
@@ -230,14 +271,14 @@ run_chunk(const Tables *T, int lowbits, uint32_t start_mask, Acc *acc,
             break;
         int t = __builtin_ctzll(j);
         uint32_t bit = 1u << t;
-        const __m128i *dl = (const __m128i *)T->delta[t];
+        const int8_t *dl = T->delta[t];
         if (mask & bit) {
-            w0 = _mm_sub_epi8(w0, _mm_load_si128(dl));
-            w1 = _mm_sub_epi8(w1, _mm_load_si128(dl + 1));
+            w0 = v16_sub(w0, v16_load(dl));
+            w1 = v16_sub(w1, v16_load(dl + 16));
             L -= T->srow[t];
         } else {
-            w0 = _mm_add_epi8(w0, _mm_load_si128(dl));
-            w1 = _mm_add_epi8(w1, _mm_load_si128(dl + 1));
+            w0 = v16_add(w0, v16_load(dl));
+            w1 = v16_add(w1, v16_load(dl + 16));
             L += T->srow[t];
         }
         mask ^= bit;
@@ -826,6 +867,7 @@ static int mode_cube(int nmax)
 
 static int mode_selftest(void)
 {
+    fprintf(stderr, "selftest: vector path %s\n", F192_VECTOR);
     int bad = 0;
     init_p3_6();
     for (int n = 1; n <= 4; n++) {

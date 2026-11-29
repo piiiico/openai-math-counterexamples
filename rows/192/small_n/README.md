@@ -115,6 +115,9 @@ with `gcc -std=c11 -O2 -fopenmp` in a temporary directory, runs its self-test
 and 17 unit tests, and reproduces `independent/output.txt` byte for byte.
 reproduce.sh then checks that this output carries `check.py`'s pinned
 canonical hash, and run.sh runs its own five controls in both modes.
+`f192.c` uses SSE2 on x86-64 and a byte-wise fallback with the same
+semantics elsewhere (for example aarch64); `F192_CFLAGS=-DF192_SCALAR`
+forces the fallback on x86. Both give the same output.
 
 Expected final line:
 `RESULT: family 192 small-n bounds and rejection controls reproduced`.
