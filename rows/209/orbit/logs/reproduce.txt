@@ -1,0 +1,105 @@
+source/geometry.tex: OK
+source/introduction.tex: OK
+source/main-proof.tex: OK
+source/LICENSE-Apache-2.0.txt: OK
+.............................
+----------------------------------------------------------------------
+Ran 29 tests in 48.557s
+
+OK
+.............................
+----------------------------------------------------------------------
+Ran 29 tests in 34.673s
+
+OK
+PASS: m4 irreducible (Rabin)
+PASS: M8 = m4(4T^2+2) irreducible (Rabin)
+PASS: M8 monic of degree 8
+PASS: alpha primitive in k0 (order 624)
+PASS: iota(alpha) is a root of m4 in k
+PASS: iota(alpha) lies in the subfield of order 625
+PASS: iota is injective on k0
+PASS: iota is multiplicative on 272 sample pairs (alpha^i, alpha^j)
+PASS: beta^2 = iota(2 - alpha)
+PASS: 8 divides 5^4 - 1
+PASS: sigma is a root of c s^4 + 1
+PASS: c s^4 + 1 has four distinct roots in k0
+PASS: model identity x^4 f(sigma + A/x) = A^2 W(x) at all x in k0^x
+PASS: model map sends E(k0) onto distinct points of W
+PASS: #W(k0) = #E(k0) (bijection)
+PASS: model map inverse is the identity on E(k0)
+PASS: w -> -w is negation for origin o
+PASS: #E(F_5) = 4 (paper line 119)
+PASS: Frobenius polynomial T^2 - 2T + 5 (a_1 = 2)
+PASS: a_4 = -14 (paper line 129)
+PASS: #E(k0) = 640 (paper line 131)
+PASS: #E(k) = 391680 = 2^9 3^2 5 17
+PASS: enumerated counts equal the recursion for m = 1, 2, 4, 8
+PASS: v_5(#E(k0)) = v_5(#E(k)) = 1
+PASS: branch points are 2-torsion, nonzero except o
+PASS: h maps D(k0) into E(k0)
+PASS: h maps the Z = 0 points of D(k0) onto the four branch points
+PASS: ((u+1)^5 - 1)/u = u^4 + 5u^3 + 10u^2 + 10u + 5
+PASS: Eisenstein at 5
+PASS: u^4/(-5) = 1 + 2u + 2u^2 + u^3
+PASS: u^4 + 5(1 + 2u + 2u^2 + u^3) = Phi_5(u+1) in Z[u]
+PASS: rho^4 (1+2u+2u^2+u^3) = 1 and rho = 1 mod u, mod 5^6
+PASS: t = u rho satisfies t^4 = -5 mod 5^6
+PASS: t/u = rho = 1 mod u
+PASS: Teichmuller lifts: omega(c)^4 = 1, omega(c) = c mod 5
+PASS: delta_c(t) = omega(c) t for c = 1..4 (chi(delta) = c)
+PASS: T^4 + 5 is Eisenstein
+PASS: Q lies on E over k0
+PASS: #5E(k0) = #E(k0)/5 = 128 by enumeration
+PASS: criterion [128]R = O decides R in 5E(k0) on all of E(k0)
+PASS: Q not in 5E(k0) (direct enumeration)
+PASS: Q not in 5E(k): [#E(k)/5] Q != O
+PASS: Q is not a branch point
+PASS: Q not in 5E(k0) for each of the four branch-point origins
+PASS: Q has order 40 for each of the four branch-point origins
+PASS: a point P over Q exists in the chosen field
+PASS: P is the stated object (alpha : 1 : beta)
+PASS: P lies on D over k
+PASS: Z(P) != 0
+PASS: h(P) = Q
+PASS: minimal polynomial of Z(P)/Y(P) has F_5 coefficients
+PASS: P is not a k0-point (fibre over this Q not split over k0; a property of this Q, not a hypothesis of the lemma)
+PASS: h(g_1 P) = +Q
+PASS: h(g_1 P) is a k0-point
+PASS: h(g_2 P) = -Q
+PASS: h(g_2 P) is a k0-point
+PASS: h(g_3 P) = -Q
+PASS: h(g_3 P) is a k0-point
+PASS: h(g_4 P) = +Q
+PASS: h(g_4 P) is a k0-point
+PASS: weighted sum with integer lifts equals 4Q
+PASS: reduced-weight sum minus 4Q lies in 5E(k)
+PASS: weighted sum is nonzero in E(k)/5E(k)
+PASS: 4Q is nonzero in E(k)/5E(k)
+PASS: scalar sum 1+4+4+1 = 0 in F_5 (main-proof.tex:129)
+PASS: Y_0 is a Teichmuller lift (Y_0^(5^8) = Y_0)
+PASS: X_0^4 + Y_0^4 = 1 mod 5^6
+PASS: (X_0, Y_0) reduces to P in the chart Z = 1
+PASS: split points (omega(c) X_0, omega(c) Y_0) satisfy Fermat and reduce to g_c P
+PASS: summary hash equals the pinned hash
+Q = (alpha, 2 - alpha) = {'s': [0, 1, 0, 0], 'w': [2, 4, 0, 0]}, order 40 in E(k0)
+P = (alpha : 1 : beta), beta^2 = 2 - alpha, minpoly of beta = [2, 0, 3, 0, 3, 0, 2, 0, 1]
+[128]Q = {'s': [1, 2, 2, 2], 'w': [3, 2, 0, 1]}
+4Q = {'s': [1, 3, 3, 3], 'w': [1, 2, 2, 4]}
+point counts {'1': 4, '2': 32, '4': 640, '8': 391680}
+rho mod 5^6 = [4426, 8852, 14307, 9881], t = [13095, 14991, 3792, 11777]
+points of E(k0) outside 5E(k0): 512, of which 208 have no k0-point of D above them
+summary_sha256 = 9d83cda81d41eaba850b08a75793e4260db33d9ffc20506b6e80cef63d968732
+RESULT: holds
+control weight-a (normal): exit 1, RESULT: fails
+control weight-a -O: exit 1, RESULT: fails
+control branch-point (normal): exit 1, RESULT: fails
+control branch-point -O: exit 1, RESULT: fails
+control p-over-k0 (normal): exit 1, RESULT: fails
+control p-over-k0 -O: exit 1, RESULT: fails
+control twist-2s4 (normal): exit 1, RESULT: fails
+control twist-2s4 -O: exit 1, RESULT: fails
+control q-in-5E (normal): exit 1, RESULT: fails
+control q-in-5E -O: exit 1, RESULT: fails
+RESULT: family 209 orbit checks, hash agreement and rejection controls reproduced
+reproduce wall 147.09 s

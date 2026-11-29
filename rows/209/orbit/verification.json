@@ -1,0 +1,83 @@
+{
+ "verified_at": "2026-11-29T23:20:00Z",
+ "command": "bash reproduce.sh",
+ "exit_status": 0,
+ "wall_time_seconds_approx": 147,
+ "environment": {
+  "python": "3.13.15",
+  "os": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+  "dependencies": "check.py and test_check.py: standard library only; independent/independent_check.py: galois 0.4.6, numpy 2.2.6 via uv run --no-project"
+ },
+ "workspace_base": "c6d2b54",
+ "source_commit": "fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb",
+ "source_head_compared": "3344da59991ed94f9ba711217b29c1d760badfa6",
+ "destination_base": "9ed7824",
+ "source_files": {
+  "source/geometry.tex": "4d33a34dc6ecd060467918055888e9e369f79bb0707197ececc11287267e4d2e",
+  "source/main-proof.tex": "7c33d306bd68f05bdee168183db4598844d030b652b5e55fcc4da006501fcca6",
+  "source/introduction.tex": "8e32d9eef86cc143f1b9d9fbdb89389172f8f5a6d191b729e08875e75361acad"
+ },
+ "row_209_source_sha256_is": "source/introduction.tex",
+ "summary_sha256": "9d83cda81d41eaba850b08a75793e4260db33d9ffc20506b6e80cef63d968732",
+ "outputs": {
+  "output.txt": "ab5163e74000c631930291254a139770224e275038d508490136c4de0d3b230d",
+  "independent/output.txt": "adf8a7cc717846bed8bbd5632e0559f7cd994d4fe7697176b8db36b441df914d"
+ },
+ "explicit_objects": {
+  "k0": "F_5[alpha]/(alpha^4 + 4 alpha^2 + 4 alpha + 2)",
+  "k": "F_5[beta]/(beta^8 + 2 beta^6 + 3 beta^4 + 3 beta^2 + 2), alpha = 4 beta^2 + 2, beta^2 = 2 - alpha",
+  "origin": "(alpha^78, 0) = (4 alpha + 4 alpha^2 + 4 alpha^3, 0)",
+  "Q": "(alpha, 2 - alpha), order 40 in E(k0)",
+  "P": "(alpha : 1 : beta)"
+ },
+ "results": {
+  "check_py": {
+   "checks": 70,
+   "result": "holds",
+   "runtime_seconds_approx": 2.8
+  },
+  "independent": {
+   "checks": 73,
+   "result": "holds",
+   "runtime_seconds_approx": 33
+  },
+  "tests": {
+   "count": 29,
+   "normal": "OK",
+   "optimized": "OK"
+  },
+  "coverage_check_py": "97% (coverage.py 7.10.7 --branch), see logs/coverage.txt",
+  "negative_controls_check_py_exit_status_normal_and_O": {
+   "weight-a": [
+    1,
+    1
+   ],
+   "branch-point": [
+    1,
+    1
+   ],
+   "p-over-k0": [
+    1,
+    1
+   ],
+   "twist-2s4": [
+    1,
+    1
+   ],
+   "q-in-5E": [
+    1,
+    1
+   ]
+  },
+  "lemma_claims": {
+   "Q in E(k0)": "verified",
+   "Q not in 5E(k)": "verified ([78336]Q != O; exact since v_5(#E(k)) = 1)",
+   "P in D(k), h(P) = Q, Z(P) != 0": "verified",
+   "h(g_a P) = Q, -Q, -Q, Q": "verified",
+   "weighted orbit sum = 4Q != 0 in E(k)/5E(k)": "verified",
+   "point counts 4, 640 and a_4 = -14 (paper); 32 and 391680 (added)": "verified by enumeration and recursion",
+   "local algebra geometry.tex:194-235": "Z[u] identities exact; rho, t, Galois ratios and the lift of P verified mod 5^6 only"
+  }
+ },
+ "review": "one OpenAI Codex read-only review, REVIEW.md; AI review, not human review"
+}

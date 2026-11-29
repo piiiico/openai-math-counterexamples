@@ -1,0 +1,14 @@
+You are reviewing a mathematics evidence packet in the current directory (read-only). It makes Lemma lem:orbit of the paper "An Integral Counterexample to Gersten's Conjecture" explicit. The pinned paper sources are source/geometry.tex (the lemma is lines 101-166; the local algebra is lines 194-235) and source/main-proof.tex (lines 99-131). Files to review: check.py (main checker, standard library), test_check.py, independent/independent_check.py (second implementation with the galois library; run it with `uv run --no-project --with galois==0.4.6 --with numpy==2.2.6 python independent/independent_check.py` if you can), independent/TASK.md (the spec both implementations follow), PROOF.md, README.md, reproduce.sh, output.txt, logs/controls/.
+
+Please check, and report each finding with severity (blocker / major / minor), file and line, and a concrete reason:
+
+1. Statement fidelity. Does the packet check exactly what lem:orbit states? In particular: the definition of g_a, the index set and weights of the orbit sum (a^2 for a in F_5^x, read in E(k)/5E(k)), the choice of origin (a branch point), the meaning of E(k) as the smooth projective model (points at infinity), Z(P) != 0, Q in E(k_0), P in D(k). Is anything in the README or PROOF.md overstated relative to what is computed?
+2. Field code. Are m4 = T^4 + 4T^2 + 4T + 2 and M8 = m4(4T^2 + 2) irreducible, and is the Rabin test correct? Is alpha -> 4 beta^2 + 2 a valid embedding, and is beta^2 = 2 - alpha? In the independent implementation, is the embedding alpha -> gamma^626 into galois's GF(5^8) valid?
+3. Group law. Is the Weierstrass model and its map from the quartic correct (including the points at infinity and the origin), and does the transported chord-tangent law equal the paper's group law with origin o? Same for the model used by the independent implementation.
+4. Membership criterion. Is "R in 5E(k) iff [#E(k)/5] R = O" justified (PROOF.md section 2), given the counts? Are the counts themselves computed correctly (the exp/log enumeration in check.py's count_big_field, and the independent count)?
+5. Local algebra. Are the Z[u] identities, the Newton/Hensel computations of rho, t, the Teichmuller lifts, the Galois action delta_c, and the Galois-ring lift of P correct, and are the traces and norms canonical as claimed?
+6. Negative controls. Does each control (weight-a, branch-point, p-over-k0, twist-2s4, q-in-5E) fail for the intended reason rather than incidentally? Is the twist discussion in PROOF.md section 6 correct (w^2 = 2s^4 + 1 is isomorphic to E over F_{5^4})? Would any check pass vacuously?
+7. reproduce.sh: does it actually enforce hash agreement, exit statuses and byte-for-byte control records? Any use of assert for verification logic (behaviour under python -O)?
+8. Any error in the paper itself that the computation reveals, with exact line.
+
+Be concrete and verify claims by running code where possible. Do not modify files.

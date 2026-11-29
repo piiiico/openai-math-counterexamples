@@ -1,0 +1,9 @@
+negative control: q-in-5E
+FAIL: Q not in 5E(k0) (direct enumeration)
+FAIL: Q not in 5E(k): [#E(k)/5] Q != O
+FAIL: Q not in 5E(k0) for each of the four branch-point origins
+FAIL: Q has order 40 for each of the four branch-point origins
+FAIL: P is not a k0-point (fibre over this Q not split over k0; a property of this Q, not a hypothesis of the lemma)
+FAIL: weighted sum is nonzero in E(k)/5E(k)
+FAIL: 4Q is nonzero in E(k)/5E(k)
+RESULT: fails
