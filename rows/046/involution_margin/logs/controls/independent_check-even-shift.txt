@@ -1,0 +1,48 @@
+negative control: even-shift
+ok: class b = (0,1): sigma is an involution reversing both shifts and raising weight, d matches eq:frattini-differential with d^2 = 0, 8 free pairs, rank(sigma + id) = 8, and each of the two complements (v in xi, eta, xi + eta without u) is homogeneous with ranks 8/8/16, ker d = im d = dC, leading terms dC, rank(C, sigma C) = 16 and relators spanning im(sigma + id)
+ok: class b = (0,3): sigma is an involution reversing both shifts and raising weight, d matches eq:frattini-differential with d^2 = 0, 8 free pairs, rank(sigma + id) = 8, and each of the two complements (v in xi, eta, xi + eta without u) is homogeneous with ranks 8/8/16, ker d = im d = dC, leading terms dC, rank(C, sigma C) = 16 and relators spanning im(sigma + id)
+ok: class b = (1,0): sigma is an involution reversing both shifts and raising weight, d matches eq:frattini-differential with d^2 = 0, 8 free pairs, rank(sigma + id) = 8, and each of the two complements (v in xi, eta, xi + eta without u) is homogeneous with ranks 8/8/16, ker d = im d = dC, leading terms dC, rank(C, sigma C) = 16 and relators spanning im(sigma + id)
+ok: class b = (1,1): sigma is an involution reversing both shifts and raising weight, d matches eq:frattini-differential with d^2 = 0, 8 free pairs, rank(sigma + id) = 8, and each of the two complements (v in xi, eta, xi + eta without u) is homogeneous with ranks 8/8/16, ker d = im d = dC, leading terms dC, rank(C, sigma C) = 16 and relators spanning im(sigma + id)
+ok: class b = (1,2): sigma is an involution reversing both shifts and raising weight, d matches eq:frattini-differential with d^2 = 0, 8 free pairs, rank(sigma + id) = 8, and each of the two complements (v in xi, eta, xi + eta without u) is homogeneous with ranks 8/8/16, ker d = im d = dC, leading terms dC, rank(C, sigma C) = 16 and relators spanning im(sigma + id)
+ok: class b = (1,3): sigma is an involution reversing both shifts and raising weight, d matches eq:frattini-differential with d^2 = 0, 8 free pairs, rank(sigma + id) = 8, and each of the two complements (v in xi, eta, xi + eta without u) is homogeneous with ranks 8/8/16, ker d = im d = dC, leading terms dC, rank(C, sigma C) = 16 and relators spanning im(sigma + id)
+ok: class b = (2,1): sigma is an involution reversing both shifts and raising weight, d matches eq:frattini-differential with d^2 = 0, 8 free pairs, rank(sigma + id) = 8, and each of the two complements (v in xi, eta, xi + eta without u) is homogeneous with ranks 8/8/16, ker d = im d = dC, leading terms dC, rank(C, sigma C) = 16 and relators spanning im(sigma + id)
+ok: class b = (2,3): sigma is an involution reversing both shifts and raising weight, d matches eq:frattini-differential with d^2 = 0, 8 free pairs, rank(sigma + id) = 8, and each of the two complements (v in xi, eta, xi + eta without u) is homogeneous with ranks 8/8/16, ker d = im d = dC, leading terms dC, rank(C, sigma C) = 16 and relators spanning im(sigma + id)
+ok: class b = (3,0): sigma is an involution reversing both shifts and raising weight, d matches eq:frattini-differential with d^2 = 0, 8 free pairs, rank(sigma + id) = 8, and each of the two complements (v in xi, eta, xi + eta without u) is homogeneous with ranks 8/8/16, ker d = im d = dC, leading terms dC, rank(C, sigma C) = 16 and relators spanning im(sigma + id)
+ok: class b = (3,1): sigma is an involution reversing both shifts and raising weight, d matches eq:frattini-differential with d^2 = 0, 8 free pairs, rank(sigma + id) = 8, and each of the two complements (v in xi, eta, xi + eta without u) is homogeneous with ranks 8/8/16, ker d = im d = dC, leading terms dC, rank(C, sigma C) = 16 and relators spanning im(sigma + id)
+ok: class b = (3,2): sigma is an involution reversing both shifts and raising weight, d matches eq:frattini-differential with d^2 = 0, 8 free pairs, rank(sigma + id) = 8, and each of the two complements (v in xi, eta, xi + eta without u) is homogeneous with ranks 8/8/16, ker d = im d = dC, leading terms dC, rank(C, sigma C) = 16 and relators spanning im(sigma + id)
+ok: class b = (3,3): sigma is an involution reversing both shifts and raising weight, d matches eq:frattini-differential with d^2 = 0, 8 free pairs, rank(sigma + id) = 8, and each of the two complements (v in xi, eta, xi + eta without u) is homogeneous with ranks 8/8/16, ker d = im d = dC, leading terms dC, rank(C, sigma C) = 16 and relators spanning im(sigma + id)
+FAIL: class b = (2,0): sigma is an involution reversing both shifts and raising weight, d matches eq:frattini-differential with d^2 = 0, 8 free pairs, rank(sigma + id) = 8, and each of the two complements (v in xi, eta, xi + eta without u) is homogeneous with ranks 8/8/16, ker d = im d = dC, leading terms dC, rank(C, sigma C) = 16 and relators spanning im(sigma + id) [failed: fixed_points = 0; free_pairs = 8; u != 0; rank_sigma_plus_id = 8; complement forms = linear forms without u, exactly 2; v=16 homogeneous; v=16 ker_d_eq_im_d; v=16 leading_ok; v=16 relators_span_imposing; v=16 rank_C = 8; v=16 rank_dC = 8; v=16 rank_C_dC = 16; v=16 rank_g_sigma_g = 16; v=2 homogeneous; v=2 ker_d_eq_im_d; v=2 leading_ok; v=2 relators_span_imposing; v=2 rank_C = 8; v=2 rank_dC = 8; v=2 rank_C_dC = 16; v=2 rank_g_sigma_g = 16; v=18 homogeneous; v=18 ker_d_eq_im_d; v=18 leading_ok; v=18 relators_span_imposing; v=18 rank_C = 8; v=18 rank_dC = 8; v=18 rank_C_dC = 16; v=18 rank_g_sigma_g = 16]
+FAIL: coverage: the per-class records are the 12 odd classes in the conventional order (got 13 records)
+FAIL: coverage: the set of record classes equals the lattice shift classes -2v
+ok: assembly: relators = 24 (got 24)
+FAIL: assembly: global rank of g, sigma(g) = 48 (got 12)
+FAIL: assembly: Frattini rank of L modulo the selected relators = 24 (got 45)
+FAIL: assembly: involution quotient rank (worst case over classes) = 24 (got 30)
+FAIL: assembly: for each choice (b, v), rank of the selected relators = rank(sigma + id), so the selected and full quotients agree [mismatch: (2,0) v=16: 1 vs 6; (2,0) v=2: 4 vs 6; (2,0) v=18: 3 vs 6]
+ok: polynomials: P = 3t(1+t+t^2+t^3)^2 (P = [0, 3, 6, 9, 12, 9, 6, 3])
+ok: polynomials: G = 3t(1+t)(1+t^2)^2 (G = [0, 3, 3, 6, 6, 3, 3])
+ok: polynomials: t(1+t^2)(1+t+t^2+t^3) = t(1+t)(1+t^2)^2
+ok: polynomials: P = (1+t)G
+ok: polynomials: P - relator_cost = G
+ok: margin: 4t < 1 at t = 49/200
+ok: margin: t^2 = 2401/40000 > 3/50
+ok: margin: lower bound 102817827/100000000 < G(t) = 65806513251003/64000000000000
+ok: margin: lower bound = 102817827/100000000
+ok: margin: lower bound > 257/250
+ok: margin: G(t) > 257/250
+ok: margin: 1 - P + cost + 1/100 + 1/100 = 1 - G + 1/50
+ok: margin: expression -526513251003/64000000000000 < -1/125
+ok: margin: monodromy cost < 1/100 from J = 579
+ok: thresholds: G has nonnegative coefficients and positive t coefficient
+ok: thresholds: all five brackets exist, f(0) < c <= f(1/4)
+ok: thresholds: 49/200 lies above all five root brackets (G=1: 240236142538, G=51/50: 243619510542, G=257/250: 244962033879, bound route: 244964504822, t^2=3/50: 244948974278; scale 10^12)
+ok: counts: Schreier rank of K = 97 (want 97)
+ok: counts: rank of K from the Euler characteristic = 97 (want 97)
+ok: counts: rank of Pi = 47 (want 47)
+FAIL: counts: Frattini rank of L modulo the selected relators = 45, compared with the geometric rank 24 of Pi_pair
+ok: counts: excluded parameter points = 5 (want 5)
+ok: counts: rank of Gamma = 4 (want 4)
+ok: counts: marking collisions = 24 (want 24)
+ok: counts: the shift classes -2v are exactly the 12 odd classes
+summary_sha256 = 99469eb16e9612a6672d7e86c2f47b0b9ddb495a91c2524f2a8d6965d2dff721
+RESULT: fails

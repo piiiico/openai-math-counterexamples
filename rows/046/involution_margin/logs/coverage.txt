@@ -1,0 +1,15 @@
+Command (from the packet directory): uv tool run --from coverage==7.10.7 coverage run --branch --include=check.py -m unittest test_check; coverage report -m
+Name       Stmts   Miss Branch BrPart  Cover   Missing
+------------------------------------------------------
+check.py     357      8     90      2    98%   455, 671-677
+------------------------------------------------------
+TOTAL        357      8     90      2    98%
+
+Command (from independent/): uv tool run --from coverage==7.10.7 coverage run --branch --include=independent_check.py -m unittest test_independent; coverage report -m
+Name                   Stmts   Miss Branch BrPart  Cover   Missing
+------------------------------------------------------------------
+independent_check.py     466     47    144     17    89%   77, 141, 167, 192, 221, 262, 283->288, 414, 501, 572, 574, 638, 659, 723, 789, 796, 798, 925, 929-952, 956-963
+------------------------------------------------------------------
+TOTAL                    466     47    144     17    89%
+
+Subprocess runs (the controls under python3 and python3 -O) are not measured in-process.

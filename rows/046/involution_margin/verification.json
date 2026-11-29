@@ -1,0 +1,116 @@
+{
+  "verified_at": "2026-11-29T20:30:01Z",
+  "command": "bash reproduce.sh",
+  "exit_status": 0,
+  "environment": {
+    "python": "3.13.15",
+    "os": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+    "dependencies": "standard library only"
+  },
+  "workspace_base": "c49d4b4",
+  "source_commit": "fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb",
+  "destination_base": "60945ff142fe695d3046da81815e54c040a070ad",
+  "summary_sha256": "226d8bc94755ec72b199652f30dc9d6fc3d49faa5ce858f0961b0b52e43b9013",
+  "outputs": {
+    "output.txt": "fe6fef559244ac1d35b6766be53ccf350a7a271198ca0362c7337eba2e7ec0f3",
+    "independent/output.txt": "ff19c03b2aea499b250abe66de5d07e7f0a97f29d432157c9dc24423fc7f8632"
+  },
+  "results": {
+    "check_py": {
+      "checks": 57,
+      "result": "holds",
+      "runtime_seconds_approx": 0.16
+    },
+    "independent": {
+      "checks": 44,
+      "result": "holds",
+      "runtime_seconds_approx": 0.16
+    },
+    "negative_controls": {
+      "even-shift": {
+        "check_py": [
+          1,
+          1
+        ],
+        "independent": [
+          1,
+          1
+        ],
+        "records": {
+          "check_py": "logs/controls/check-even-shift.txt",
+          "independent": "logs/controls/independent_check-even-shift.txt"
+        }
+      },
+      "odd-complement": {
+        "check_py": [
+          1,
+          1
+        ],
+        "independent": [
+          1,
+          1
+        ],
+        "records": {
+          "check_py": "logs/controls/check-odd-complement.txt",
+          "independent": "logs/controls/independent_check-odd-complement.txt"
+        }
+      },
+      "d-no-shift": {
+        "check_py": [
+          1,
+          1
+        ],
+        "independent": [
+          1,
+          1
+        ],
+        "records": {
+          "check_py": "logs/controls/check-d-no-shift.txt",
+          "independent": "logs/controls/independent_check-d-no-shift.txt"
+        }
+      },
+      "t-quarter": {
+        "check_py": [
+          1,
+          1
+        ],
+        "independent": [
+          1,
+          1
+        ],
+        "records": {
+          "check_py": "logs/controls/check-t-quarter.txt",
+          "independent": "logs/controls/independent_check-t-quarter.txt"
+        }
+      },
+      "t-6-25": {
+        "check_py": [
+          1,
+          1
+        ],
+        "independent": [
+          1,
+          1
+        ],
+        "records": {
+          "check_py": "logs/controls/check-t-6-25.txt",
+          "independent": "logs/controls/independent_check-t-6-25.txt"
+        }
+      },
+      "drop-block": {
+        "check_py": [
+          1,
+          1
+        ],
+        "independent": [
+          1,
+          1
+        ],
+        "records": {
+          "check_py": "logs/controls/check-drop-block.txt",
+          "independent": "logs/controls/independent_check-drop-block.txt"
+        }
+      }
+    }
+  }
+}
