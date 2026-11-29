@@ -1,0 +1,25 @@
+ok   certificate.json: 55 entries, one per 2 <= d < n <= 12, y indexed by the odd k with d < k <= n
+ok   (C1) every recorded bound equals E|s_n - p| exactly (Lemma 4)
+ok   degree 2: B(n,2) = 1 for every n <= 12 (closed-form certificate y_k = -1)
+ok   D(4,3) = truth tables with fhat([4]) = 0: 12870 in 769 degree-3 classes
+ok   Lemma 6: |D(5,3)| = 807980 in 155865 classes, |D(6,3)| = 16750860
+ok   (C2) A(5,3) = 3/2, A(6,3) = 3/2 (Lemma 7), A(7,3) = 3/2 (Lemmas 6, 7)
+ok   majority of x_1, x_2, x_3 on 7 variables: degree 3, L = 3/2 (attains A(n,3))
+     n= 2  U(n,d) for d=2..2: 1
+     n= 3  U(n,d) for d=2..3: 1, 3/2
+     n= 4  U(n,d) for d=2..4: 1, 3/2, 3/2
+     n= 5  U(n,d) for d=2..5: 1, 3/2, 3/2, 15/8
+     n= 6  U(n,d) for d=2..6: 1, 3/2, 3/2, 15/8, 15/8
+     n= 7  U(n,d) for d=2..7: 1, 3/2, 7/4, 15/8, 15/8, 35/16
+     n= 8  U(n,d) for d=2..8: 1, 3/2, 7/4, 15/8, 15/8, 35/16, 35/16
+     n= 9  U(n,d) for d=2..9: 1, 3/2, 7/4, 33/16, 33/16, 35/16, 35/16, 315/128
+     n=10  U(n,d) for d=2..10: 1, 3/2, 15/8, 17/8, 17/8, 35/16, 35/16, 315/128, 315/128
+     n=11  U(n,d) for d=2..11: 1, 3/2, 2, 17/8, 17/8, 19/8, 305/128, 315/128, 315/128, 693/256
+     n=12  U(n,d) for d=2..12: 1, 3/2, 2, 9/4, 73/32, 39/16, 39/16, 315/128, 315/128, 693/256, 693/256  [U^2 > d at d=[5]]
+ok   (C3) U(n,d)^2 <= d for every 2 <= d <= n <= 11
+ok   equality: U(n,d)^2 < d except at (n,d) = (11, 4), so for n <= 10 only dictators attain ratio 1 (at n = 11 a degree-4 f with sum 2 is not excluded)
+ok   n = 12: the only unresolved degree is d=5 with U(12,5) = 9/4 (first open case: degree 5, L = 9/4)
+ok   R_n^2 = 1 for 1 <= n <= 11: upper bound from (C1)-(C3), attained by the dictator x_n (row-192 masks: n=1 -> 2, n=4 -> 43690)
+ok   canonical results equal the independent implementation's (SHA-256)  [sha256 7f6c7fef227e10728bd4a6577f194d4fe3beef84d577ae0458cfcffaca9bb374]
+12 checks
+RESULT: holds -- every nonconstant Boolean f on n <= 11 variables has sum_i fhat({i}) <= sqrt(deg f), with equality for dictators; a C >= 1 witness needs n >= 12

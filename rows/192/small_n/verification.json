@@ -1,0 +1,155 @@
+{
+ "verified_at": "2026-11-29T19:14:34Z",
+ "command": "INDEPENDENT=1 bash reproduce.sh",
+ "exit_status": 0,
+ "runtime_seconds_approx": 101,
+ "environment": {
+  "python": "3.13.15",
+  "os": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+  "gcc": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+  "uv": "uv 0.12.21 (7af826859 2026-09-29 x86_64-unknown-linux-gnu)",
+  "coverage": "coverage==7.10.7 (uv tool run)",
+  "cpu_threads": 12
+ },
+ "workspace_base": "0c813ef3b6f6e804ce64bcb78688362828489c85",
+ "source_commit": "fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb",
+ "source_identical_at": "1581d4cbdd69a0faf34b2089614fe2a814316a6a",
+ "destination_base": "60945ff142fe695d3046da81815e54c040a070ad",
+ "results": {
+  "claim": "for 1 <= n <= 11, every nonconstant Boolean f on n variables has sum_i fhat({i}) <= sqrt(deg f), with equality for the dictators; for n <= 10 only the dictators attain it",
+  "check_py": {
+   "checks": 12,
+   "result": "holds",
+   "runtime_seconds_approx": 2.5
+  },
+  "independent": {
+   "checks_passed": 509,
+   "checks_failed": 0,
+   "result": "holds",
+   "unit_tests": 17,
+   "language": "C11 with OpenMP (gcc -std=c11 -O2 -fopenmp) and standard-library Python",
+   "n5_full_scan_seconds_approx": 4
+  },
+  "tests": {
+   "count": 33,
+   "normal": "OK",
+   "optimized": "OK"
+  },
+  "negative_controls": {
+   "no-granularity": {
+    "check_py": [
+     1,
+     1
+    ]
+   },
+   "no-exact-d3": {
+    "check_py": [
+     1,
+     1
+    ]
+   },
+   "extend-to-n12": {
+    "check_py": [
+     1,
+     1
+    ]
+   },
+   "tamper-certificate": {
+    "check_py": [
+     1,
+     1
+    ]
+   },
+   "wrong-top-coefficient": {
+    "check_py": [
+     1,
+     1
+    ]
+   },
+   "bucket-key-drop": {
+    "check_py": [
+     1,
+     1
+    ]
+   }
+  },
+  "independent_negative_controls": {
+   "no-granularity": [
+    1,
+    1
+   ],
+   "no-exact-d3": [
+    1,
+    1
+   ],
+   "extend-to-n12": [
+    1,
+    1
+   ],
+   "tamper-certificate": [
+    1,
+    1
+   ],
+   "bucket-key-drop": [
+    1,
+    1
+   ]
+  },
+  "negative_controls_note": "exit statuses under [python3, python3 -O]; every control also prints 'RESULT: fails'",
+  "exact_values": {
+   "D43": 12870,
+   "D43_classes": 769,
+   "D53": 807980,
+   "D53_classes": 155865,
+   "D63": 16750860,
+   "A53": "3/2",
+   "A63": "3/2",
+   "A73": "3/2",
+   "B73": "7/4",
+   "open12": [
+    [
+     5,
+     "9/4"
+    ]
+   ],
+   "tie11": [
+    [
+     4,
+     "2"
+    ]
+   ],
+   "certificates": 55,
+   "certificates_lp_optimal": 55
+  },
+  "canonical": {
+   "sha256": "7f6c7fef227e10728bd4a6577f194d4fe3beef84d577ae0458cfcffaca9bb374",
+   "serialization": "json.dumps(results, sort_keys=True, separators=(',',':')), keys A63, A73, B, D53, D63, R2, U, open12",
+   "agreement": "check.py and independent/verify.py with f192.c"
+  },
+  "output_txt_sha256": "661279303d1cc08ea9eb6c38305893de434f7ecbac0dcdcdc5a94ef54f3e6b36",
+  "branch_coverage_check_py": "99% (only the __main__ guard uncovered)",
+  "ai_review": "OpenAI Codex CLI 0.172.0, gpt-6.2-sol, read-only, 2026-11-29; no blocking issue; see REVIEW.md",
+  "human_review": "none"
+ },
+ "file_sha256": {
+  "check.py": "eccdf45f87eb1b11fe8f15be71373765947ced5e056c20395555fac5fc6d2661",
+  "test_check.py": "54da83c0c8ebca68d125fa60dc8a31379cabdd0fd9bdd4eb5ff6d98641603fbd",
+  "make_certificate.py": "02a102e75cdf216137ab51ec5c15b6682347ddec7ff5f3769a0ae3c9bfccbf59",
+  "certificate.json": "33d5348077c88b168c17a74564fb32b0881c4c662b3d485261248363f3fb2769",
+  "reproduce.sh": "74cbdd5bcfeeede91382380fbea63c4d3a43fe5214c480859211b1718e9f8fcd",
+  "output.txt": "661279303d1cc08ea9eb6c38305893de434f7ecbac0dcdcdc5a94ef54f3e6b36",
+  "PROOF.md": "aaa452f5d7bc6ba682e2b5e1abeb245cb3cecdbbeb51de112ce62f4d3c809282",
+  "README.md": "940ff33258c7e7735967e2d9f48471614e5c60f25070757e93e34b4e1aaab024",
+  "REVIEW.md": "fb151bb3f16ac968700b0758d229a40908f8c11ab732eb455a48ea6264d6c3d4",
+  "LICENSE": "957a1d8af769cbbdd3e9b69a59dbe9f46ad75ceb199fce755a6deb84ab9c7017",
+  "independent/TASK.md": "7cbbcab787ccf0d67245391059da4ecdda8d4095845106e35a552be84d122d68",
+  "independent/f192.c": "990a5621fef339431e1e93e65980aee146d4773eba847f552ee9e5f27fe96223",
+  "independent/verify.py": "cfc6be839e122c37566307e9ec36ffea3d6d48af2c112048851193576f0ef56e",
+  "independent/test_independent.py": "bacaf0d46f86769601695ff7e40ba29ec25ebc09fc3691922c354096170e572e",
+  "independent/run.sh": "3157e9d188ebd933d71f01467b7d50e958d7bcec15c41ec32c8945ba1616ef43",
+  "independent/output.txt": "8274ead2923f9eb9d7e93c4f793207c45610f413f92f44a000a24bb5cefc67e0",
+  "logs/reproduce.log": "c095405b57c7656b1664ef63e2da13e4f7ac9a172bffa1e7580ee252bf82a84c",
+  "logs/coverage.txt": "2abdac9a4451e2dfc0cbbfe226d8c5f2fd385bb560b44b0263bb9a1282d85045",
+  "logs/codex-review.txt": "9dd3e4584c21619061e06fb911e95af6259f57738e5a9a1b3a0ec388a2d08f0e"
+ }
+}

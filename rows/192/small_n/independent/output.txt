@@ -1,0 +1,256 @@
+family192_small_n: independent implementation (f192.c + verify.py)
+== T1: every Boolean function on n <= 5 variables (Gray-code scan, exact Walsh spectra)
+T1 n=1 deg=0 count=2 max_L=0
+T1 n=1 deg=1 count=2 max_L=1
+T1 n=1 max L^2/deg (all degrees, L > 0) = 1; witness 0x2 (deg 1, L 1)
+T1 n=1 max L^2/deg (degree >= 2, L > 0): none
+T1 n=2 deg=0 count=2 max_L=0
+T1 n=2 deg=1 count=4 max_L=1
+T1 n=2 deg=2 count=10 max_L=1
+T1 n=2 max L^2/deg (all degrees, L > 0) = 1; witness 0xa (deg 1, L 1)
+T1 n=2 max L^2/deg (degree >= 2, L > 0) = 1/2; witness 0x8 (deg 2, L 1)
+T1 n=3 deg=0 count=2 max_L=0
+T1 n=3 deg=1 count=6 max_L=1
+T1 n=3 deg=2 count=62 max_L=1
+T1 n=3 deg=3 count=186 max_L=3/2
+T1 n=3 max L^2/deg (all degrees, L > 0) = 1; witness 0xaa (deg 1, L 1)
+T1 n=3 max L^2/deg (degree >= 2, L > 0) = 3/4; witness 0xe8 (deg 3, L 3/2)
+T1 n=4 deg=0 count=2 max_L=0
+T1 n=4 deg=1 count=8 max_L=1
+T1 n=4 deg=2 count=212 max_L=1
+T1 n=4 deg=3 count=12648 max_L=3/2
+T1 n=4 deg=4 count=52666 max_L=3/2
+T1 n=4 max L^2/deg (all degrees, L > 0) = 1; witness 0xaaaa (deg 1, L 1)
+T1 n=4 max L^2/deg (degree >= 2, L > 0) = 3/4; witness 0xe8e8 (deg 3, L 3/2)
+T1 n=5 deg=0 count=2 max_L=0
+T1 n=5 deg=1 count=10 max_L=1
+T1 n=5 deg=2 count=540 max_L=1
+T1 n=5 deg=3 count=807428 max_L=3/2
+T1 n=5 deg=4 count=600272410 max_L=3/2
+T1 n=5 deg=5 count=3693886906 max_L=15/8
+T1 n=5 max L^2/deg (all degrees, L > 0) = 1; witness 0xaaaaaaaa (deg 1, L 1)
+T1 n=5 max L^2/deg (degree >= 2, L > 0) = 3/4; witness 0xe8e8e8e8 (deg 3, L 3/2)
+T1 pure-Python re-enumeration for n <= 3 agrees with the C scan
+T1 |D(5,3)| = 807980
+== T2: D(6,3) explicitly; A(6,3); A(7,3) by Lemma 6 alone
+T2 |D(4,3)| = 12870 in 769 classes of equal degree-3 coefficients
+T2 |D(5,3)| = 807980 in 155865 classes of equal degree-3 coefficients
+T2 A(5,3) = max L over D(5,3) = 3/2
+T2 |D(6,3)| = 16750860 ordered pairs within classes; every member has degree <= 3 by its own 64-point Walsh transform
+T2 completeness probe: 1000000 pairs from different classes, 0 of degree <= 3
+T2 A(6,3) = 3/2; witness 0x7eeefac0fca08881 (deg 3, L 3/2)
+T2 cross-check, Lemma 7: max (L + E) over D(5,3) = 3/2
+T2 D(6,3) grouped by 20 degree-3 coefficients: 6340097 groups
+T2 A(7,3) = max over groups of (max (L - E) + max (L + E))/2 = 3/2
+T2 A(7,3) witness on 7 variables: 0xfcc0fcc0fcc0fcc0fcc0fcc0fcc0fcc0 (deg 3, L 3/2)
+T2 cross-check, Lemma 7: max (L + E) over D(6,3) = 3/2
+== T3: certificates evaluated at every point of the cube (literal e_k, no Krawtchouk formula)
+T3 B(3,2) = 1  [y3=-1; recomputed 1: equal]
+T3 B(4,2) = 1  [y3=-1; recomputed 1: equal]
+T3 B(4,3) = 3/2  [y=0; recomputed 3/2: equal]
+T3 B(5,2) = 1  [y3=-1, y5=-1; recomputed 1: equal]
+T3 B(5,3) = 3/2  [y5=1; recomputed 3/2: equal]
+T3 B(5,4) = 3/2  [y5=1; recomputed 3/2: equal]
+T3 B(6,2) = 1  [y3=-1, y5=-1; recomputed 1: equal]
+T3 B(6,3) = 3/2  [y5=1; recomputed 3/2: equal]
+T3 B(6,4) = 3/2  [y5=1; recomputed 3/2: equal]
+T3 B(6,5) = 15/8  [y=0; recomputed 15/8: equal]
+T3 B(7,2) = 1  [y3=-1, y5=-1, y7=-1; recomputed 1: equal]
+T3 B(7,3) = 7/4  [y5=1/3, y7=0; recomputed 7/4: equal]
+T3 B(7,4) = 7/4  [y5=1/3, y7=0; recomputed 7/4: equal]
+T3 B(7,5) = 15/8  [y7=-1; recomputed 15/8: equal]
+T3 B(7,6) = 15/8  [y7=-1; recomputed 15/8: equal]
+T3 B(8,2) = 1  [y3=-1, y5=-1, y7=-1; recomputed 1: equal]
+T3 B(8,3) = 9/5  [y5=1/5, y7=-2/5; recomputed 9/5: equal]
+T3 B(8,4) = 9/5  [y5=1/5, y7=-2/5; recomputed 9/5: equal]
+T3 B(8,5) = 15/8  [y7=-1; recomputed 15/8: equal]
+T3 B(8,6) = 15/8  [y7=-1; recomputed 15/8: equal]
+T3 B(8,7) = 35/16  [y=0; recomputed 35/16: equal]
+T3 B(9,2) = 1  [y3=-1, y5=-1, y7=-1, y9=-1; recomputed 1: equal]
+T3 B(9,3) = 9/5  [y5=1/5, y7=-2/5, y9=-9/5; recomputed 9/5: equal]
+T3 B(9,4) = 9/5  [y5=1/5, y7=-2/5, y9=-9/5; recomputed 9/5: equal]
+T3 B(9,5) = 25/12  [y7=-1/3, y9=-1/3; recomputed 25/12: equal]
+T3 B(9,6) = 25/12  [y7=-1/3, y9=-1/3; recomputed 25/12: equal]
+T3 B(9,7) = 35/16  [y9=1; recomputed 35/16: equal]
+T3 B(9,8) = 35/16  [y9=1; recomputed 35/16: equal]
+T3 B(10,2) = 1  [y3=-1, y5=-1, y7=-1, y9=-1; recomputed 1: equal]
+T3 B(10,3) = 2  [y5=1/9, y7=-2/15, y9=-1/5; recomputed 2: equal]
+T3 B(10,4) = 2  [y5=1/9, y7=-2/15, y9=-1/5; recomputed 2: equal]
+T3 B(10,5) = 17/8  [y7=-1/5, y9=1/5; recomputed 17/8: equal]
+T3 B(10,6) = 17/8  [y7=-1/5, y9=1/5; recomputed 17/8: equal]
+T3 B(10,7) = 35/16  [y9=1; recomputed 35/16: equal]
+T3 B(10,8) = 35/16  [y9=1; recomputed 35/16: equal]
+T3 B(10,9) = 315/128  [y=0; recomputed 315/128: equal]
+T3 B(11,2) = 1  [y3=-1, y5=-1, y7=-1, y9=-1, y11=-1; recomputed 1: equal]
+T3 B(11,3) = 143/70  [y5=3/35, y7=-18/175, y9=13/175, y11=44/35; recomputed 143/70: equal]
+T3 B(11,4) = 143/70  [y5=3/35, y7=-18/175, y9=13/175, y11=44/35; recomputed 143/70: equal]
+T3 B(11,5) = 17/8  [y7=-1/5, y9=1/5, y11=2; recomputed 17/8: equal]
+T3 B(11,6) = 17/8  [y7=-1/5, y9=1/5, y11=2; recomputed 17/8: equal]
+T3 B(11,7) = 229/96  [y9=1/3, y11=2/3; recomputed 229/96: equal]
+T3 B(11,8) = 229/96  [y9=1/3, y11=2/3; recomputed 229/96: equal]
+T3 B(11,9) = 315/128  [y11=-1; recomputed 315/128: equal]
+T3 B(11,10) = 315/128  [y11=-1; recomputed 315/128: equal]
+T3 B(12,2) = 1  [y3=-1, y5=-1, y7=-1, y9=-1, y11=-1; recomputed 1: equal]
+T3 B(12,3) = 37/18  [y5=1/9, y7=-2/27, y9=1/27, y11=28/27; recomputed 37/18: equal]
+T3 B(12,4) = 37/18  [y5=1/9, y7=-2/27, y9=1/27, y11=28/27; recomputed 37/18: equal]
+T3 B(12,5) = 331/144  [y7=-1/9, y9=1/45, y11=2/9; recomputed 331/144: equal]
+T3 B(12,6) = 331/144  [y7=-1/9, y9=1/45, y11=2/9; recomputed 331/144: equal]
+T3 B(12,7) = 39/16  [y9=3/35, y11=-4/7; recomputed 39/16: equal]
+T3 B(12,8) = 39/16  [y9=3/35, y11=-4/7; recomputed 39/16: equal]
+T3 B(12,9) = 315/128  [y11=-1; recomputed 315/128: equal]
+T3 B(12,10) = 315/128  [y11=-1; recomputed 315/128: equal]
+T3 B(12,11) = 693/256  [y=0; recomputed 693/256: equal]
+T3 every certificate's y indices are exactly the odd k in (d, n]: yes
+T3 B(1,1) = M_1 = E|s_1| = 1
+T3 B(2,2) = M_2 = E|s_2| = 1
+T3 B(3,3) = M_3 = E|s_3| = 3/2
+T3 B(4,4) = M_4 = E|s_4| = 3/2
+T3 B(5,5) = M_5 = E|s_5| = 15/8
+T3 B(6,6) = M_6 = E|s_6| = 15/8
+T3 B(7,7) = M_7 = E|s_7| = 35/16
+T3 B(8,8) = M_8 = E|s_8| = 35/16
+T3 B(9,9) = M_9 = E|s_9| = 315/128
+T3 B(10,10) = M_10 = E|s_10| = 315/128
+T3 B(11,11) = M_11 = E|s_11| = 693/256
+T3 B(12,12) = M_12 = E|s_12| = 693/256
+== T3: assembly U(n,d) = floor_{2^(1-d)} min{B(n,d), (n/(n-1)) U(n-1, min(d,n-1)), X(n,d)}
+U(2,2) = 1  [B=1, avg=2]  U^2 <= d: yes
+U(3,2) = 1  [B=1, avg=3/2]  U^2 <= d: yes
+U(3,3) = 3/2  [B=3/2, avg=3/2]  U^2 <= d: yes
+U(4,2) = 1  [B=1, avg=4/3]  U^2 <= d: yes
+U(4,3) = 3/2  [B=3/2, avg=2]  U^2 <= d: yes
+U(4,4) = 3/2  [B=3/2, avg=2]  U^2 <= d: yes
+U(5,2) = 1  [B=1, avg=5/4]  U^2 <= d: yes
+U(5,3) = 3/2  [B=3/2, avg=15/8]  U^2 <= d: yes
+U(5,4) = 3/2  [B=3/2, avg=15/8]  U^2 <= d: yes
+U(5,5) = 15/8  [B=15/8, avg=15/8]  U^2 <= d: yes
+U(6,2) = 1  [B=1, avg=6/5]  U^2 <= d: yes
+U(6,3) = 3/2  [B=3/2, avg=9/5]  U^2 <= d: yes
+U(6,4) = 3/2  [B=3/2, avg=9/5]  U^2 <= d: yes
+U(6,5) = 15/8  [B=15/8, avg=9/4]  U^2 <= d: yes
+U(6,6) = 15/8  [B=15/8, avg=9/4]  U^2 <= d: yes
+U(7,2) = 1  [B=1, avg=7/6]  U^2 <= d: yes
+U(7,3) = 3/2  [B=7/4, avg=7/4, X=3/2]  U^2 <= d: yes
+U(7,4) = 7/4  [B=7/4, avg=7/4]  U^2 <= d: yes
+U(7,5) = 15/8  [B=15/8, avg=35/16]  U^2 <= d: yes
+U(7,6) = 15/8  [B=15/8, avg=35/16]  U^2 <= d: yes
+U(7,7) = 35/16  [B=35/16, avg=35/16]  U^2 <= d: yes
+U(8,2) = 1  [B=1, avg=8/7]  U^2 <= d: yes
+U(8,3) = 3/2  [B=9/5, avg=12/7]  U^2 <= d: yes
+U(8,4) = 7/4  [B=9/5, avg=2]  U^2 <= d: yes
+U(8,5) = 15/8  [B=15/8, avg=15/7]  U^2 <= d: yes
+U(8,6) = 15/8  [B=15/8, avg=15/7]  U^2 <= d: yes
+U(8,7) = 35/16  [B=35/16, avg=5/2]  U^2 <= d: yes
+U(8,8) = 35/16  [B=35/16, avg=5/2]  U^2 <= d: yes
+U(9,2) = 1  [B=1, avg=9/8]  U^2 <= d: yes
+U(9,3) = 3/2  [B=9/5, avg=27/16]  U^2 <= d: yes
+U(9,4) = 7/4  [B=9/5, avg=63/32]  U^2 <= d: yes
+U(9,5) = 33/16  [B=25/12, avg=135/64]  U^2 <= d: yes
+U(9,6) = 33/16  [B=25/12, avg=135/64]  U^2 <= d: yes
+U(9,7) = 35/16  [B=35/16, avg=315/128]  U^2 <= d: yes
+U(9,8) = 35/16  [B=35/16, avg=315/128]  U^2 <= d: yes
+U(9,9) = 315/128  [B=315/128, avg=315/128]  U^2 <= d: yes
+U(10,2) = 1  [B=1, avg=10/9]  U^2 <= d: yes
+U(10,3) = 3/2  [B=2, avg=5/3]  U^2 <= d: yes
+U(10,4) = 15/8  [B=2, avg=35/18]  U^2 <= d: yes
+U(10,5) = 17/8  [B=17/8, avg=55/24]  U^2 <= d: yes
+U(10,6) = 17/8  [B=17/8, avg=55/24]  U^2 <= d: yes
+U(10,7) = 35/16  [B=35/16, avg=175/72]  U^2 <= d: yes
+U(10,8) = 35/16  [B=35/16, avg=175/72]  U^2 <= d: yes
+U(10,9) = 315/128  [B=315/128, avg=175/64]  U^2 <= d: yes
+U(10,10) = 315/128  [B=315/128, avg=175/64]  U^2 <= d: yes
+U(11,2) = 1  [B=1, avg=11/10]  U^2 <= d: yes
+U(11,3) = 3/2  [B=143/70, avg=33/20]  U^2 <= d: yes
+U(11,4) = 2  [B=143/70, avg=33/16]  U^2 <= d: yes
+U(11,5) = 17/8  [B=17/8, avg=187/80]  U^2 <= d: yes
+U(11,6) = 17/8  [B=17/8, avg=187/80]  U^2 <= d: yes
+U(11,7) = 19/8  [B=229/96, avg=77/32]  U^2 <= d: yes
+U(11,8) = 305/128  [B=229/96, avg=77/32]  U^2 <= d: yes
+U(11,9) = 315/128  [B=315/128, avg=693/256]  U^2 <= d: yes
+U(11,10) = 315/128  [B=315/128, avg=693/256]  U^2 <= d: yes
+U(11,11) = 693/256  [B=693/256, avg=693/256]  U^2 <= d: yes
+U(12,2) = 1  [B=1, avg=12/11]  U^2 <= d: yes
+U(12,3) = 3/2  [B=37/18, avg=18/11]  U^2 <= d: yes
+U(12,4) = 2  [B=37/18, avg=24/11]  U^2 <= d: yes
+U(12,5) = 9/4  [B=331/144, avg=51/22]  U^2 <= d: no
+U(12,6) = 73/32  [B=331/144, avg=51/22]  U^2 <= d: yes
+U(12,7) = 39/16  [B=39/16, avg=57/22]  U^2 <= d: yes
+U(12,8) = 39/16  [B=39/16, avg=915/352]  U^2 <= d: yes
+U(12,9) = 315/128  [B=315/128, avg=945/352]  U^2 <= d: yes
+U(12,10) = 315/128  [B=315/128, avg=945/352]  U^2 <= d: yes
+U(12,11) = 693/256  [B=693/256, avg=189/64]  U^2 <= d: yes
+U(12,12) = 693/256  [B=693/256, avg=189/64]  U^2 <= d: yes
+T3 open at n = 12 (U(12,d)^2 > d): d=5 U=9/4
+R_1^2 = 1  (dictator x_1: ratio^2 = 1)
+R_2^2 = 1  (dictator x_2: ratio^2 = 1)
+R_3^2 = 1  (dictator x_3: ratio^2 = 1)
+R_4^2 = 1  (dictator x_4: ratio^2 = 1)
+R_5^2 = 1  (dictator x_5: ratio^2 = 1)
+R_6^2 = 1  (dictator x_6: ratio^2 = 1)
+R_7^2 = 1  (dictator x_7: ratio^2 = 1)
+R_8^2 = 1  (dictator x_8: ratio^2 = 1)
+R_9^2 = 1  (dictator x_9: ratio^2 = 1)
+R_10^2 = 1  (dictator x_10: ratio^2 = 1)
+R_11^2 = 1  (dictator x_11: ratio^2 = 1)
+== T6: optimality; an odd symmetric f with fhat(S) = 0 for |S| > d and L(f) = bound
+T6 (3,2): f verified on 8 points (|f| <= 1, fhat = 0 above degree 2), L(f) = 1 attains the bound; phi(w=0..1) = [1, 1/3]
+T6 (4,2): f verified on 16 points (|f| <= 1, fhat = 0 above degree 2), L(f) = 1 attains the bound; phi(w=0..1) = [1, 1/2]
+T6 (4,3): f verified on 16 points (|f| <= 1, fhat = 0 above degree 3), L(f) = 3/2 attains the bound; phi(w=0..1) = [1, 1]
+T6 (5,2): f verified on 32 points (|f| <= 1, fhat = 0 above degree 2), L(f) = 1 attains the bound; phi(w=0..2) = [1, 3/5, 1/5]
+T6 (5,3): f verified on 32 points (|f| <= 1, fhat = 0 above degree 3), L(f) = 3/2 attains the bound; phi(w=0..2) = [1, 1, 2/5]
+T6 (5,4): f verified on 32 points (|f| <= 1, fhat = 0 above degree 4), L(f) = 3/2 attains the bound; phi(w=0..2) = [1, 1, 2/5]
+T6 (6,2): f verified on 64 points (|f| <= 1, fhat = 0 above degree 2), L(f) = 1 attains the bound; phi(w=0..2) = [1, 2/3, 1/3]
+T6 (6,3): f verified on 64 points (|f| <= 1, fhat = 0 above degree 3), L(f) = 3/2 attains the bound; phi(w=0..2) = [-1, 1, 1]
+T6 (6,4): f verified on 64 points (|f| <= 1, fhat = 0 above degree 4), L(f) = 3/2 attains the bound; phi(w=0..2) = [-1, 1, 1]
+T6 (6,5): f verified on 64 points (|f| <= 1, fhat = 0 above degree 5), L(f) = 15/8 attains the bound; phi(w=0..2) = [1, 1, 1]
+T6 (7,2): f verified on 128 points (|f| <= 1, fhat = 0 above degree 2), L(f) = 1 attains the bound; phi(w=0..3) = [1, 5/7, 3/7, 1/7]
+T6 (7,3): f verified on 128 points (|f| <= 1, fhat = 0 above degree 3), L(f) = 7/4 attains the bound; phi(w=0..3) = [0, 1, 1, 2/5]
+T6 (7,4): f verified on 128 points (|f| <= 1, fhat = 0 above degree 4), L(f) = 7/4 attains the bound; phi(w=0..3) = [0, 1, 1, 2/5]
+T6 (7,5): f verified on 128 points (|f| <= 1, fhat = 0 above degree 5), L(f) = 15/8 attains the bound; phi(w=0..3) = [1, 1, 1, 3/7]
+T6 (7,6): f verified on 128 points (|f| <= 1, fhat = 0 above degree 6), L(f) = 15/8 attains the bound; phi(w=0..3) = [1, 1, 1, 3/7]
+T6 (8,2): f verified on 256 points (|f| <= 1, fhat = 0 above degree 2), L(f) = 1 attains the bound; phi(w=0..3) = [1, 3/4, 1/2, 1/4]
+T6 (8,3): f verified on 256 points (|f| <= 1, fhat = 0 above degree 3), L(f) = 9/5 attains the bound; phi(w=0..3) = [2/5, 1, 1, 3/5]
+T6 (8,4): f verified on 256 points (|f| <= 1, fhat = 0 above degree 4), L(f) = 9/5 attains the bound; phi(w=0..3) = [2/5, 1, 1, 3/5]
+T6 (8,5): f verified on 256 points (|f| <= 1, fhat = 0 above degree 5), L(f) = 15/8 attains the bound; phi(w=0..3) = [1, 1/6, 1, 1]
+T6 (8,6): f verified on 256 points (|f| <= 1, fhat = 0 above degree 6), L(f) = 15/8 attains the bound; phi(w=0..3) = [1, 1/6, 1, 1]
+T6 (8,7): f verified on 256 points (|f| <= 1, fhat = 0 above degree 7), L(f) = 35/16 attains the bound; phi(w=0..3) = [1, 1, 1, 1]
+T6 (9,2): f verified on 512 points (|f| <= 1, fhat = 0 above degree 2), L(f) = 1 attains the bound; phi(w=0..4) = [1, 7/9, 5/9, 1/3, 1/9]
+T6 (9,3): f verified on 512 points (|f| <= 1, fhat = 0 above degree 3), L(f) = 9/5 attains the bound; phi(w=0..4) = [3/5, 1, 1, 5/7, 9/35]
+T6 (9,4): f verified on 512 points (|f| <= 1, fhat = 0 above degree 4), L(f) = 9/5 attains the bound; phi(w=0..4) = [3/5, 1, 1, 5/7, 9/35]
+T6 (9,5): f verified on 512 points (|f| <= 1, fhat = 0 above degree 5), L(f) = 25/12 attains the bound; phi(w=0..4) = [1, 17/27, 1, 1, 79/189]
+T6 (9,6): f verified on 512 points (|f| <= 1, fhat = 0 above degree 6), L(f) = 25/12 attains the bound; phi(w=0..4) = [1, 17/27, 1, 1, 79/189]
+T6 (9,7): f verified on 512 points (|f| <= 1, fhat = 0 above degree 7), L(f) = 35/16 attains the bound; phi(w=0..4) = [1, 1, 1, 1, 4/9]
+T6 (9,8): f verified on 512 points (|f| <= 1, fhat = 0 above degree 8), L(f) = 35/16 attains the bound; phi(w=0..4) = [1, 1, 1, 1, 4/9]
+T6 (10,2): f verified on 1024 points (|f| <= 1, fhat = 0 above degree 2), L(f) = 1 attains the bound; phi(w=0..4) = [1, 4/5, 3/5, 2/5, 1/5]
+T6 (10,3): f verified on 1024 points (|f| <= 1, fhat = 0 above degree 3), L(f) = 2 attains the bound; phi(w=0..4) = [-1, 2/5, 1, 1, 3/5]
+T6 (10,4): f verified on 1024 points (|f| <= 1, fhat = 0 above degree 4), L(f) = 2 attains the bound; phi(w=0..4) = [-1, 2/5, 1, 1, 3/5]
+T6 (10,5): f verified on 1024 points (|f| <= 1, fhat = 0 above degree 5), L(f) = 17/8 attains the bound; phi(w=0..4) = [1, 4/5, 1, 1, 22/35]
+T6 (10,6): f verified on 1024 points (|f| <= 1, fhat = 0 above degree 6), L(f) = 17/8 attains the bound; phi(w=0..4) = [1, 4/5, 1, 1, 22/35]
+T6 (10,7): f verified on 1024 points (|f| <= 1, fhat = 0 above degree 7), L(f) = 35/16 attains the bound; phi(w=0..4) = [-1, 1, 5/9, 1, 1]
+T6 (10,8): f verified on 1024 points (|f| <= 1, fhat = 0 above degree 8), L(f) = 35/16 attains the bound; phi(w=0..4) = [-1, 1, 5/9, 1, 1]
+T6 (10,9): f verified on 1024 points (|f| <= 1, fhat = 0 above degree 9), L(f) = 315/128 attains the bound; phi(w=0..4) = [1, 1, 1, 1, 1]
+T6 (11,2): f verified on 2048 points (|f| <= 1, fhat = 0 above degree 2), L(f) = 1 attains the bound; phi(w=0..5) = [1, 9/11, 7/11, 5/11, 3/11, 1/11]
+T6 (11,3): f verified on 2048 points (|f| <= 1, fhat = 0 above degree 3), L(f) = 143/70 attains the bound; phi(w=0..5) = [-11/35, 3/5, 1, 1, 5/7, 9/35]
+T6 (11,4): f verified on 2048 points (|f| <= 1, fhat = 0 above degree 4), L(f) = 143/70 attains the bound; phi(w=0..5) = [-11/35, 3/5, 1, 1, 5/7, 9/35]
+T6 (11,5): f verified on 2048 points (|f| <= 1, fhat = 0 above degree 5), L(f) = 17/8 attains the bound; phi(w=0..5) = [1, -3/44, 19/44, 1, 1, 127/308]
+T6 (11,6): f verified on 2048 points (|f| <= 1, fhat = 0 above degree 6), L(f) = 17/8 attains the bound; phi(w=0..5) = [1, -3/44, 19/44, 1, 1, 127/308]
+T6 (11,7): f verified on 2048 points (|f| <= 1, fhat = 0 above degree 7), L(f) = 229/96 attains the bound; phi(w=0..5) = [-1, 1, 29/33, 1, 1, 302/693]
+T6 (11,8): f verified on 2048 points (|f| <= 1, fhat = 0 above degree 8), L(f) = 229/96 attains the bound; phi(w=0..5) = [-1, 1, 29/33, 1, 1, 302/693]
+T6 (11,9): f verified on 2048 points (|f| <= 1, fhat = 0 above degree 9), L(f) = 315/128 attains the bound; phi(w=0..5) = [1, 1, 1, 1, 1, 5/11]
+T6 (11,10): f verified on 2048 points (|f| <= 1, fhat = 0 above degree 10), L(f) = 315/128 attains the bound; phi(w=0..5) = [1, 1, 1, 1, 1, 5/11]
+T6 (12,2): f verified on 4096 points (|f| <= 1, fhat = 0 above degree 2), L(f) = 1 attains the bound; phi(w=0..5) = [1, 5/6, 2/3, 1/2, 1/3, 1/6]
+T6 (12,3): f verified on 4096 points (|f| <= 1, fhat = 0 above degree 3), L(f) = 37/18 attains the bound; phi(w=0..5) = [-1, 5/27, 22/27, 1, 23/27, 13/27]
+T6 (12,4): f verified on 4096 points (|f| <= 1, fhat = 0 above degree 4), L(f) = 37/18 attains the bound; phi(w=0..5) = [-1, 5/27, 22/27, 1, 23/27, 13/27]
+T6 (12,5): f verified on 4096 points (|f| <= 1, fhat = 0 above degree 5), L(f) = 331/144 attains the bound; phi(w=0..5) = [1, 23/54, 37/54, 1, 1, 67/108]
+T6 (12,6): f verified on 4096 points (|f| <= 1, fhat = 0 above degree 6), L(f) = 331/144 attains the bound; phi(w=0..5) = [1, 23/54, 37/54, 1, 1, 67/108]
+T6 (12,7): f verified on 4096 points (|f| <= 1, fhat = 0 above degree 7), L(f) = 39/16 attains the bound; phi(w=0..5) = [-1, 1, 1, 1, 1, 2/3]
+T6 (12,8): f verified on 4096 points (|f| <= 1, fhat = 0 above degree 8), L(f) = 39/16 attains the bound; phi(w=0..5) = [-1, 1, 1, 1, 1, 2/3]
+T6 (12,9): f verified on 4096 points (|f| <= 1, fhat = 0 above degree 9), L(f) = 315/128 attains the bound; phi(w=0..5) = [1, -1, 1, 4/5, 1, 1]
+T6 (12,10): f verified on 4096 points (|f| <= 1, fhat = 0 above degree 10), L(f) = 315/128 attains the bound; phi(w=0..5) = [1, -1, 1, 4/5, 1, 1]
+T6 (12,11): f verified on 4096 points (|f| <= 1, fhat = 0 above degree 11), L(f) = 693/256 attains the bound; phi(w=0..5) = [1, 1, 1, 1, 1, 1]
+T6 55 of 55 certificate bounds are attained (LP-optimal)
+== T4: canonical results
+canonical JSON: {"A63":"3/2","A73":"3/2","B":[[2,2,"1"],[3,2,"1"],[3,3,"3/2"],[4,2,"1"],[4,3,"3/2"],[4,4,"3/2"],[5,2,"1"],[5,3,"3/2"],[5,4,"3/2"],[5,5,"15/8"],[6,2,"1"],[6,3,"3/2"],[6,4,"3/2"],[6,5,"15/8"],[6,6,"15/8"],[7,2,"1"],[7,3,"7/4"],[7,4,"7/4"],[7,5,"15/8"],[7,6,"15/8"],[7,7,"35/16"],[8,2,"1"],[8,3,"9/5"],[8,4,"9/5"],[8,5,"15/8"],[8,6,"15/8"],[8,7,"35/16"],[8,8,"35/16"],[9,2,"1"],[9,3,"9/5"],[9,4,"9/5"],[9,5,"25/12"],[9,6,"25/12"],[9,7,"35/16"],[9,8,"35/16"],[9,9,"315/128"],[10,2,"1"],[10,3,"2"],[10,4,"2"],[10,5,"17/8"],[10,6,"17/8"],[10,7,"35/16"],[10,8,"35/16"],[10,9,"315/128"],[10,10,"315/128"],[11,2,"1"],[11,3,"143/70"],[11,4,"143/70"],[11,5,"17/8"],[11,6,"17/8"],[11,7,"229/96"],[11,8,"229/96"],[11,9,"315/128"],[11,10,"315/128"],[11,11,"693/256"],[12,2,"1"],[12,3,"37/18"],[12,4,"37/18"],[12,5,"331/144"],[12,6,"331/144"],[12,7,"39/16"],[12,8,"39/16"],[12,9,"315/128"],[12,10,"315/128"],[12,11,"693/256"],[12,12,"693/256"]],"D53":807980,"D63":16750860,"R2":[[1,"1"],[2,"1"],[3,"1"],[4,"1"],[5,"1"],[6,"1"],[7,"1"],[8,"1"],[9,"1"],[10,"1"],[11,"1"]],"U":[[2,2,"1"],[3,2,"1"],[3,3,"3/2"],[4,2,"1"],[4,3,"3/2"],[4,4,"3/2"],[5,2,"1"],[5,3,"3/2"],[5,4,"3/2"],[5,5,"15/8"],[6,2,"1"],[6,3,"3/2"],[6,4,"3/2"],[6,5,"15/8"],[6,6,"15/8"],[7,2,"1"],[7,3,"3/2"],[7,4,"7/4"],[7,5,"15/8"],[7,6,"15/8"],[7,7,"35/16"],[8,2,"1"],[8,3,"3/2"],[8,4,"7/4"],[8,5,"15/8"],[8,6,"15/8"],[8,7,"35/16"],[8,8,"35/16"],[9,2,"1"],[9,3,"3/2"],[9,4,"7/4"],[9,5,"33/16"],[9,6,"33/16"],[9,7,"35/16"],[9,8,"35/16"],[9,9,"315/128"],[10,2,"1"],[10,3,"3/2"],[10,4,"15/8"],[10,5,"17/8"],[10,6,"17/8"],[10,7,"35/16"],[10,8,"35/16"],[10,9,"315/128"],[10,10,"315/128"],[11,2,"1"],[11,3,"3/2"],[11,4,"2"],[11,5,"17/8"],[11,6,"17/8"],[11,7,"19/8"],[11,8,"305/128"],[11,9,"315/128"],[11,10,"315/128"],[11,11,"693/256"],[12,2,"1"],[12,3,"3/2"],[12,4,"2"],[12,5,"9/4"],[12,6,"73/32"],[12,7,"39/16"],[12,8,"39/16"],[12,9,"315/128"],[12,10,"315/128"],[12,11,"693/256"],[12,12,"693/256"]],"open12":[[5,"9/4"]]}
+checks passed: 509; failed: 0
+canonical SHA-256: 7f6c7fef227e10728bd4a6577f194d4fe3beef84d577ae0458cfcffaca9bb374
+RESULT: holds
