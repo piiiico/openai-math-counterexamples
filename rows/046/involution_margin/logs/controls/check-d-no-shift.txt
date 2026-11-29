@@ -1,0 +1,58 @@
+ok: there are 12 odd shift classes b in (Z/4)^2
+ok: b = (0, 1): sigma^2 = id, sigma T_r sigma = T_r^-1, h -> b-h has 8 free pairs, sigma - id raises weight
+FAIL: b = (0, 1): weight-one part of sigma - id is eq:frattini-differential, d^2 = 0, u != 0, rank(sigma + id) = 8
+FAIL: b = (0, 1): for exactly the 2 forms v != u, C homogeneous, R = C + dC, ker d = im d = dC, leading terms d(c), rank(g, sigma g) = 16, relators span im(sigma + id)
+ok: b = (0, 3): sigma^2 = id, sigma T_r sigma = T_r^-1, h -> b-h has 8 free pairs, sigma - id raises weight
+FAIL: b = (0, 3): weight-one part of sigma - id is eq:frattini-differential, d^2 = 0, u != 0, rank(sigma + id) = 8
+FAIL: b = (0, 3): for exactly the 2 forms v != u, C homogeneous, R = C + dC, ker d = im d = dC, leading terms d(c), rank(g, sigma g) = 16, relators span im(sigma + id)
+ok: b = (1, 0): sigma^2 = id, sigma T_r sigma = T_r^-1, h -> b-h has 8 free pairs, sigma - id raises weight
+FAIL: b = (1, 0): weight-one part of sigma - id is eq:frattini-differential, d^2 = 0, u != 0, rank(sigma + id) = 8
+FAIL: b = (1, 0): for exactly the 2 forms v != u, C homogeneous, R = C + dC, ker d = im d = dC, leading terms d(c), rank(g, sigma g) = 16, relators span im(sigma + id)
+ok: b = (1, 1): sigma^2 = id, sigma T_r sigma = T_r^-1, h -> b-h has 8 free pairs, sigma - id raises weight
+FAIL: b = (1, 1): weight-one part of sigma - id is eq:frattini-differential, d^2 = 0, u != 0, rank(sigma + id) = 8
+FAIL: b = (1, 1): for exactly the 2 forms v != u, C homogeneous, R = C + dC, ker d = im d = dC, leading terms d(c), rank(g, sigma g) = 16, relators span im(sigma + id)
+ok: b = (1, 2): sigma^2 = id, sigma T_r sigma = T_r^-1, h -> b-h has 8 free pairs, sigma - id raises weight
+FAIL: b = (1, 2): weight-one part of sigma - id is eq:frattini-differential, d^2 = 0, u != 0, rank(sigma + id) = 8
+FAIL: b = (1, 2): for exactly the 2 forms v != u, C homogeneous, R = C + dC, ker d = im d = dC, leading terms d(c), rank(g, sigma g) = 16, relators span im(sigma + id)
+ok: b = (1, 3): sigma^2 = id, sigma T_r sigma = T_r^-1, h -> b-h has 8 free pairs, sigma - id raises weight
+FAIL: b = (1, 3): weight-one part of sigma - id is eq:frattini-differential, d^2 = 0, u != 0, rank(sigma + id) = 8
+FAIL: b = (1, 3): for exactly the 2 forms v != u, C homogeneous, R = C + dC, ker d = im d = dC, leading terms d(c), rank(g, sigma g) = 16, relators span im(sigma + id)
+ok: b = (2, 1): sigma^2 = id, sigma T_r sigma = T_r^-1, h -> b-h has 8 free pairs, sigma - id raises weight
+FAIL: b = (2, 1): weight-one part of sigma - id is eq:frattini-differential, d^2 = 0, u != 0, rank(sigma + id) = 8
+FAIL: b = (2, 1): for exactly the 2 forms v != u, C homogeneous, R = C + dC, ker d = im d = dC, leading terms d(c), rank(g, sigma g) = 16, relators span im(sigma + id)
+ok: b = (2, 3): sigma^2 = id, sigma T_r sigma = T_r^-1, h -> b-h has 8 free pairs, sigma - id raises weight
+FAIL: b = (2, 3): weight-one part of sigma - id is eq:frattini-differential, d^2 = 0, u != 0, rank(sigma + id) = 8
+FAIL: b = (2, 3): for exactly the 2 forms v != u, C homogeneous, R = C + dC, ker d = im d = dC, leading terms d(c), rank(g, sigma g) = 16, relators span im(sigma + id)
+ok: b = (3, 0): sigma^2 = id, sigma T_r sigma = T_r^-1, h -> b-h has 8 free pairs, sigma - id raises weight
+FAIL: b = (3, 0): weight-one part of sigma - id is eq:frattini-differential, d^2 = 0, u != 0, rank(sigma + id) = 8
+FAIL: b = (3, 0): for exactly the 2 forms v != u, C homogeneous, R = C + dC, ker d = im d = dC, leading terms d(c), rank(g, sigma g) = 16, relators span im(sigma + id)
+ok: b = (3, 1): sigma^2 = id, sigma T_r sigma = T_r^-1, h -> b-h has 8 free pairs, sigma - id raises weight
+FAIL: b = (3, 1): weight-one part of sigma - id is eq:frattini-differential, d^2 = 0, u != 0, rank(sigma + id) = 8
+FAIL: b = (3, 1): for exactly the 2 forms v != u, C homogeneous, R = C + dC, ker d = im d = dC, leading terms d(c), rank(g, sigma g) = 16, relators span im(sigma + id)
+ok: b = (3, 2): sigma^2 = id, sigma T_r sigma = T_r^-1, h -> b-h has 8 free pairs, sigma - id raises weight
+FAIL: b = (3, 2): weight-one part of sigma - id is eq:frattini-differential, d^2 = 0, u != 0, rank(sigma + id) = 8
+FAIL: b = (3, 2): for exactly the 2 forms v != u, C homogeneous, R = C + dC, ker d = im d = dC, leading terms d(c), rank(g, sigma g) = 16, relators span im(sigma + id)
+ok: b = (3, 3): sigma^2 = id, sigma T_r sigma = T_r^-1, h -> b-h has 8 free pairs, sigma - id raises weight
+FAIL: b = (3, 3): weight-one part of sigma - id is eq:frattini-differential, d^2 = 0, u != 0, rank(sigma + id) = 8
+FAIL: b = (3, 3): for exactly the 2 forms v != u, C homogeneous, R = C + dC, ker d = im d = dC, leading terms d(c), rank(g, sigma g) = 16, relators span im(sigma + id)
+ok: 24 relators g in three blocks; their g, sigma(g) span the 48-dimensional Frattini quotient
+ok: for every (b, v), the selected relators have the same Frattini image rank as sigma + id; worst cases: L modulo the selected relators and L modulo all sigma(x)x^-1 both have Frattini rank 24
+ok: P = 3t(1+t+t^2+t^3)^2 and G = 3t(1+t)(1+t^2)^2 from the actual weights
+ok: t(1+t^2)(1+t+t^2+t^3) = t(1+t)(1+t^2)^2, P = (1+t)G and P - tG = G
+ok: 4t < 1 at t = 49/200 (eq:monodromy-cost converges)
+ok: t^2 > 3/50
+ok: 3t(1+t)(53/50)^2 < G(t)
+ok: 3t(1+t)(53/50)^2 = 102817827/10^8 (the paper's value, specific to t = 49/200)
+ok: 102817827/10^8 > 257/250 and G(t) > 257/250
+ok: 1 - P + tG + 1/100 + 1/100 = 1 - G + 1/50 < -1/125
+ok: least J with 97 t (4t)^J/(1-4t) < 1/100 exists (J = 579)
+ok: G has nonnegative coefficients and positive t-coefficient, so it is increasing on t > 0
+ok: each threshold has a root in (0, 1/4], bracketed and re-verified at both grid points
+ok: t = 49/200 lies above every threshold bracket G_eq_1 in (240236142538, 240236142539]/10^12, G_eq_51_50 in (243619510542, 243619510543]/10^12, G_eq_257_250 in (244962033879, 244962033880]/10^12, bound_route in (244964504822, 244964504823]/10^12, t_sq_eq_3_50 in (244948974278, 244948974279]/10^12
+ok: Schreier rank 1 + 16(7-1) = 97 = 1 - chi(torus minus 96 points)
+ok: rank table: Pi 47; Frattini rank of L modulo the selected relators = 24, the geometric rank of Pi_pair; Gamma 4 from 5 excluded points
+ok: 24 collisions (8 sign orbits above each nonzero 2-torsion point)
+ok: -2v mod 4Lambda (v in (1/2)Lambda, v not in Lambda) gives exactly the 12 odd classes
+ok: the per-class records cover exactly the 12 odd classes, in order, and as a set they equal the lattice shift classes
+summary_sha256 = 54b61ae11eeadc8ad396463c7f2b0ae91f676c32339cf41637f060a760dcebc9
+RESULT: fails
