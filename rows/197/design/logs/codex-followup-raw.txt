@@ -1,0 +1,15 @@
+`bash reproduce.sh` passed at `3ac5270` with 21 tests in each Python mode, matching summary hashes, and all 20 negative-control runs rejecting.
+
+1. **Fixed — Assignment spread.** The checker reads per-class counts from the actual table and verifies each part’s total and spread. The original one-vertex move at \(m=77\) passed at `37d4cbc` and now fails exactly the spread check. The new \(m=13\) regression test also passed. [check.py:395](check.py:395), [test_check.py:180](test_check.py:180)
+2. **Fixed — False-positive negative controls.** Injected internal-error output and unrelated failure output both made the replay reject. The README’s two columns match the recorded failures. [reproduce.sh:24](reproduce.sh:24), [README.md:141](README.md:141)
+3. **Fixed — Fixed points.** The original mutation making ordinary letters in \(R\) their own partners now fails the standalone involution check, even with the pinned hash unchanged. [check.py:739](check.py:739)
+4. **Fixed — Demand-bound scope.** The proof gives the correct exact cutoffs and credits the full scan to `check.py`. The independent search stops at 13. Both the README and PR draft specify \(m\equiv1\pmod4\). [PROOF.md:93](PROOF.md:93), [independent_check.py:602](independent/independent_check.py:602), [README.md:49](README.md:49), [PR-BODY.md:6](PR-BODY.md:6)
+5. **Fixed — Perron gap.** Exact subtraction using the certified lower endpoint for \(\rho\) confirms the revised upper bound \(6.21\times10^{-4}\). [PROOF.md:182](PROOF.md:182)
+6. **Fixed — Review record.** The commit contains both `REVIEW.md`, with all six dispositions, and the raw report it cites. [REVIEW.md:8](REVIEW.md:8), [REVIEW.md:24](REVIEW.md:24)
+
+**New issues**
+
+- The control comparison strips trailing newlines before `cmp`. All 20 actual stdout streams matched their fixtures byte for byte in a direct comparison, but an injected extra newline also passed the shell replay. [reproduce.sh:29](reproduce.sh:29), [reproduce.sh:35](reproduce.sh:35)
+- The involution check requires the extras to pair with points `0..6`. Swapping point labels `0` and `7` preserved a valid pairing and the summary hash, but failed the new check. [check.py:744](check.py:744)
+- The new assignment override accepted a multiplicity of `-1` for the empty extra part. The full run also accepted it with the pinned hash unchanged. [check.py:402](check.py:402)
+- The PR draft and verification record call 97% branch coverage. The rerun measured 97% combined coverage and 94% branch coverage, with 173 of 184 branches covered. [PR-BODY.md:29](PR-BODY.md:29), [verification.json:34](verification.json:34)

@@ -1,0 +1,42 @@
+ok: field: 2^21-1 = 7^2*127*337 by trial division
+ok: field: 2^21-1 = (q-1)*v
+ok: field: x has multiplicative order 2^21-1
+ok: singer: alpha^v lies in the subfield of order 128
+ok: singer: |D0| = 129
+ok: singer: perfect difference set (ordered pair count)
+ok: singer: popcount(L0 & rot(L0, j)) = 1 for j != 0
+ok: plane: every line has 129 points
+ok: plane: every point lies on 129 lines
+ok: plane: two distinct lines meet in exactly one point
+ok: plane: two distinct points lie on exactly one common line
+ok: fano: F_0..F_6 are the lines of a Fano plane
+ok: fano: each D_k has 4 elements
+ok: fano: distinct D_k meet in exactly 2
+ok: fano: each extra letter lies in exactly 4 D_k
+ok: fano: each pair of distinct extras lies in exactly 2 D_k
+ok: counts: a_m and b_m are integers
+ok: counts: both integral exactly for m = 1 mod 4
+ok: counts: least m = 1 mod 4 with the paper demand bound exists
+ok: counts: paper demand bound holds at m
+ok: assignment: each D_k spread over line classes with counts differing by at most 1
+ok: assignment: class demand at most class size (m in A, m-1 in B)
+ok: types: label balance |{x in Y : t in S_x}| = |Y| p for all t and Y
+ok: types: 129 <= |S_x| <= 136 at every vertex
+ok: types: |S_x_A| is even
+ok: types: pair histograms are nonnegative with totals |A|^2 and |A||B|
+ok: types: AA intersections odd except one even pair (x_A, x_A) of size 136
+ok: types: AB intersections all odd
+ok: turns: written bound 4(q+1) + (q+1)p = 8537349/16513
+ok: turns: max |count - n p w| <= 4(q+1)+(q+1)p in A
+ok: turns: max |count - n p w| <= 4(q+1)+(q+1)p in B
+ok: turns: two distinct points occur together m times in A, m-1 in B
+ok: involution: fixed-point free, e_k <-> point k, 7+2i <-> 8+2i
+FAIL: decay: (Mf)(t) <= paper bound < f(t) for every t in T
+FAIL: decay: ratio_max = max (Mf)/f < 1
+FAIL: decay: h0 exact ((4|T|)^2 lambda^(h0-2) <= 1 and fails at h0-1)
+ok: decay: quotient row sums constant on every row of each class E, X, R
+ok: decay: characteristic polynomial matches det(xI - B) at x = 0..3
+ok: decay: floor(10^12 rho) certified by Sturm counts
+ok: decay: largest real root rho <= ratio_max (Collatz-Wielandt)
+summary_sha256 = f12ddc804a0500f1868e003119e95b6375a3390aa26625d1dd171813606dd295
+RESULT: fails
