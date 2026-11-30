@@ -1,0 +1,59 @@
+family278 canonical summary v1
+source_commit fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb
+S01 holds
+S02 holds
+S03 holds
+S04 holds
+S05 holds
+S06 holds
+S07 holds
+S08 holds
+C01 holds
+C02 holds
+C03 holds
+C04 holds
+C05 holds
+C06 holds
+C07 holds
+C08 holds
+C09 holds
+C10 holds
+A01 holds
+A02 holds
+A03 holds
+A04 holds
+A05 holds
+A06 holds
+A07 holds
+A08 holds
+A09 holds
+A10 holds
+A11 holds
+A12 holds
+A13 holds
+A14 holds
+E01 holds
+E02 holds
+E03 holds
+O01 holds
+O02 holds
+O03 holds
+O04 holds
+P01 holds
+P02 holds
+P03 holds
+P04 holds
+P05 holds
+P06 holds
+value ext_gap_floor_1e8 4363416
+value strip_series_floor 8480189
+value third_gap_D100 359/1000
+value exp_margin_D100 88/1125
+value a_sq_half 2401/5000
+value weighted_div_floor_1e6 -1770966
+value spin_ratio_floor_1e6 5828427
+end
+summary_sha256 = 3fef0cccaeb7fb80772699100c0ccffd4f4ad5fe119466a4ee9340b82619bdcb
+# negative control: None
+# S03: -8/D >= -1/2 - 1/D holds iff D >= 14 (TASK.md originally said 18; the paper only needs D >= 100)
+RESULT: holds

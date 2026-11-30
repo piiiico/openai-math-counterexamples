@@ -1,0 +1,509 @@
+{
+ "schema": "family278-ledger-v1",
+ "source_commit": "fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb",
+ "paper_dir": "preprints/A-Coulomb-Ground-State-Density-without-Kohn-Sham-Ensemble-Representation-September-25-2026/build/",
+ "main_tex_sha256": "7bfe00dff9d6e8ddba2a03041deb180a819079233a06445a156b2f46033df2c5",
+ "conventions": "Locations are files under build/sections/ unless main.tex is named. x = 1/D. Section 1 bounds are checked for every D >= 100; section 6 numbers at D = 10^200, eta0 = 10^-60, L = 10, mu = 1/10, S = 100 M, M > 10 D.",
+ "second_implementation": "independently re-derived by independent/independent_check.py (see independent/NOTES.md)",
+ "checked": [
+  {
+   "id": "S01",
+   "location": "01-coulomb-setup.tex:131-152",
+   "role": "Prop. two-centre-spectrum, hydrogenic input: ground energy -1/2 and the bound -1/8 on phi-perp, which give the localization lower bounds eq. (two-centre-bottom-lower) and (two-centre-third-lower).",
+   "statement": "(1/2)A_l^*A_l = H_l + 1/(2(l+1)^2), (1/2)A_lA_l^* = H_{l+1} + 1/(2(l+1)^2); H_l >= -1/8 (l >= 1); ker A_0 = span{rho e^-rho}; A_0A_0^* >= 3/4; rho^2 e^(-rho/2) attains -1/8",
+   "verified_form": "both factorizations for symbolic l acting on a generic f(rho); A_0(rho e^-rho) = 0, H_0(rho e^-rho) = -(1/2) rho e^-rho, H_1(rho^2 e^-rho/2) = -(1/8) rho^2 e^-rho/2; -1/(2(l+1)^2) >= -1/8 for every integer l >= 1, since (l+1)^2 - 4 = (l-1)(l+3) >= 0 (checked as an exact polynomial identity); 2(-1/8+1/2) = 3/4; (1/2)(3/4) - 1/2 = -1/8",
+   "method": "sympy exact cancellation; Fraction",
+   "result": "holds"
+  },
+  {
+   "id": "S02",
+   "location": "01-coulomb-setup.tex:154-170, 205-212",
+   "role": "IMS localization error in eq. (two-centre-bottom-lower) and the Rayleigh upper bound eq. (two-centre-two-upper); both feed d_* < 100/D, |gamma-1|+|k0-1| < 200/D and the 0.2 gap.",
+   "statement": "slope 2pi/D; (1/2) sum |grad chi|^2 <= 2pi^2/D^2 < 20/D^2; Rayleigh quotient <= -1/2 + 4pi^2/D^2 < -1/2 + 40/D^2",
+   "verified_form": "(pi/2)/(D/2 - D/4) = 2pi/D; (1/2)(2pi/D)^2 = 2pi^2/D^2 (cos/sin pair); increment (1/2)(2pi/D)^2/(1/2) = 4pi^2/D^2 (squared norm > 1/2); 2pi^2 < 20 and 4pi^2 < 40",
+   "method": "sympy; python-flint arb (certified comparisons)",
+   "result": "holds"
+  },
+  {
+   "id": "S03",
+   "location": "01-coulomb-setup.tex:174-185, 192-196",
+   "role": "The two attraction bounds that turn the IMS identity into eq. (two-centre-bottom-lower) and (two-centre-third-lower).",
+   "statement": "other-nucleus attraction <= 2/(3D) < 1/D; exterior attraction <= 8/D; -8/D is above the inner bounds for D >= 100",
+   "verified_form": "distance >= 2D - D/2 = 3D/2; 2/(D/4) = 8/D; the differences of the two original sides (the common IMS cost -20/D^2 cancels) are 1/2 - 7/D and 1/8 - 7/D: -8/D >= -1/2 - 1/D iff D >= 14 and -8/D >= -1/8 - 1/D iff D >= 56 (roots solved exactly); both checked for every D >= 100 as polynomial inequalities in x = 1/D on (0, 1/100]",
+   "method": "Fraction; exact sign of a polynomial on (0, 1/100] (no real root inside by sympy real_roots, sign at the interior point 1/200, and the endpoint 1/100 checked separately)",
+   "result": "holds"
+  },
+  {
+   "id": "S04",
+   "location": "01-coulomb-setup.tex:199-204",
+   "role": "Trial functions for the upper bound have squared norm > 1/2.",
+   "statement": "hydrogenic mass outside D/4 is e^(-D/2)(1 + D/2 + D^2/8) < 1/2",
+   "verified_form": "int_R^oo 4 rho^2 e^-2rho = e^-2R(1+2R+2R^2), total mass 1, at R = D/4 the printed formula; d/dD = -D^2 e^(-D/2)/16 < 0; value at D = 100 < 1/2",
+   "method": "sympy exact integration and differentiation; arb",
+   "result": "holds"
+  },
+  {
+   "id": "S05",
+   "location": "01-coulomb-setup.tex:116, 247-250",
+   "role": "eq. (two-centre-numerics) first half: d_* < 100/D. Used for the multiplier test d < 0.001 (06:301), the strip inequality (06:217) and d_* < 0.03 (03:589).",
+   "statement": "d_* <= 1/D + 60/D^2 < 100/D",
+   "verified_form": "(-1/2 + 40x^2) - (-1/2 - x - 20x^2) = x + 60x^2 and 100x - x - 60x^2 > 0 on 0 < x <= 1/100",
+   "method": "sympy; exact polynomial sign on (0, 1/100]",
+   "result": "holds"
+  },
+  {
+   "id": "S06",
+   "location": "01-coulomb-setup.tex:117, 252-253",
+   "role": "eq. (two-centre-numerics) second half: the rates gamma, k0 are within 200/D of 1; gives 0.99 < k0 < gamma < 1.01 and delta0 < 200/D in section 6.",
+   "statement": "|gamma - 1| + |k0 - 1| < 200/D",
+   "verified_form": "gamma^2, k0^2 in [1 - 80x^2, 1 + 2x + 40x^2]; |s-1| <= |s^2-1| for s > 0; max(80x^2, 2x+40x^2) = 2x + 40x^2 on x <= 1/100; sum <= 4x + 80x^2 < 200x",
+   "method": "sympy; exact polynomial sign on (0, 1/100]",
+   "result": "holds"
+  },
+  {
+   "id": "S07",
+   "location": "01-coulomb-setup.tex:120-122, 254-258",
+   "role": "Spectrum on {b,e}-perp lies > 0.2 above eps_e. Gives the even gap Delta_ev > 0.2 used in prop:weighted-gap and lem:quantitative-gap (Delta_ev/4 > 0.05), and the S_z = 3/2 exclusion (01:327).",
+   "statement": "3/8 - 1/D - 60/D^2 > 0.2",
+   "verified_form": "(-1/8 - x - 20x^2) - (-1/2 + 40x^2) = 3/8 - x - 60x^2; 3/8 - x - 60x^2 - 1/5 > 0 on (0, 1/100]; value 359/1000 at D = 100",
+   "method": "sympy; exact polynomial sign",
+   "result": "holds"
+  },
+  {
+   "id": "S08",
+   "location": "02-channels.tex:176-188, 996, 1032-1041",
+   "role": "Exponent margins: the cutoff residual exponent sigma > gamma in lem:channel-cutoff (perturbative) and in prop:fixed-parameter-channels (fixed t).",
+   "statement": "k0^2 >= 1 - 80/D^2, gamma^2 <= 1 + 2/D + 40/D^2, (10/9)k0^2 - gamma^2 >= 1/9 - 2/D - 1160/(9D^2) > 0; sqrt(0.98) sqrt(10/9) = sqrt(49/45) > gamma; hypotheses k0 > sqrt(0.98), gamma < sqrt(49/45)",
+   "verified_form": "the lower bound identity and its positivity for all D >= 100; 0.98 * 10/9 = 49/45; at D = 10^200: (1 - 200/D)^2 > 0.98 and (1 + 200/D)^2 < 49/45; the factor 10/9 = 1 + (1/3)^2 from the cutoff |y| >= r/3",
+   "method": "sympy; exact polynomial sign; Fraction (squared comparisons)",
+   "result": "holds"
+  },
+  {
+   "id": "C01",
+   "location": "02-channels.tex:240, 256-259",
+   "role": "lem:channel-cutoff: eq. (cutoff-interaction-symbol) and eq. (cutoff-geometric-margin), the source of the factor sqrt(10/9) in S08 and P05.",
+   "statement": "|x - y_i| >= r/4 on |y| <= 3r/4; rho >= sqrt(10/9) r on |y| >= r/3",
+   "verified_form": "r - 3r/4 = r/4; rho^2/r^2 = 1 + (|y|/r)^2 >= 1 + 1/9 = 10/9",
+   "method": "sympy; Fraction",
+   "result": "holds"
+  },
+  {
+   "id": "C02",
+   "location": "02-channels.tex:354-375",
+   "role": "Multipole coefficients W_2 (which gives Y_z and the plane coefficient) and U_2 = 0 (so c_2 = 0 needs only the ionic part).",
+   "statement": "W = 2/r + omega.(y1+y2)/r^2 + ...; u = -2/r + sum U_j r^-j, U_2 = 0, U_3 = -D^2(3 omega_z^2 - 1)",
+   "verified_form": "series of 1/|r omega - y| = eps (1 - 2 eps omega.y + eps^2|y|^2)^(-1/2) in eps = 1/r to order 3 with |omega| = 1, for two generic y_i and for y = +-D e_z",
+   "method": "sympy series, exact coefficients",
+   "result": "holds"
+  },
+  {
+   "id": "C03",
+   "location": "02-channels.tex:430-445",
+   "role": "Supersolution A(1 - M/r) for the norm inequality, giving ||F|| = O(A).",
+   "statement": "r^-2 coefficient kM - beta(beta+1)/2 - C_D",
+   "verified_form": "apply -(1/2)(f'' + 2f'/r) + (k^2/2 - (2-2lambda)/r - C/r^2) to A(1 - M/r), A = e^-kr r^beta, beta = (2-2lambda)/k - 1, divide by A: r^0 and r^-1 coefficients vanish and the r^-2 coefficient is as printed",
+   "method": "sympy, coefficients in s = 1/r",
+   "result": "holds"
+  },
+  {
+   "id": "C04",
+   "location": "02-channels.tex:472-487",
+   "role": "eq. (projected-radial-equation): the conjugated scalar channel equation and the operator K_0.",
+   "statement": "-(1/2)h0'' + (k - (beta+1)/r)h0' + (K_0 + c_2)h0/r^2 + ...",
+   "verified_form": "[-(1/2)Delta(A h) + (k^2/2 - (2-2lambda)/r) A h]/A = -(1/2)h'' + (k-(beta+1)/r)h' + K_0 h/r^2, with Delta_S h kept abstract",
+   "method": "sympy exact cancellation",
+   "result": "holds"
+  },
+  {
+   "id": "C05",
+   "location": "02-channels.tex:492-520",
+   "role": "eq. (radial-integrating-factor) and eq. (scalar-channel-recursion): the coefficients a_1, a_2 of the slow channel.",
+   "statement": "H' formula solves the radial equation; a_1 = (K_0+c_2)a_0/k, a_2 = ((K_1+c_2)a_1 + c_3 a_0)/(2k) cancel orders 2 and 3",
+   "verified_form": "derivative of the printed H' (with I' = -e^-2kr r^(2(beta+1)) G); K_1 - K_0 = beta; substitution of h = a0 + a1/r + a2/r^2 with K_0 applied termwise (formal symbols) leaves zero r^0..r^-3 coefficients",
+   "method": "sympy exact cancellation",
+   "result": "holds"
+  },
+  {
+   "id": "C06",
+   "location": "02-channels.tex:596-627",
+   "role": "eq. (complementary-recursion-action), the sources S_2..S_4 and eq. (complementary-recursion), which define T_2, T_3, T_4.",
+   "statement": "r^-j B_Q T - jk r^(-j-1) T + r^(-j-2) K_j T + sum r^(-j-m) C_m T; S_2, S_3, S_4; B T_2 = S_2, B T_3 = S_3 + 2kT_2, B T_4 = S_4 + 3kT_3 - (K_2+C_2)T_2; C_3 enters at order five",
+   "verified_form": "the kinetic and Coulomb part of the action on a single term A r^-j T, for symbolic real j, equals -jk r^(-j-1) T + r^(-j-2) K_j T exactly (B_Q and C_m enter linearly by definition); the conjugated operator applied by direct differentiation to sum_{j=2}^4 A r^-j T_j (Delta_S T_j and C_m T_j formal); the source -Q W phi f/A expanded; after substituting the printed recursion the r^-2, r^-3, r^-4 residuals vanish; C_3 T_j appears at order 5 and not below",
+   "method": "sympy exact cancellation",
+   "result": "holds"
+  },
+  {
+   "id": "C07",
+   "location": "02-channels.tex:574-579, 629-639",
+   "role": "eq. (equatorial-coefficient): the plane coefficient T_4|eq whose nonvanishing gives the plane tail lambda A r^-4 that drives the contradiction.",
+   "statement": "T_4|eq = (1/2)B_Q^-1 Delta_S T_2|eq = -a_0'(0) B_Q^-2 Q Y_z phi",
+   "verified_form": "model: a_0, a_1, a_2 generic odd quintics in omega_z, Q W_m phi generic angular polynomials, B_Q^-1 a scalar symbol (it acts on ionic variables and commutes with functions of omega), C_2 multiplicative in omega; from the recursion T_2 = T_3 = 0 on the equator and T_4|eq = (1/2) B_Q^-1 Delta_S T_2|eq is derived, not assumed; the spherical Laplacian of a_0 omega.Y at theta = pi/2 gives 2 a_0'(0) Y_z, so T_4|eq = -a_0'(0) B_Q^-2 Q Y_z",
+   "method": "sympy in spherical coordinates",
+   "result": "holds"
+  },
+  {
+   "id": "C08",
+   "location": "02-channels.tex:113-124, 744-786, 849",
+   "role": "eq. (spin-noncancellation) and eq. (absolute-core-ratio): constants independent of d_*.",
+   "statement": "for S a distinguished-spin-up Q-vector and G of norm sqrt2 (02:113-124): (1 - 2^-1/2)(2b^2 + |S|^2) <= |bG + S|^2 <= (1 + 2^-1/2)(2b^2 + |S|^2); b/|F| <= 2; |bG|/|F| <= 2 sqrt 2",
+   "verified_form": "c(2x^2 + y^2) -+ 2xy = c(sqrt2 x -+ y)^2 with c = 2^-1/2 (exact); the core ratios follow in writing from the premises |F| >= |M|/2 >= b/2 and |G| = sqrt2 and are not computed",
+   "method": "sympy exact square identities; arithmetic",
+   "result": "holds"
+  },
+  {
+   "id": "C09",
+   "location": "02-channels.tex:849-879",
+   "role": "eq. (quantitative-density-drift): the constant 100 in 100(|gamma-k| + |gamma-k|^2), used in section 6.",
+   "statement": "up to the o_D(1) errors of the normalized derivatives, and with real parts of the complex inner products: first-derivative bound 4 sqrt2 |delta|, second-derivative bound (16 + 4 sqrt2) delta^2, both under 100(|delta| + delta^2)",
+   "verified_form": "(d+2k)|F|^2 = 2<F,(d+k)F> and (d+2k)^2|F|^2 = 2|(d+k)F|^2 + 2<F,(d+k)^2F> for three generic components; m_p/m = (d_p+2k)n/n, m_pp/m = (d_p+2k)^2 n/n; 2(2sqrt2) = 4sqrt2, 2(2sqrt2)^2 + 2(2sqrt2) = 16 + 4sqrt2; both < 100",
+   "method": "sympy; arb",
+   "result": "holds"
+  },
+  {
+   "id": "C10",
+   "location": "02-channels.tex:906-915",
+   "role": "eq. (strip-data) vertical ratio <= 20, which gives the 1/5 in section 6 (06:168, 176).",
+   "statement": "(1 + 1/sqrt2)/(1 - 1/sqrt2) = 3 + 2 sqrt2 < 6, so the density ratio is eventually (after absorbing the uniform errors) at most 20",
+   "verified_form": "radsimp of the ratio; 3 + 2sqrt2 < 6 iff 8 < 9",
+   "method": "sympy; integer comparison",
+   "result": "holds"
+  },
+  {
+   "id": "A01",
+   "location": "03-angle-spectrum.tex:138-145, 369-373",
+   "role": "eq. (delta-equation) and the comparison (4/pi^2) n delta^2 <= g^2 <= n delta^2 used for the exterior gap.",
+   "statement": "L_n delta = q delta, q = d sin(2delta)/delta in [0, 2d]; g^2 = n sin^2 delta",
+   "verified_form": "sin(2(pi/2 - delta)) = sin(2delta); cos(pi/2 - delta) = sin delta; q(0) = 2d; the inequalities sin x <= x and sin x >= 2x/pi on [0, pi/2] are classical (PROOF.md section 2)",
+   "method": "sympy; written",
+   "result": "holds"
+  },
+  {
+   "id": "A02",
+   "location": "03-angle-spectrum.tex:177-187, 241-266",
+   "role": "eq. (formal-potential), eq. (orbital-equations) and eq. (angle-kinetic-identity): the orbitals g, h, their common potential V and the determinant's kinetic energy.",
+   "statement": "V = Delta g/(2g) = Delta sqrt n/(2 sqrt n) - |grad theta|^2/2 + d sin^2 theta; (-Delta/2 + V)h = dh; |grad g|^2 + |grad h|^2 = |grad sqrt n|^2 + n |grad theta|^2",
+   "verified_form": "3D generic sqrt n and theta, the Euler equation substituted for theta_zz, trig reduced modulo S^2 + C^2 - 1",
+   "method": "sympy exact polynomial reduction",
+   "result": "holds"
+  },
+  {
+   "id": "A03",
+   "location": "03-angle-spectrum.tex:554-565; 04-ensemble.tex:124-137; 05-plane-obstruction.tex:398-402",
+   "role": "Ground-state transforms: the odd part of the weighted gap, the positive-orbital identity eq. (ensemble-orbital-bound) and the Agmon identity eq. (agmon-cutoff-identity).",
+   "statement": "(1/2)|grad(g phi)|^2 + V|g phi|^2 = (1/2) g^2 |grad phi|^2 + div; -(1/(2w)) div(w grad f) = d f for f = h/g; the odd transform eq. (odd-ground-transform)",
+   "verified_form": "pointwise divergence identities in 3D for generic functions (V = Delta g/(2g); div(w grad F) = -2dwF substituted)",
+   "method": "sympy exact cancellation",
+   "result": "holds"
+  },
+  {
+   "id": "A04",
+   "location": "03-angle-spectrum.tex:438-446, 458-465; 05-plane-obstruction.tex:202-209",
+   "role": "eq. (delta-transform-boundary): the integration by parts behind the exterior gap.",
+   "statement": "int n delta^2 |grad xi|^2 = int n(|grad F1|^2 + q F1^2) - int_{z=0} n(-delta_z/delta) F1^2; Caccioppoli factor 4 in int n chi^2|grad v_-|^2 + int n q chi^2 v_-^2 <= 4 int n v_-^2 |grad chi|^2",
+   "verified_form": "pointwise: n delta^2 |grad xi|^2 = n|grad F1|^2 + n q F1^2 - div(n delta xi^2 grad delta) with q = div(n grad delta)/(n delta); the boundary flux with outward normal -e_z equals -n(-delta_z/delta)F1^2; Young square a^2/2 + 2ab + 2b^2 = (a/sqrt2 + sqrt2 b)^2 gives the factor 4 (q >= 0)",
+   "method": "sympy exact cancellation",
+   "result": "holds"
+  },
+  {
+   "id": "A05",
+   "location": "03-angle-spectrum.tex:466-484",
+   "role": "Strip energy and the trial function cos(az)F1 in eq. (strip-boundary-cost).",
+   "statement": "int n(U_z^2 + mu^2 U^2) = -n(p,0)U_z(p,0); |F'|^2 + a^2|F|^2 - |(cos(az)F)'|^2 = |sin(az)F' + a cos(az) F|^2; a = pi/(2L)",
+   "verified_form": "pointwise n(U_z^2 + mu^2U^2) = (nU_zU)_z under (nU_z)_z = mu^2 nU; the trial identity; cos(aL) = 0",
+   "method": "sympy",
+   "result": "holds"
+  },
+  {
+   "id": "A06",
+   "location": "03-angle-spectrum.tex:488-516",
+   "role": "The vector field Y in the exterior gap: its divergence bound and the factor 2/sqrt5 in eq. (outward-weighted-divergence).",
+   "statement": "on the interpolation region p/4 <= z <= p/2: |grad(z/p)| <= 5/(4r), 1/p <= sqrt5/(2r), p/r >= 2/sqrt5; |div Y| <= 100/r; Cauchy-Schwarz factor 1/4 in int n|Y.grad F1|^2 >= (1/4) int n F1^2",
+   "verified_form": "r^2|grad(z/p)|^2 = (1+s^2)^2 with s = z/p <= 1/2; (r/p)^2 = 1 + s^2 <= 5/4; div e_p = 1/p, div e_r = 2/r; sqrt5/2 + 2 + 8(5/4)(2) < 100; div(n Y F^2) = F^2 div(nY) + 2nF Y.grad F (3D generic) and X <= 2 sqrt(XY) iff X <= 4Y",
+   "method": "sympy; Fraction; arb",
+   "result": "holds"
+  },
+  {
+   "id": "A07",
+   "location": "03-angle-spectrum.tex:518-531",
+   "role": "eq. (exterior-gap-constant): the exterior weighted gap 0.03 of prop:exterior-gap and lem:quantitative-gap, which must beat d and the localization error.",
+   "statement": "(2/pi^2)(1/4 - 1/100 - pi^2/400) > 0.0436 > 0.03",
+   "verified_form": "(2/pi^2)(1/4 - mu^2 - pi^2/(4L^2)) with mu = 1/10, L = 10 lies in an arb ball inside (0.04363416, 0.04363417); certified > 0.0436 and > 0.03",
+   "method": "python-flint arb, 200-bit",
+   "result": "holds"
+  },
+  {
+   "id": "A08",
+   "location": "03-angle-spectrum.tex:381-385; 06-parameters.tex:206-213",
+   "role": "Cylindrical form of L_n used for the strip subsolution and for the strip inequality of delta_*.",
+   "statement": "L_n U = n^-1 d_z(n d_z U) + U_pp + (p^-1 + d_p log n) U_p (axisymmetric)",
+   "verified_form": "Cartesian n^-1 div(n grad U) for U(p,z), n(p,z), p = sqrt(x^2+y^2), at y = 0",
+   "method": "sympy exact cancellation",
+   "result": "holds"
+  },
+  {
+   "id": "A09",
+   "location": "03-angle-spectrum.tex:319-340",
+   "role": "lem:strip-solution series: termwise differentiability and the constant feeding C_2 < 10^30.",
+   "statement": "term of order l <= (mu^2 C)^l (L-z)^2l/(2l)! <= 10^2l/(2l)! for C <= 100; sum_{l>=0} 20(1+l)^2 10^2l/(2l)! < 10^8",
+   "verified_form": "mu^2 C = 1 and L - z <= 10; exact partial sum to l = 200 plus a geometric tail bound (term ratio decreasing); the sum lies in (8480189, 8480190)",
+   "method": "Fraction",
+   "result": "holds"
+  },
+  {
+   "id": "A10",
+   "location": "03-angle-spectrum.tex:329-344",
+   "role": "Kernel derivative bounds in lem:strip-solution.",
+   "statement": "|K_p| <= 2 eta K, |K_pp| <= 6 eta K; each of the first two p-derivatives of a product of l kernels is at most 20(1+l)^2 eta times the product; |(1/m)_p| <= eta/m, |(1/m)_pp| <= 3 eta/m",
+   "verified_form": "K_p/K = x_t - x_s, K_pp/K = (y_t - x_t^2) - (y_s - x_s^2) + (x_t - x_s)^2, (1/m)_p m = -x, (1/m)_pp m = 2x^2 - y (x = m_p/m, y = m_pp/m); under |x|+|y| <= eta <= 1, eta - u + u^2 <= eta and eta - u + 2u^2 <= 2 eta (u = |x|); 2 + 4 = 6; 20(1+l)^2 - (4l^2 + 2l) = 16l^2 + 38l + 20",
+   "method": "sympy; written bound chain (PROOF.md section 3)",
+   "result": "holds"
+  },
+  {
+   "id": "A11",
+   "location": "03-angle-spectrum.tex:306, 341-348",
+   "role": "The strip derivative constant C_2 < 10^30 (stated 'with ample slack' without a number), which gives the horizontal error 4*10^-30 U in lem:quantitative-gap.",
+   "statement": "C_2 < 10^30 when C <= 100",
+   "verified_form": "explicit chain in PROOF.md section 3: C_2 <= 2(Sigma+1) + 2(3 Sigma + 3) + 6(Sigma+1)^2 with Sigma the A09 sum; the value is about 4.315e14 < 4.32e14 < 10^15 < 10^30",
+   "method": "Fraction; written derivation",
+   "result": "holds"
+  },
+  {
+   "id": "A12",
+   "location": "03-angle-spectrum.tex:490-494, 505-511, 711-716",
+   "role": "eq. (outward-weighted-divergence) at radius S: the weighted divergence <= -1, which gives the factor 1/4.",
+   "statement": "Y horizontal throughout the strip for r >= S; -2k(2/sqrt5) + eta0 + 100/r < -1",
+   "verified_form": "p^2 = r^2 - z^2 >= S^2 - L^2 >= 16 L^2 when S^2 >= 17 L^2, so z <= p/4 for z <= L (checked with S = 10^6, L = 10); at k = 0.99 (the bound is decreasing in k), eta0 = 10^-60, r >= S >= 10^6: -3.96/sqrt5 + 10^-60 + 10^-4 < -1",
+   "method": "arb",
+   "result": "holds"
+  },
+  {
+   "id": "A13",
+   "location": "03-angle-spectrum.tex:693-707; 06-parameters.tex:373-378",
+   "role": "lem:quantitative-gap, strip subsolution and inner boundary ordering at p = M.",
+   "statement": "drift coefficient < 3; horizontal error <= 4*10^30 eta0 U = 4*10^-30 U; q <= 2d < 0.002, mu^2 = 0.01, mu^2 - 2d > 0.008; inner difference has z-derivative < alpha/2 and reference >= alpha z, so the ordering is strict for 0 < z <= L, with equality at z = 0",
+   "verified_form": "10^-4 + 2(1.01) + eta0 < 3; 3 C_2 eta0 <= 4*10^30 eta0 and 4*10^30 eta0 <= 4*10^-30, both from the parameter eta0; 0.01 - 0.002 = 0.008 > 4*10^-30; 2/pi < 1 so (2/pi)|d_z(theta-theta*)| + |d_z(U-U0)| < alpha/2 and alpha z - alpha z/2 > 0",
+   "method": "Fraction; arb",
+   "result": "holds"
+  },
+  {
+   "id": "A14",
+   "location": "03-angle-spectrum.tex:581-641, 720-760",
+   "role": "Even part of the full gap: prop:weighted-gap (perturbative) and lem:quantitative-gap (finite tests).",
+   "statement": "partition cost <= 10/S^2; Delta_ev/4 >= 0.05; 0.03 - 10/S^2 > d; Delta_ev s + 0.03(1-s) > d_*",
+   "verified_form": "linear-angle (Lipschitz) partition (1/2)(chi'^2 + rho'^2) = pi^2/(8S^2), pi^2/8 < 10, and smoothing the ramp raises the cost by an arbitrarily small amount (as at 01:171-172), within the slack to 10/S^2; 0.2/4 = 0.05; 0.03 - 10^-11 > 0.001; int w|xi - c|^2 = Var_w(xi) + (int w)(c - mean)^2 (four-point exact model); endpoints s = 0, 1 with d_* < 100/D",
+   "method": "arb; Fraction; sympy",
+   "result": "holds"
+  },
+  {
+   "id": "E01",
+   "location": "04-ensemble.tex:24-35, 168-177",
+   "role": "eq. (ensemble-pauli) and the certificate T + int Vn >= d(3 - 2) = d.",
+   "statement": "number operator of a unit spin orbital is a projection; 0 <= gamma <= 1, Tr gamma = 3; Tr(gamma P~) <= 2",
+   "verified_form": "exact finite model: wedge^3 of C^6 (spatial dim 3), rational orthogonal bases by Cayley transform; N_f^2 = N_f, Tr N_f = 10; a rational three-term ensemble: Tr gamma = 3, gamma and 1 - gamma positive semidefinite (all principal minors), Tr(gamma P~) <= 2, equality for Phi_theta",
+   "method": "sympy exact rational linear algebra",
+   "result": "holds"
+  },
+  {
+   "id": "E02",
+   "location": "04-ensemble.tex:269-291",
+   "role": "prop:potential-identification: the one-body form between Phi_theta and Xi_f, which identifies the representing potential.",
+   "statement": "q_H(Phi, Xi_f) = q_v(g^, f) + <g^, f>(q_v(g^, g^) + q_v(h, h))",
+   "verified_form": "same finite model, rational symmetric one-body matrix, four test vectors f (including one orthogonal to g^ and f = g^)",
+   "method": "sympy exact rational linear algebra",
+   "result": "holds"
+  },
+  {
+   "id": "E03",
+   "location": "04-ensemble.tex:94-111; 07-functional-consequence.tex:29-32",
+   "role": "eq. (ensemble-V-integrability) constants 1/4, 1/2 and the bound int |grad sqrt n_Gamma|^2 <= 2T used for the domain X in section 7.",
+   "statement": "int n|V| <= (1/4)||Delta n||_1 + (1/2)||grad sqrt n||^2 + (1/2) int n|grad theta|^2 + d; int |grad sqrt n_Gamma|^2 <= 2T",
+   "verified_form": "sqrt n Delta sqrt n = Delta n/2 - |grad sqrt n|^2 (3D generic); (1/2)(1/2) = 1/4; Lagrange identity for three weighted orbitals and |d sqrt n|^2 = (sum nu psi psi')^2/n (three real scalar orbitals in one derivative direction; complex spinors and countable occupation sums are not modelled, and the final +d uses the angle normalization, N14)",
+   "method": "sympy exact cancellation",
+   "result": "holds"
+  },
+  {
+   "id": "O01",
+   "location": "05-plane-obstruction.tex:162-169, 226-241, 259-270",
+   "role": "prop:potential-limits: the limit constant c_inf = d + k^2/2 on and off the plane.",
+   "statement": "Delta h_inf = k^2 h_inf for h_inf = a z e^(-k omega.x), omega horizontal; W = d + k^2/2; N^-1 div(N grad w) = Delta w - 2k omega.grad w",
+   "verified_form": "3D: the plane profile with horizontal omega = (cos al, sin al, 0); the bulk drift identity for a general direction omega with three components",
+   "method": "sympy",
+   "result": "holds"
+  },
+  {
+   "id": "O02",
+   "location": "05-plane-obstruction.tex:243-257",
+   "role": "The maximum-principle argument that the limit w vanishes.",
+   "statement": "|grad rho| <= 1, Delta rho <= 3, so the bound is eps(3 + 2k)",
+   "verified_form": "|grad rho|^2 = s/(1+s); Delta rho = (3+2s)/rho^3; 9(1+s)^3 - (3+2s)^2 = 9s^3 + 23s^2 + 15s >= 0",
+   "method": "sympy; exact polynomial certificate",
+   "result": "holds"
+  },
+  {
+   "id": "O03",
+   "location": "05-plane-obstruction.tex:336-352",
+   "role": "lem:exterior-form-limit: summing local form estimates without cross terms.",
+   "statement": "sum |grad(chi_l u)|^2 = |grad u|^2 + sum |grad chi_l|^2 u^2; eta <= eps/(1+K) gives (1/2 - eps, c_inf - eps)",
+   "verified_form": "two-function partition cos tau, sin tau with generic tau(x) in 3D; eta(1+K) = eps and eps - eta >= 0",
+   "method": "sympy",
+   "result": "holds"
+  },
+  {
+   "id": "O04",
+   "location": "05-plane-obstruction.tex:378-445",
+   "role": "thm:obstruction: the Agmon exponent window and the divergent plane trace integral (the contradiction).",
+   "statement": "k < a < sqrt(k^2 + 2d) gives c_inf - a^2/2 > 0; e^(2ap) n(p,0) 2 pi p >= 2 pi c^2 e^(2(a-k)p) p^(2beta-7), divergent",
+   "verified_form": "2(c_inf - a^2/2) = k^2 + 2d - a^2; integrand exponent identity; for every real beta, log(integrand)/p tends to 2(a - k) > 0, so the integrand tends to infinity; the window 0 < eps < min(1/2, c_inf - a^2/2) keeping both final coefficients positive is written, not computed",
+   "method": "sympy",
+   "result": "holds"
+  },
+  {
+   "id": "P01",
+   "location": "06-parameters.tex:10-14, 93-106, 141-150, 300-302, 367-372; 01-coulomb-setup.tex:110-112, 239-243, 280-284; 03-angle-spectrum.tex:655-688",
+   "role": "Zero-coupling regularity tests eq. (regular-energy-tests), the multiplier test and the hypotheses of lem:quantitative-gap at t_*.",
+   "statement": "2 eps_b - E_3(0) = k0^2/2 > 0.49; 0.99 < k0 < gamma < 1.01; 0 < d_* < 100/D < 0.001; eta0 <= 1; M > 10D >= 10^4; vertical ratio < 100 matches C = 100",
+   "verified_form": "at D = 10^200 with S05, S06: k0 > 1 - 2*10^-198, (1 - 2*10^-198)^2/2 > 0.49, gamma < 1 + 2*10^-198 < 1.01, 10^-198 < 0.001 and < 0.03; the fourth term of H_t has weight 1/100, so H < 1 gives a vertical ratio below 100 <= C; the strict ordering k0 < gamma also uses eps_b < eps_e (written)",
+   "method": "Fraction",
+   "result": "holds"
+  },
+  {
+   "id": "P02",
+   "location": "06-parameters.tex:155-178",
+   "role": "eq. (parameter-drift-slack) and the bound max{...} < 1 that makes the radius M finite.",
+   "statement": "delta0 < 200/D; 100(delta0 + delta0^2) < 10^-195 << eta0; max{(100(delta0+delta0^2) + rho_D)/eta0, 1/5} < 1",
+   "verified_form": "100(2*10^-198 + 4*10^-396) < 10^-195 < 10^-60; 20 * (1/100) = 1/5; for every rho_D < eta0 - 10^-195 the first entry is < 1 by adding the two strict bounds (written), and that range is nonempty",
+   "method": "Fraction",
+   "result": "holds"
+  },
+  {
+   "id": "P03",
+   "location": "06-parameters.tex:192-205",
+   "role": "Derivative ratio bounds for delta_* = arctan(sqrt2 b/e), used for the last condition defining M.",
+   "statement": "q/((1+q^2) arctan q) and q(1-q^2)/((1+q^2)^2 arctan q) have absolute value <= 1; |(delta_*)_p|/delta_* <= delta0 + o(1), |(delta_*)_pp|/delta_* <= delta0^2 + o(1)",
+   "verified_form": "d/dq(arctan q - q/(1+q^2)) = 2q^2/(1+q^2)^2 >= 0, value 0 at 0; |1-q^2| <= 1+q^2; (delta_*)_p = Q l_p/(1+Q^2), (delta_*)_pp = Q l_pp/(1+Q^2) + Q(1-Q^2) l_p^2/(1+Q^2)^2 with l = log Q",
+   "method": "sympy",
+   "result": "holds"
+  },
+  {
+   "id": "P04",
+   "location": "06-parameters.tex:206-217",
+   "role": "Last condition in eq. (parameter-radius): strict strip inequality for delta_* at p = M.",
+   "statement": "2 d_* + 3 delta0 + delta0^2 + o(1) < mu^2",
+   "verified_form": "2*10^-198 + 6*10^-198 + 4*10^-396 < 1/100",
+   "method": "Fraction",
+   "result": "holds"
+  },
+  {
+   "id": "P05",
+   "location": "06-parameters.tex:343-353",
+   "role": "Fixed-parameter channel theorem at t_*: the weight exponent and the residual exponent sigma > gamma.",
+   "statement": "a = 0.98, a^2/2 = 0.4802 < 0.49; full radius >= sqrt(10/9) r; sigma = 1.02 > gamma; gamma < 1.01",
+   "verified_form": "(49/50)^2/2 = 2401/5000 < 49/100; (49/50)^2 (10/9) > (51/50)^2; 1.02 > 1.01",
+   "method": "Fraction",
+   "result": "holds"
+  },
+  {
+   "id": "P06",
+   "location": "06-parameters.tex:268-330",
+   "role": "def:explicit-charge and lem:explicit-charge-finite: t_* = 1/Z lies outside the bad set.",
+   "statement": "Z = 2 + ceil(C_B) is an integer >= 2, Z > C_B, t_* = 1/Z not in B",
+   "verified_form": "exhaustive over all 2^11 subsets of {1/q : q <= 8} + {2/3, 3/7, 5/9}; general reason in PROOF.md section 4",
+   "method": "Fraction, exhaustive finite check; written",
+   "result": "holds"
+  }
+ ],
+ "not_checked": [
+  {
+   "id": "N01",
+   "location": "01-coulomb-setup.tex:25-36, 213-245, 263-340",
+   "reason": "Self-adjointness, analytic perturbation (Kato), essential spectrum, positivity and simplicity of b, e, and the small-coupling ground states. Operator theory, no finite computation."
+  },
+  {
+   "id": "N02",
+   "location": "02-channels.tex:161-325",
+   "reason": "Exponential weight estimates eq. (configuration-weight), the inhomogeneous weight bound, and the cluster (parallel-derivative) regularity argument citing FS18. Only the arithmetic margins (S08, C01) are checked."
+  },
+  {
+   "id": "N03",
+   "location": "02-channels.tex:329-352, 418-549, 650-720",
+   "reason": "Localization of phi, weighted reduced inverses, the comparison arguments, the angular induction, the O(.) remainder bounds and the elliptic derivative upgrade. Only the algebraic recursions (C03-C07) are checked."
+  },
+  {
+   "id": "N04",
+   "location": "02-channels.tex:730-983",
+   "reason": "The uniform three-scale lower bound, the smallness o_D(1) of the remaining errors and the translation limits; only the explicit constants (C08-C10) are checked."
+  },
+  {
+   "id": "N05",
+   "location": "03-angle-spectrum.tex:34-226",
+   "reason": "Existence, regularity (W^{2,p}), Harnack positivity and convergence of the folded angle minimizers."
+  },
+  {
+   "id": "N06",
+   "location": "03-angle-spectrum.tex:432-456, 591-647",
+   "reason": "The Caccioppoli comparison at infinity and the compactness contradiction in prop:weighted-gap; their numeric constants are in A04 (the Caccioppoli factor 4), A07 and A14 (0.03) and S07 (Delta_ev)."
+  },
+  {
+   "id": "N07",
+   "location": "04-ensemble.tex:139-196, 218-311",
+   "reason": "Approximation and form-domain arguments, Kato's representation theorems, and the distributional division by g."
+  },
+  {
+   "id": "N08",
+   "location": "05-plane-obstruction.tex:59-295, 418-446",
+   "reason": "Translation compactness, weak-star limits, Harnack and Hoelder estimates, the Agmon H^1 conclusion and the trace theorem."
+  },
+  {
+   "id": "N09",
+   "location": "06-parameters.tex:28-131, 141-153, 287-331",
+   "reason": "That small t are regular, that the limsup in eq. (parameter-radius) is controlled by rho_D, and the convergence of minimizers used for the angle tests. These are limit statements; the explicit numbers they use are in P01-P04."
+  },
+  {
+   "id": "N10",
+   "location": "main.tex:92-311; 07-functional-consequence.tex",
+   "reason": "Literature claims and the convex-analysis corollary (except the factor 2 in E03)."
+  },
+  {
+   "id": "N11",
+   "location": "06-parameters.tex:4-8, 393-401",
+   "reason": "The value of Z, M or alpha: the paper defines them nonnumerically and asserts no numerical bound, so there is nothing to compute."
+  },
+  {
+   "id": "N12",
+   "location": "01-coulomb-setup.tex:67-90; 07-functional-consequence.tex:55-60",
+   "reason": "The dilation factors Z^(-3m/2), Z^2, Z^3 and the invariance of the L^{3/2} norm under the potential scaling that transfer the result to physical coordinates. Listed by the AI review; not computed."
+  },
+  {
+   "id": "N13",
+   "location": "01-coulomb-setup.tex:349-354; 02-channels.tex:23-26, 283-291, 315-320, 474-479, 533-540, 665-670",
+   "reason": "The half-splitting gamma - k >= (gamma - k0)/2 and its exponential bound for b/A; the cluster radii 1, 2, diameter 4, displacements < 1/8 and the 1/16 distance choice; the symmetry cancellation c_2 = 0 and the -k0 M coefficient of the odd subsolution (C03 checks the +kM supersolution only). Listed by the AI review; not computed."
+  },
+  {
+   "id": "N14",
+   "location": "03-angle-spectrum.tex:36-45, 230-239; 04-ensemble.tex:62-71, 179-192, 232-241",
+   "reason": "The normalization int n = 3, int n sin^2 theta = 1 (orbital squared norms 2 and 1, the 1/sqrt2 factor and the determinant density), the saturation 2 q_V[g^] + q_V[h] = d and the three-particle bound (E + 3C_eps)/(1 - eps). E01-E03 check finite models and real scalar orbitals only. Listed by the AI review; not computed."
+  }
+ ],
+ "observations": [
+  {
+   "id": "X01",
+   "location": "03-angle-spectrum.tex:306, 348",
+   "note": "The paper states C_2 < 10^30 'with ample slack' and gives no number. The chain in PROOF.md section 3 gives C_2 below about 4.3e14 (A11), so the slack is real. This is a completion of an unstated step, not a correction."
+  },
+  {
+   "id": "X02",
+   "location": "03-angle-spectrum.tex:695-697",
+   "note": "The horizontal error |U_pp| + 3|U_p| <= 3 C_2 eta0 U; the printed 4 * 10^30 eta0 U is a valid, slightly looser bound (A13)."
+  },
+  {
+   "id": "X03",
+   "location": "01-coulomb-setup.tex:205-212",
+   "note": "The Rayleigh increment is at most (1/2)(2pi/D)^2 m_out/(1 - m_out) < 2pi^2/D^2; the printed 4pi^2/D^2 divides by the squared-norm bound 1/2 instead and is valid (S02)."
+  },
+  {
+   "id": "X04",
+   "location": "05-plane-obstruction.tex:404-410",
+   "note": "'The part with eta^2|grad f_T|^2 is at most a^2 ||u_T||^2' refers to the integral before the factor 1/2 of eq. (agmon-cutoff-identity); the displayed conclusion q_V[u_T] <= (a^2/2)||u_T||^2 + C is consistent. A reading note, not an error."
+  }
+ ]
+}
