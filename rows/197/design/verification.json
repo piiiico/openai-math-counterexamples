@@ -1,0 +1,138 @@
+{
+  "verified_at": "2026-11-29T19:38:22Z",
+  "command": "bash reproduce.sh",
+  "exit_status": 0,
+  "environment": {
+    "python": "3.13.15",
+    "os": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+    "dependencies": "standard library only"
+  },
+  "workspace_base": "84d7a63",
+  "source_commit": "fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb",
+  "destination_base": "60945ff142fe695d3046da81815e54c040a070ad",
+  "summary_sha256": "1dbf3f357c734da667bd050da1534363d35c7af0bd9c2cf51629c90fa47e5318",
+  "outputs": {
+    "output.txt": "1a1ab762ca001dd4854e35f63a07285146d7dac91feaea380d2333c2919d4ab0",
+    "independent/output.txt": "c2dd0616ef20f88a4ed957dfdb801881b5f9691947ed962a64e7a031d4949eab"
+  },
+  "results": {
+    "check_py": {
+      "checks": 39,
+      "result": "holds",
+      "runtime_seconds_approx": 1.5
+    },
+    "independent": {
+      "checks": 40,
+      "result": "holds",
+      "runtime_seconds_approx": 0.9
+    },
+    "tests": {
+      "count": 22,
+      "normal": "OK",
+      "optimized": "OK"
+    },
+    "negative_controls": {
+      "six-extras-root": {
+        "check_py": [
+          1,
+          1
+        ],
+        "independent": [
+          1,
+          1
+        ],
+        "records": {
+          "check_py": "logs/controls/check-six-extras-root.txt",
+          "independent": "logs/controls/independent_check-six-extras-root.txt"
+        }
+      },
+      "fano-lines": {
+        "check_py": [
+          1,
+          1
+        ],
+        "independent": [
+          1,
+          1
+        ],
+        "records": {
+          "check_py": "logs/controls/check-fano-lines.txt",
+          "independent": "logs/controls/independent_check-fano-lines.txt"
+        }
+      },
+      "m-3-mod-4": {
+        "check_py": [
+          1,
+          1
+        ],
+        "independent": [
+          1,
+          1
+        ],
+        "records": {
+          "check_py": "logs/controls/check-m-3-mod-4.txt",
+          "independent": "logs/controls/independent_check-m-3-mod-4.txt"
+        }
+      },
+      "f-one": {
+        "check_py": [
+          1,
+          1
+        ],
+        "independent": [
+          1,
+          1
+        ],
+        "records": {
+          "check_py": "logs/controls/check-f-one.txt",
+          "independent": "logs/controls/independent_check-f-one.txt"
+        }
+      },
+      "perturbed-singer": {
+        "check_py": [
+          1,
+          1
+        ],
+        "independent": [
+          1,
+          1
+        ],
+        "records": {
+          "check_py": "logs/controls/check-perturbed-singer.txt",
+          "independent": "logs/controls/independent_check-perturbed-singer.txt"
+        }
+      }
+    },
+    "coverage_check_py": {
+      "combined_statement_and_branch_percent": 97,
+      "branches_covered": "173/184",
+      "record": "logs/coverage.txt"
+    }
+  },
+  "key_values": {
+    "lambda": "71589573988/72026254783",
+    "h0": 3653,
+    "perron_floor_1e12": 993316764030,
+    "least_m_paper_demand_bound": 13,
+    "turn_error_bound": "8537349/16513",
+    "turn_error_range_m13": {
+      "A": [
+        "-166794/16513",
+        "179979/16513"
+      ],
+      "B": [
+        "-129/2",
+        "163466/16513"
+      ]
+    }
+  },
+  "review": {
+    "reviewer": "OpenAI Codex, codex exec -s read-only",
+    "reviewed_commits": [
+      "37d4cbc",
+      "3ac5270 (follow-up)"
+    ],
+    "record": "REVIEW.md"
+  },
+  "note": "[normal, -O] exit statuses; each control's stdout matches its record byte for byte in both modes."
+}

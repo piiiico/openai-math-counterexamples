@@ -1,0 +1,26 @@
+ok: x has order 2^21-1 in F_2[x]/(x^21+x^2+1)
+ok: v = q^2+q+1 = (2^21-1)/(2^7-1) and v-7 is even
+ok: t -> tbar is a fixed-point-free involution on T pairing each extra with a distinct point
+ok: Singer set has q+1 = 129 distinct elements
+FAIL: every nonzero residue mod v is a difference of D0 exactly once
+ok: every line has 129 points
+ok: every point lies on 129 lines
+ok: Fano lines {k,k+1,k+3} mod 7 form a 2-(7,3,1) design
+ok: each member of the extra family has 4 elements
+ok: distinct members meet in exactly 2 elements
+ok: each extra letter lies in exactly 4 members
+ok: each pair of extra letters lies in exactly 2 members
+ok: a_m and b_m are integers exactly when m = 1 mod 4
+ok: a_m and b_m are integers at m = 13
+ok: demand coefficient 7(q+1)/(4v) = 903/66052 < 1
+ok: paper demand bound holds for every m = 1 mod 4 in [least, 20000]
+FAIL: type table and turn counts (skipped: prerequisites failed)
+ok: row bound (Mf)(t) <= q/(q+1)+7p^2+21/(q+1)^2 < 1 = f(t), tbar ordinary; (Mf)(t) <= 6/4+(v+21)p^2 < 4 = f(t), tbar extra; all 16520 rows
+ok: Mf <= lambda f with lambda = max ratio < 1
+ok: lambda equals the paper's ordinary-row bound (attained)
+ok: h0 is least: 4|T| lambda^(h-1) <= lambda^(h/2) at h0, not at h0-1
+ok: 3-class partition (E, X, R) is equitable for M
+ok: Perron root of the quotient isolated in [k, k+1]/10^12 (Sturm)
+ok: Perron root is below lambda
+summary_sha256 = 6be956e3e7fc12a90d375f0500bcd794384e601b7f7cc292be9e442c0892edee
+RESULT: fails

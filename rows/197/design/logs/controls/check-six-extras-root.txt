@@ -1,0 +1,40 @@
+ok: x has order 2^21-1 in F_2[x]/(x^21+x^2+1)
+ok: v = q^2+q+1 = (2^21-1)/(2^7-1) and v-7 is even
+ok: t -> tbar is a fixed-point-free involution on T pairing each extra with a distinct point
+ok: Singer set has q+1 = 129 distinct elements
+ok: every nonzero residue mod v is a difference of D0 exactly once
+ok: every line has 129 points
+ok: every point lies on 129 lines
+ok: Fano lines {k,k+1,k+3} mod 7 form a 2-(7,3,1) design
+ok: each member of the extra family has 4 elements
+ok: distinct members meet in exactly 2 elements
+ok: each extra letter lies in exactly 4 members
+ok: each pair of extra letters lies in exactly 2 members
+ok: a_m and b_m are integers exactly when m = 1 mod 4
+ok: a_m and b_m are integers at m = 13
+ok: demand coefficient 7(q+1)/(4v) = 903/66052 < 1
+ok: paper demand bound holds for every m = 1 mod 4 in [least, 20000]
+ok: type table entries are valid: classes in Z_v, nonempty extra parts, positive multiplicities
+ok: type table fits: class demand <= class size in A and B
+ok: each D_k has a_m (A) or b_m (B) vertices, spread over the classes with counts differing by <= 1
+FAIL: label balance in A: every letter occurs |A|p = (q+1)m times
+ok: label balance in B: every letter occurs |B|p = (q+1)(m-1) times
+FAIL: 129 <= |S_x| <= 136 at every vertex, sizes exactly {129, 133, 136}
+FAIL: |S_{x_A}| is even
+FAIL: AA: |S_x cap S_x'| odd for all ordered pairs except (x_A, x_A)
+FAIL: AB: |S_x cap S_y| odd for all x in A, y in B
+ok: pair histograms count every ordered pair
+ok: turn counts in A: |count - n p w| <= 4(q+1)+(q+1)p
+ok: turn counts in B: |count - n p w| <= 4(q+1)+(q+1)p
+ok: both-ordinary turns: m in A and m-1 in B
+FAIL: both-extra turns: 2a_m+1 = np/2+1/2 in A, 2b_m = (n-v)p/2 in B
+ok: extra letter totals: 4a_m+1 = (q+1)m and 4b_m = (q+1)(m-1)
+ok: row bound (Mf)(t) <= q/(q+1)+7p^2+21/(q+1)^2 < 1 = f(t), tbar ordinary; (Mf)(t) <= 6/4+(v+21)p^2 < 4 = f(t), tbar extra; all 16520 rows
+ok: Mf <= lambda f with lambda = max ratio < 1
+ok: lambda equals the paper's ordinary-row bound (attained)
+ok: h0 is least: 4|T| lambda^(h-1) <= lambda^(h/2) at h0, not at h0-1
+ok: 3-class partition (E, X, R) is equitable for M
+ok: Perron root of the quotient isolated in [k, k+1]/10^12 (Sturm)
+ok: Perron root is below lambda
+summary_sha256 = cda681ec5cd3ce6fe36912d57d4f27f6a822444221c85e37fc714144ab3733ff
+RESULT: fails
