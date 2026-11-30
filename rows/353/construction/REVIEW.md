@@ -1,0 +1,29 @@
+# AI review record (not human review)
+
+One read-only OpenAI Codex review (`codex exec -s read-only`) was run on
+2026-11-30 at about 00:20-00:23 UTC, on commit `d59ea37`, with
+the prompt in `logs/codex-review-prompt.md`. The raw log is
+`logs/codex-review-raw.txt`, with local paths made packet-relative.
+`REVIEW.md`, `verification.json` and the final PR hashes did not exist yet
+when it ran. Claude checked each finding against the code and the tex before
+acting on it. This is AI review, not human peer review.
+
+Codex found **no incorrect algebra in `main.tex:112-475`**. Both programs
+reproduced the pinned summary `e6df546b...e248ee`, and the unit tests
+passed.
+
+| # | Codex finding | Verified? | Disposition |
+| --- | --- | --- | --- |
+| 1 [major] | README and PR body reverse the sign of the R09 residual: (1+z^2)h'' - m z h' - k h = k(1+z^2)^(k/2-1) z^2 (k-m-2), not (m+2-k). | Yes. m = 1, k = 2, z = 1 gives -2. The ledger, the paper and both programs had the right sign. | Fixed in README.md and PR-BODY.md, with "identically in zeta" and k != 0 added. |
+| 2 [major] | The summaries extend the R10 affine-operator factorization to arbitrary h; it needs h = (1+zeta^2)^((m+2)/2). | Yes. m = 1, F = e^x, P = 1, h = 1 at x = t = 0 gives 0 = 3. The ledger stated the specialization correctly. | Fixed in README.md and PR-BODY.md: R07 and R08 are for arbitrary h, and R10 is for the specific h only. |
+| 3 [minor] | "No real stationary point for 2 <= m <= 8" omits "with A, B != 0"; V(0,0,0) = 0 for every m. | Yes. | Fixed in README.md, PR-BODY.md and the ledger (PROOF.md already had the hypothesis). |
+| 4 [minor] | REVIEW.md and verification.json are missing, and placeholders remain. "Without showing the computation" overlooks the paper's hand derivations. "All 35 as printed" should separate X01 and the extra S01 fact. | Yes, for the snapshot reviewed. | REVIEW.md and verification.json are now written, and the hashes are filled in. `CLAIM_ISSUE_NUMBER` stays by design until the claim is opened. The wording is now "the paper derives these steps by hand; this supplement recomputes them", and the summaries say that the 34 manuscript items hold as printed, X01 is an observation, and S01 records one extra consequence. |
+| 5 [minor] | L01 does not carry the actual averaging kernels end to end. A transcription error f(s) for f(v^2 s) would pass. | Yes. The mutated kernel passed the old check. | Fixed in `check.py`. L01 now transforms the actual kernels of eq. (q) and eq. (j) into eq. (integral), derives y = r q and y^(m-1) P' = -k r^m j, and differentiates both integral equations. The mutated kernel is now rejected (tested in memory). The independent implementation was asked to do the same (TASK.md UPDATE 1). |
+| 6 [minor] | B04 accepts c A for any c >= 0 although the ledger says 11 A. G02 checks exponent identities that hold for any exponent. G04 only forwards Q01 and L02. | Yes. Under `k-m-plus-1`, B04 held with 10 A, and G02 held with a D bound of 12. | Fixed in `check.py`. B04 requires the printed 11. G02 derives the exponents from the box bounds (u_A, u_B, max BD) and compares them with 9/2, 7/2 and 33/2. G04 uses only the D^2F(0) part of L02. The independent B04 was asked to require 11 (UPDATE 1). |
+| 7 [minor] | `sym_zero` can return a false zero: `to_symbols` maps f(2r) and f(r) to one symbol. The jet helper would identify Subs objects at different points. | Yes, reproduced. No current residual was affected: output.txt is byte-identical after the fix. | Fixed. `to_symbols` gives each distinct Subs, Derivative and function value its own symbol. `Jet.subs_jets` and the radial helper reject any evaluated derivative not at the single expected argument. Unit tests cover f(2r) - f(r) and its derivative. |
+| 8 [minor] | `univariate_nonneg` samples only 63 points; prod_{j=1}^{63} (x-j)^2 on [0, 64] returns False. | Yes. | Fixed. It samples deg + 1 distinct interior points, so one of them is not a root. A unit test covers the reproducer. |
+| 9 [minor] | X01: the caller of `root_gt` mishandles a root equal to the threshold when the slope is negative and the discriminant is positive; X01 is computed at integer m only. | Yes, reproduced ((B-1)(B-3), BD = 1 - B accepted B = 1, D = 0). The slope (m-1)/gamma >= 0 means X01 was unaffected. | Fixed with an exact `root_lt`, with unit tests. The symbolic discriminant is derived by the independent implementation; `check.py` checks the integer cases it scans. The ledger says so. |
+| 10 [note] | All five controls have genuine mathematical witnesses, and each designated failure occurs before the hash check. | n/a | None needed. |
+| 11 [minor] | Some secondary control failures reject a stronger certificate while the inequality is still true. Under `k-m-plus-1`, B05 still holds mathematically but failed via `face_form`. G04 failed only because of the P-Hessian part of L02. | Yes. | Fixed. B05 now checks the face signs directly at the face vertices (the restrictions are affine), and G04 is decoupled. Under `k-m-plus-1`, `check.py` now fails B04 (10 A against the printed 11 A) instead of B05 and G04. The control records and README table are updated. |
+| 12 [note] | The second implementation is independent in method but shares the statement specification (TASK.md transcribes the formulas), so agreement alone does not establish transcription fidelity. | Yes. | Recorded in README.md Limitations. This review's item-by-item comparison of the ledger with `main.tex` is the separate fidelity check (Codex: "The ledger matches the source under the paper's hypotheses"). |
+| 13 [note] | Wording in the paper: line 216 says the radial equations "contain divisions by y", but the displayed divergence system does not; solving it for y' and P'' does. | Yes, as wording. Line 199's form P''/y' + (m-1) P'/y does divide by y, so the sentence is defensible. | Not a defect and not a ledger item. Recorded here only. |

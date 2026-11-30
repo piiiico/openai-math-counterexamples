@@ -1,0 +1,72 @@
+# negative control: d-bound-12
+# B01: V(a*) = ('0', '1071/11', '-2295/22')
+# B02: dV3/dA >= 0 on the box: refuted at ('0', '0', '12')
+# B02: dV3/dB >= 0 on the box: refuted at ('0', '0', '12')
+# B02: D bound 12 is not < 11
+# B03: face_B: restricted component is not of the stated affine form
+# B03: face_B: V_2 <= 0 on the face: refuted
+# B03: face_D: restricted component is not of the stated affine form
+# B05: 6 sign conditions not certified over the 27 patterns
+# G01: BD <= 33/2 fails on the box
+# G01: equality at a* fails
+# G02: bound exponents for P: (Fraction(-42, 1), Fraction(0, 1)) vs printed (Fraction(-33, 2), Fraction(0, 1))
+# G03: 0 <= C <= 33/2 does not hold on the box
+# G05: d^3/dt^3 sqrt(1+t^2) at t=3/4 equals -2304/3125
+# X01: b_m = (-m^2 + 2*m + 7)/8
+# X01: c_m = (m^2 + 2*m - 1)/8
+# X01: disc_m = b_m^2 - 4 c_m = (m^4 - 4*m^3 - 42*m^2 - 36*m + 81)/64
+# X01: disc_m = (m - 1)(m - 9)(m + 3)^2/64
+# X01: a* is not the only stationary point with A, B, D > 0 at m=9
+family353 canonical summary v1
+source_commit fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb
+R01 holds
+R02 holds
+R03 holds
+R04 holds
+R05 holds
+R06 holds
+R07 holds
+R08 holds
+R09 holds
+R10 holds
+Q01 holds
+Q02 holds
+Q03 holds
+Q04 holds
+L01 holds
+L02 holds
+T01 holds
+T02 holds
+T03 holds
+T04 holds
+T05 holds
+T06 holds
+S01 holds
+B01 fails
+B02 fails
+B03 fails
+B04 holds
+B05 fails
+B06 holds
+G01 fails
+G02 fails
+G03 fails
+G04 holds
+G05 holds
+X01 fails
+value corner 9/2 7/2 12
+value corner_C 42
+value face_A 9/2
+value face_B missing
+value face_D missing
+value lower_face_D 11
+value local 1 1/9 1 -11/9
+value singular_exponents 9/2 -33/2
+value disc_m8 -847/64
+value disc_m9 0
+value m_min_interior_stationary 9
+value corner_multiplicity 2
+end
+summary_sha256 = 2a751e04750e1ac0e5d8460b30ef76c698f568f2e682681582abe9f5851b5d6c
+# not holding: B01 B02 B03 B05 G01 G02 G03 X01
+RESULT: fails

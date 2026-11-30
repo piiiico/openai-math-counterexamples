@@ -1,0 +1,78 @@
+# negative control: gamma-inverse
+# R04: 1/gamma != (m+2)/(m+3)
+# R04: (F/detH)^((m+2)/(m+3)) != P under detH = F P^-gamma
+# R04: F P^-gamma != detH under P = (F/detH)^((m+2)/(m+3))
+# R05: w != P h(zeta)
+# Q03: gamma = 11/12 != 12/11
+# Q04: y' = G does not match eq. (radial)
+# Q04: Z' does not match eq. (radial)
+# T05: substituted system differs from eq. (autonomous)
+# T05: sympy route differs from eq. (autonomous)
+# T05: sympy route differs from eq. (autonomous)
+# S01: first equation of eq. (radial) fails
+# S01: second equation of eq. (radial) fails
+# B01: V(a*) = ('0', '-161/16', '759/56')
+# B02: dV2/dD differs from the printed entry
+# B02: dV3/dB differs from the printed entry
+# B03: face_B: restricted component is not of the stated affine form
+# B03: face_D: restricted component is not of the stated affine form
+# B03: face_D: V_3 <= 0 on the face: refuted
+# B05: 4 sign conditions not certified over the 27 patterns
+# G05: d^3/dt^3 sqrt(1+t^2) at t=3/4 equals -2304/3125
+# X01: b_m = (-m^4 - 5*m^3 - m^2 + 20*m + 14)/(2*m^3 + 7*m^2 + 7*m + 11)
+# X01: c_m = (m^4 + 7*m^3 + 16*m^2 + 13*m + 3)/(2*m^3 + 7*m^2 + 7*m + 11)
+# X01: disc_m = b_m^2 - 4 c_m = (m^8 + 2*m^7 - 57*m^6 - 382*m^5 - 1019*m^4 - 1324*m^3 - 780*m^2 - 96*m + 64)/(4*m^6 + 28*m^5 + 77*m^4 + 142*m^3 + 203*m^2 + 154*m + 121)
+# X01: a* is not the only stationary point with A, B, D > 0 at m=9
+family353 canonical summary v1
+source_commit fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb
+R01 holds
+R02 holds
+R03 holds
+R04 fails
+R05 fails
+R06 holds
+R07 holds
+R08 holds
+R09 holds
+R10 holds
+Q01 holds
+Q02 holds
+Q03 fails
+Q04 fails
+L01 holds
+L02 holds
+T01 holds
+T02 holds
+T03 holds
+T04 holds
+T05 fails
+T06 holds
+S01 fails
+B01 fails
+B02 fails
+B03 fails
+B04 holds
+B05 fails
+B06 holds
+G01 holds
+G02 holds
+G03 holds
+G04 holds
+G05 holds
+X01 fails
+value corner 9/2 7/2 33/7
+value corner_C 33/2
+value face_A 9/2
+value face_B missing
+value face_D missing
+value lower_face_D 11
+value local 1 1/9 1 -11/9
+value singular_exponents 9/2 -33/2
+value disc_m8 -1265600/263169
+value disc_m9 -7951031/4405801
+value m_min_interior_stationary 10
+value corner_multiplicity 0
+end
+summary_sha256 = 75da1d219d8e5c1a73670a7d999cac2f81f450fb3eb5d599d4c9a39a2eacd884
+# not holding: R04 R05 Q03 Q04 T05 S01 B01 B02 B03 B05 X01
+RESULT: fails

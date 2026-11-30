@@ -1,0 +1,84 @@
+# negative control: m-eight
+# Q03: m = 8 != 9
+# Q03: k = 10 != 11
+# Q03: gamma = 11/10 != 12/11
+# Q04: y' = G does not match eq. (radial)
+# Q04: Z' does not match eq. (radial)
+# L02: p_s(0) = -5/4 != -11/9 (lines 227, 293)
+# T05: substituted system differs from eq. (autonomous)
+# T05: sympy route differs from eq. (autonomous)
+# T05: sympy route differs from eq. (autonomous)
+# T06: P' = -(11/9) r + O(r^3) fails
+# T06: D = (11/9) r^2 + O(r^4) fails
+# S01: exponent 10/11 != 11/12 (line 374)
+# S01: P ~ r^-155/11, not r^(-33/2)
+# S01: C, D != 33/2, 33/7
+# S01: second equation of eq. (radial) fails
+# B01: V(a*) = ('0', '371/40', '-69/140')
+# B02: dV2/dD differs from the printed entry
+# B02: dV3/dA differs from the printed entry
+# B02: dV3/dB differs from the printed entry
+# B03: face_B: restricted component is not of the stated affine form
+# B03: face_B: V_2 <= 0 on the face: refuted
+# B03: face_D: restricted component is not of the stated affine form
+# B04: V3|D=0 = 10 A, line 403 prints 11 A
+# B05: 4 sign conditions not certified over the 27 patterns
+# G05: d^3/dt^3 sqrt(1+t^2) at t=3/4 equals -2304/3125
+# X01: b_m = (-m^2 + 2*m + 7)/8
+# X01: c_m = (m^2 + 2*m - 1)/8
+# X01: disc_m = b_m^2 - 4 c_m = (m^4 - 4*m^3 - 42*m^2 - 36*m + 81)/64
+# X01: disc_m = (m - 1)(m - 9)(m + 3)^2/64
+# X01: m=8 system has 0 real stationary points with A, B, D > 0
+family353 canonical summary v1
+source_commit fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb
+R01 holds
+R02 holds
+R03 holds
+R04 holds
+R05 holds
+R06 holds
+R07 holds
+R08 holds
+R09 holds
+R10 holds
+Q01 holds
+Q02 holds
+Q03 fails
+Q04 fails
+L01 holds
+L02 fails
+T01 holds
+T02 holds
+T03 holds
+T04 holds
+T05 fails
+T06 fails
+S01 fails
+B01 fails
+B02 fails
+B03 fails
+B04 fails
+B05 fails
+B06 holds
+G01 holds
+G02 holds
+G03 holds
+G04 holds
+G05 holds
+X01 holds
+value corner 9/2 7/2 33/7
+value corner_C 33/2
+value face_A 9/2
+value face_B missing
+value face_D missing
+value lower_face_D 10
+value local 1 1/8 1 -5/4
+value singular_exponents 9/2 -155/11
+value disc_m8 -847/64
+value disc_m9 0
+value m_min_interior_stationary 9
+value corner_multiplicity 2
+end
+summary_sha256 = f1bedd696f0141d23be5155d69a48ddadaced5a4144c8461a19edc0396337089
+# not holding: Q03 Q04 L02 T05 T06 S01 B01 B02 B03 B04 B05
+RESULT: fails
