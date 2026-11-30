@@ -1,0 +1,73 @@
+family191 canonical summary v1
+source_commit fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb
+N01 holds
+N02 holds
+N03 holds
+N04 holds
+N05 holds
+N06 holds
+E01 holds
+E02 holds
+E03 fails
+E04 fails
+E05 holds
+E06 holds
+E07 fails
+E08 holds
+E09 holds
+E10 holds
+E11 holds
+B01 holds
+B02 holds
+B03 holds
+B04 holds
+A01 holds
+A02 holds
+A03 holds
+A04 holds
+A05 holds
+A06 holds
+A07 holds
+A08 holds
+S01 holds
+S02 holds
+S03 holds
+D01 holds
+D02 holds
+D03 holds
+D04 holds
+D05 holds
+D06 holds
+D07 holds
+D08 holds
+D09 holds
+D10 holds
+D11 holds
+value M 606759748397114245242771031375422128400
+value T_digits 116
+value T_mod_1e12 237814762800
+value k_digits 232
+value k_mod_2 1
+value alpha_digits 236
+value norm_d3_r3_terms 179910
+value norm_d3_r3_triples 29985
+value norm_d3_r5_terms 241122
+value norm_d3_r5_triples 40187
+value bertrand_log_last_failure 467
+value bertrand_log_threshold 468
+value binomial_zero_exponent_exceptions 2
+value A0_max_count_k60 2700
+value cap_max_line_meet 2
+value aux_good_a1_q2003_H1 1976
+value affine_indep_triples_q3 16848
+value W_constants 243/104,243/208,27/26
+value lean_exponent_ratio_floor 4
+end
+summary_sha256 = 7d1afe571d018f9f3d82dbac851fe9ff5e40bab3c8f9436415e564e95fca0d0d
+# negative control: positions-shift
+# E03: ell_{T-1} != 1
+# E04: T=2: matching fails at (0, 1, 1)
+# E07: T=2: designated coefficient differs from the sum
+# not holding: E03 E04 E07
+# summary hash differs from the pinned hash
+RESULT: fails

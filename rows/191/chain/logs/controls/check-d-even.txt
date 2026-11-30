@@ -1,0 +1,75 @@
+family191 canonical summary v1
+source_commit fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb
+N01 fails
+N02 holds
+N03 holds
+N04 fails
+N05 fails
+N06 holds
+E01 holds
+E02 holds
+E03 holds
+E04 holds
+E05 holds
+E06 holds
+E07 holds
+E08 holds
+E09 holds
+E10 holds
+E11 holds
+B01 holds
+B02 holds
+B03 holds
+B04 holds
+A01 holds
+A02 holds
+A03 holds
+A04 holds
+A05 holds
+A06 holds
+A07 holds
+A08 holds
+S01 holds
+S02 holds
+S03 holds
+D01 holds
+D02 holds
+D03 holds
+D04 fails
+D05 holds
+D06 holds
+D07 holds
+D08 holds
+D09 holds
+D10 holds
+D11 holds
+value M missing
+value T_digits missing
+value T_mod_1e12 missing
+value k_digits missing
+value k_mod_2 missing
+value alpha_digits missing
+value norm_d3_r3_terms 384
+value norm_d3_r3_triples missing
+value norm_d3_r5_terms 978
+value norm_d3_r5_triples missing
+value bertrand_log_last_failure 467
+value bertrand_log_threshold 468
+value binomial_zero_exponent_exceptions 2
+value A0_max_count_k60 2700
+value cap_max_line_meet 2
+value aux_good_a1_q2003_H1 1976
+value affine_indep_triples_q3 16848
+value W_constants 243/104,243/208,27/26
+value lean_exponent_ratio_floor 4
+end
+summary_sha256 = eb371a21b05960fdd35e26580ea77562162ad5dc6b88d7c34b523cbcbeba6288
+# negative control: d-even
+# N01: d = 40 is not odd
+# N04: r=3: alternation fails at ((0, 0), (2, 2), (4, 4)) -> ((0, 0), (4, 4), (2, 2))
+# N05: r=3: sum of monomial determinants != N
+# D04: r exponent -8 != -9
+# not holding: N01 N04 N05 D04
+# missing values: M T_digits T_mod_1e12 k_digits k_mod_2 alpha_digits norm_d3_r3_triples norm_d3_r5_triples
+# summary hash differs from the pinned hash
+RESULT: fails
