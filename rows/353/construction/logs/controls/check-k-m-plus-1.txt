@@ -1,0 +1,70 @@
+family353 canonical summary v1
+source_commit fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb
+R01 holds
+R02 holds
+R03 holds
+R04 holds
+R05 fails
+R06 holds
+R07 holds
+R08 holds
+R09 fails
+R10 fails
+Q01 holds
+Q02 holds
+Q03 fails
+Q04 fails
+L01 holds
+L02 fails
+T01 holds
+T02 holds
+T03 holds
+T04 holds
+T05 fails
+T06 fails
+S01 fails
+B01 fails
+B02 fails
+B03 fails
+B04 fails
+B05 holds
+B06 holds
+G01 holds
+G02 holds
+G03 holds
+G04 holds
+G05 holds
+X01 fails
+value corner 9/2 7/2 33/7
+value corner_C 33/2
+value face_A 9/2
+value face_B 7/2 147/11
+value face_D missing
+value lower_face_D 10
+value local 1 1/9 1 -10/9
+value singular_exponents 9/2 -33/2
+value disc_m8 -2511839/358801
+value disc_m9 15633/1058
+value m_min_interior_stationary 9
+value corner_multiplicity missing
+end
+summary_sha256 = 6b4082bb3fd8d71cc0bfaa8402ee0293a604b549243713a5db7890e863e81d90
+# negative control: k-m-plus-1
+# R05: w exponents [-m - 2, 1, m + 2] vs P h exponents [-m - 1, 1, m + 1]
+# R09: (1+zeta^2)h'' - m zeta h' != k h for k = m + 1
+# R10: m=1: sum U^ij w_ij with k = 2
+# Q03: k = m+2 gives 10, printed 11
+# Q04: Z' formula
+# L02: p_s(0) = -10/9, printed -11/9
+# T05: -A*D + 10*A - B*D**2/11 + B*D - 8*D != -A*D + 11*A - B*D**2/11 + B*D - 8*D
+# T06: P' = -(11/9) r + O(r^3)
+# S01: singular profile does not solve eq. (radial)
+# B01: V(a*) = [0, 0, -9/2]
+# B02: dV3/dA = 10 - D
+# B03: V3|face = 37*A/7 + 132*B/49 - 264/7 is not -sum c_j (u_j - z_j)
+# B04: V3|D=0 = 10*A, printed 11 A
+# X01: roots of Q_9 = {197/46 - 9*sqrt(386)/92: 1, 9*sqrt(386)/92 + 197/46: 1}
+# not holding: R05 R09 R10 Q03 Q04 L02 T05 T06 S01 B01 B02 B03 B04 X01
+# missing values: face_D corner_multiplicity
+# summary hash differs from the pinned hash
+RESULT: fails

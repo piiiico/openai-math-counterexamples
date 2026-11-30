@@ -1,0 +1,62 @@
+family353 canonical summary v1
+source_commit fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb
+R01 holds
+R02 holds
+R03 holds
+R04 holds
+R05 holds
+R06 holds
+R07 holds
+R08 holds
+R09 holds
+R10 holds
+Q01 holds
+Q02 holds
+Q03 holds
+Q04 holds
+L01 holds
+L02 holds
+T01 holds
+T02 holds
+T03 holds
+T04 holds
+T05 holds
+T06 holds
+S01 holds
+B01 fails
+B02 holds
+B03 fails
+B04 holds
+B05 fails
+B06 holds
+G01 fails
+G02 fails
+G03 fails
+G04 holds
+G05 holds
+X01 holds
+value corner 9/2 7/2 34/7
+value corner_C 17
+value face_A 9/2
+value face_B missing
+value face_D missing
+value lower_face_D 11
+value local 1 1/9 1 -11/9
+value singular_exponents 9/2 -33/2
+value disc_m8 -847/64
+value disc_m9 0
+value m_min_interior_stationary 9
+value corner_multiplicity 2
+end
+summary_sha256 = 6b2139d47fd94009db165eab4a32d2a90ae1c2d0b25fb9312e06b633684c892b
+# negative control: corner-perturbed
+# B01: V(a*) = [0, 21/11, -265/154]
+# B03: V2|face = 7*A/2 + 147*D/11 - 315/4 is not -sum c_j (u_j - z_j)
+# B05: pattern (-1, 1, -1): (z_i - u_i) V_i > 0 possible on face 2
+# G01: B D bound = 17
+# G02: integrated exponents (9/2, 7/2, 17), printed (9/2, 7/2, 33/2)
+# G03: C bound 17
+# not holding: B01 B03 B05 G01 G02 G03
+# missing values: face_B face_D
+# summary hash differs from the pinned hash
+RESULT: fails

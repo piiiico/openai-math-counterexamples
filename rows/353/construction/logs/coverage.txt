@@ -1,0 +1,10 @@
+# Branch coverage of check.py under the unit tests (test_check.py), 2026-11-30, after the AI-review fixes
+# uv run --no-project --python 3.13 --with-requirements requirements.txt --with coverage==7.10.7 coverage run --branch --include=check.py -m unittest -q test_check
+# uv run ... coverage report -m
+# The missed lines are the generic-exception handler, the guards against unexpected evaluated
+# derivatives, rare branches of root_gt/root_lt/interior_stationary, and failure messages reached only under controls.
+Name       Stmts   Miss Branch BrPart  Cover   Missing
+------------------------------------------------------
+check.py     796     19    180     18    96%   72, 126, 212-214, 417, 803, 810, 820, 826->824, 828, 924, 1035, 1061, 1077-1080, 1081->1071, 1094->1098, 1135-1136, 1151->1153, 1153->1155, 1155->1157, 1164
+------------------------------------------------------
+TOTAL        796     19    180     18    96%

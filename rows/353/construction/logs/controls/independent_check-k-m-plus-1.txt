@@ -1,0 +1,76 @@
+# negative control: k-m-plus-1
+# R05: w != P h(zeta)
+# R09: (1+z^2)h''-m z h' != k h for the k used (k = m + 2 required)
+# R10: m=1 sum U^ij w_ij identity fails
+# R10: m=2 sum U^ij w_ij identity fails
+# R10: m=3 sum U^ij w_ij identity fails
+# Q03: k = 10 != 11
+# Q04: Z' does not match eq. (radial)
+# L02: p_s(0) = -10/9 != -11/9 (lines 227, 293)
+# T05: substituted system differs from eq. (autonomous)
+# T05: sympy route differs from eq. (autonomous)
+# T06: P' = -(11/9) r + O(r^3) fails
+# T06: D = (11/9) r^2 + O(r^4) fails
+# S01: second equation of eq. (radial) fails
+# B01: V(a*) = ('0', '0', '-9/2')
+# B02: dV3/dA differs from the printed entry
+# B03: face_D: restricted component is not of the stated affine form
+# B04: V3|D=0 = 10 A, line 403 prints 11 A
+# G05: d^3/dt^3 sqrt(1+t^2) at t=3/4 equals -2304/3125
+# X01: b_m = (-m^4 - m^3 + 10*m^2 + 19*m + 5)/(7*m^2 + 18*m + 7)
+# X01: c_m = (m^4 + 5*m^3 + 7*m^2 + m - 2)/(7*m^2 + 18*m + 7)
+# X01: disc_m = b_m^2 - 4 c_m = (m^8 + 2*m^7 - 47*m^6 - 270*m^5 - 532*m^4 - 302*m^3 + 249*m^2 + 306*m + 81)/(49*m^4 + 252*m^3 + 422*m^2 + 252*m + 49)
+# X01: a* is not the only stationary point with A, B, D > 0 at m=9
+family353 canonical summary v1
+source_commit fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb
+R01 holds
+R02 holds
+R03 holds
+R04 holds
+R05 fails
+R06 holds
+R07 holds
+R08 holds
+R09 fails
+R10 fails
+Q01 holds
+Q02 holds
+Q03 fails
+Q04 fails
+L01 holds
+L02 fails
+T01 holds
+T02 holds
+T03 holds
+T04 holds
+T05 fails
+T06 fails
+S01 fails
+B01 fails
+B02 fails
+B03 fails
+B04 fails
+B05 holds
+B06 holds
+G01 holds
+G02 holds
+G03 holds
+G04 holds
+G05 holds
+X01 fails
+value corner 9/2 7/2 33/7
+value corner_C 33/2
+value face_A 9/2
+value face_B 7/2 147/11
+value face_D missing
+value lower_face_D 10
+value local 1 1/9 1 -10/9
+value singular_exponents 9/2 -33/2
+value disc_m8 -2511839/358801
+value disc_m9 15633/1058
+value m_min_interior_stationary 9
+value corner_multiplicity 0
+end
+summary_sha256 = 4ba9403103c0ee68adb0b1e1745dc7fbf5f3dea598b3eb38866e4a4cdd674bc4
+# not holding: R05 R09 R10 Q03 Q04 L02 T05 T06 S01 B01 B02 B03 B04 X01
+RESULT: fails

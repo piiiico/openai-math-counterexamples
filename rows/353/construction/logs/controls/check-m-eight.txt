@@ -1,0 +1,68 @@
+family353 canonical summary v1
+source_commit fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb
+R01 holds
+R02 holds
+R03 holds
+R04 holds
+R05 holds
+R06 holds
+R07 holds
+R08 holds
+R09 holds
+R10 holds
+Q01 holds
+Q02 holds
+Q03 fails
+Q04 fails
+L01 holds
+L02 fails
+T01 holds
+T02 holds
+T03 holds
+T04 holds
+T05 fails
+T06 fails
+S01 fails
+B01 fails
+B02 fails
+B03 fails
+B04 fails
+B05 fails
+B06 holds
+G01 holds
+G02 holds
+G03 holds
+G04 holds
+G05 holds
+X01 fails
+value corner 9/2 7/2 33/7
+value corner_C 33/2
+value face_A 9/2
+value face_B missing
+value face_D missing
+value lower_face_D 10
+value local 1 1/8 1 -5/4
+value singular_exponents 9/2 -155/11
+value disc_m8 -847/64
+value disc_m9 0
+value m_min_interior_stationary 9
+value corner_multiplicity 2
+end
+summary_sha256 = 025a5ffe259d71f57a391fc45e77fcec676b0ff1fa6e7441c463e4cd21058e67
+# negative control: m-eight
+# Q03: m = 8
+# Q04: y' != G
+# L02: p_s(0) = -5/4, printed -11/9
+# T05: A*B + 11*B**2*D/10 - 8*B**2 + 8*B != A*B + 12*B**2*D/11 - 9*B**2 + 9*B
+# T06: P' = -(11/9) r + O(r^3)
+# S01: (A,B,C,D) = (9/2, 7/2, 155/11, 310/77)
+# B01: V(a*) = [0, 371/40, -69/140]
+# B02: dV2/dD = 11*B**2/10
+# B03: V2|face = 7*A/2 + 539*D/40 - 70 is not -sum c_j (u_j - z_j)
+# B04: V3|D=0 = 10*A, printed 11 A
+# B05: pattern (-1, 1, -1): (z_i - u_i) V_i > 0 possible on face 2
+# X01: m=8: no real stationary point with A, B, D > 0
+# not holding: Q03 Q04 L02 T05 T06 S01 B01 B02 B03 B04 B05 X01
+# missing values: face_B face_D
+# summary hash differs from the pinned hash
+RESULT: fails

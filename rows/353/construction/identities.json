@@ -1,0 +1,341 @@
+{
+ "schema": "family353-ledger-v1",
+ "source_commit": "fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb",
+ "paper_file": "preprints/Smooth-Nonquadratic-Affine-Maximal-Graph-in-Dimension-Ten-October-5-2026/build/source/main.tex",
+ "source_sha256": "72593e7c344863b0eb11abbf06b982c11b33f3b9a94c0b8d8aa66e931068ee4b",
+ "conventions": "Section 2: m >= 1, k = m+2, gamma = (m+3)/(m+2), n = m+1, H = D_x^2 F, zeta = t/F, h = (1+zeta^2)^(k/2), w = (det D^2u)^(-(n+1)/(n+2)). From line 211: m = 9, k = 11, gamma = 12/11. V = right side of eq. autonomous in (A, B, D); box [0,9/2] x [0,7/2] x [0,33/7]; a* = (9/2, 7/2, 33/7).",
+ "second_implementation": "independently re-derived by independent/independent_check.py (see independent/NOTES.md)",
+ "checked": [
+  {
+   "id": "R01",
+   "location": "main.tex:141-143",
+   "statement": "D^2u = (F/u) H + (F^2/u^3)(dt - (t/F) dF)^2",
+   "verified_form": "every entry of the Hessian of u = sqrt(F(x)^2 + t^2) equals the entry of the right side, F generic",
+   "method": "sympy Function differentiation in standard coordinates on R^m x R, jets substituted afterwards, u = sqrt(F^2+t^2) as a symbol U reduced mod U^2 - F^2 - t^2, at m = 1, 2, 3 (check.py); general m by the entry-type and block argument in PROOF.md section 1",
+   "result": "holds"
+  },
+  {
+   "id": "R02",
+   "location": "main.tex:145-153",
+   "statement": "pointwise basis X_i = e_i + zeta F_i e_t, e_t; change-of-basis determinant one; D^2u has diagonal blocks (F/u)H and F^2/u^3 (so D^2u > 0)",
+   "verified_form": "S = [X_1..X_m, e_t]: det S = 1 and S^T D^2u S = diag((F/u)H, F^2/u^3) with zero off-diagonal blocks; positivity then follows for F > 0, H > 0",
+   "method": "sympy Function differentiation in standard coordinates on R^m x R, jets substituted afterwards, u = sqrt(F^2+t^2) as a symbol U reduced mod U^2 - F^2 - t^2, at m = 1, 2, 3 (check.py); general m by the entry-type and block argument in PROOF.md section 1",
+   "result": "holds"
+  },
+  {
+   "id": "R03",
+   "location": "main.tex:154-156",
+   "statement": "det D^2u = F^(m+2) u^(-(m+3)) det H",
+   "verified_form": "direct determinant of the Hessian of u minus F^(m+2) U^(-(m+3)) det H reduces to 0",
+   "method": "sympy Function differentiation in standard coordinates on R^m x R, jets substituted afterwards, u = sqrt(F^2+t^2) as a symbol U reduced mod U^2 - F^2 - t^2, at m = 1, 2, 3 (check.py); general m by the entry-type and block argument in PROOF.md section 1",
+   "result": "holds"
+  },
+  {
+   "id": "R04",
+   "location": "main.tex:157-158",
+   "statement": "det H = F P^(-gamma) is equivalent to P = (F/det H)^((m+2)/(m+3))",
+   "verified_form": "gamma = (m+3)/(m+2): F P^(-gamma) at P = (F/det H)^((m+2)/(m+3)) has log-coefficients (0, 0, 1) in (F, P, det H), and 1/gamma = (m+2)/(m+3); positive reals",
+   "method": "sympy exact symbolic identity for symbolic m, gamma, k (check.py)",
+   "result": "holds"
+  },
+  {
+   "id": "R05",
+   "location": "main.tex:159-161",
+   "statement": "w = (det D^2u)^(-(m+2)/(m+3)) = P h(zeta), h = (1+zeta^2)^(k/2)",
+   "verified_form": "with det D^2u = F^(m+2) u^(-(m+3)) F P^(-gamma), w and P (u/F)^k have equal log-coefficients in (F, P, u) for k = m+2; 1 + zeta^2 = (u/F)^2; -(m+2)/(m+3) = -(n+1)/(n+2) at n = m+1 (line 42)",
+   "method": "sympy exact symbolic identity for symbolic m, gamma, k (check.py)",
+   "result": "holds"
+  },
+  {
+   "id": "R06",
+   "location": "main.tex:165-167",
+   "statement": "d zeta(X_i) = 0; D^2 zeta(X_i, X_j) = -(zeta/F) F_ij",
+   "verified_form": "Hessian of zeta = t/F(x) evaluated on the X_i",
+   "method": "sympy Function differentiation in standard coordinates on R^m x R, jets substituted afterwards, u = sqrt(F^2+t^2) as a symbol U reduced mod U^2 - F^2 - t^2, at m = 1, 2, 3 (check.py); general m by the entry-type and block argument in PROOF.md section 1",
+   "result": "holds"
+  },
+  {
+   "id": "R07",
+   "location": "main.tex:169-172",
+   "statement": "D^2w(X_i,X_j) = h P_ij - (P/F) zeta h' F_ij, w_tt = (P/F^2) h''",
+   "verified_form": "w = P(x) h(t/F(x)) with h an arbitrary function (h, h', h'' as symbols)",
+   "method": "sympy Function differentiation in standard coordinates on R^m x R, jets substituted afterwards, u = sqrt(F^2+t^2) as a symbol U reduced mod U^2 - F^2 - t^2, at m = 1, 2, 3 (check.py); general m by the entry-type and block argument in PROOF.md section 1",
+   "result": "holds"
+  },
+  {
+   "id": "R08",
+   "location": "main.tex:174-179",
+   "statement": "eq. trace: (F/u) tr((D^2u)^(-1) D^2w) = h tr(H^(-1) D_x^2 P) + (P/F)((1+zeta^2) h'' - m zeta h')",
+   "verified_form": "traces via adjugates (tr(adj(M) W)/det M), h arbitrary",
+   "method": "sympy Function differentiation in standard coordinates on R^m x R, jets substituted afterwards, u = sqrt(F^2+t^2) as a symbol U reduced mod U^2 - F^2 - t^2, at m = 1, 2, 3 (check.py); general m by the entry-type and block argument in PROOF.md section 1",
+   "result": "holds"
+  },
+  {
+   "id": "R09",
+   "location": "main.tex:180-186",
+   "statement": "(1+zeta^2)h'' - m zeta h' = k(1+zeta^2)^(k/2-1)(1 + (k-1-m)zeta^2) = k h, because k = m+2",
+   "verified_form": "first equality for symbolic k, m; k h minus it equals k (1+zeta^2)^(k/2-1) zeta^2 (m+2-k), so the second equality holds identically iff k = m+2 (k != 0)",
+   "method": "sympy exact symbolic identity for symbolic m, gamma, k (check.py)",
+   "result": "holds"
+  },
+  {
+   "id": "R10",
+   "location": "main.tex:40-42, 57-60, 186-188",
+   "statement": "eq. trace zero, times the positive determinant, gives eq. affine; exponent (det D^2u)^(-11/12) for n = 10",
+   "verified_form": "with U = adj(D^2u) and the true w = P (F^2+t^2)^((m+2)/2) F^(-(m+2)) differentiated directly: sum_ij U^ij w_ij = det(D^2u) (u/F) h (tr(H^(-1) D^2P) + k P/F); (n+1)/(n+2) = 11/12 at n = 10",
+   "method": "sympy Function differentiation in standard coordinates on R^m x R, jets substituted afterwards, u = sqrt(F^2+t^2) as a symbol U reduced mod U^2 - F^2 - t^2, at m = 1, 2, 3 (check.py); general m by the entry-type and block argument in PROOF.md section 1",
+   "result": "holds"
+  },
+  {
+   "id": "Q01",
+   "location": "main.tex:191-200",
+   "statement": "radial F: eigenvalues y' (radial) and y/r (m-1 tangential); det D_x^2F = y'(y/r)^(m-1); tr((D_x^2F)^(-1) D_x^2P) = P''/y' + (m-1)P'/y",
+   "verified_form": "D^2F = y' Pi + (y/r)(I - Pi), D^2P = P'' Pi + (P'/r)(I - Pi), Pi = x x^T/r^2; eigenvectors x and x_1 e_j - x_j e_1; explicit inverse; trace; det directly for m <= 3",
+   "method": "radial Function profiles differentiated in x, |x| as a symbol R reduced mod R^2 - |x|^2, at m = 1, 2, 3, 9 (check.py); general m in PROOF.md section 2",
+   "result": "holds"
+  },
+  {
+   "id": "Q02",
+   "location": "main.tex:201-206",
+   "statement": "substituting into eq. reduced and multiplying the second equation by y' y^(m-1) gives the equivalent system eq. radial",
+   "verified_form": "r^(m-1)(det H - F P^(-gamma)) = y^(m-1) y' - r^(m-1) F P^(-gamma); (y^(m-1)P')' + k y' y^(m-1) P/F = y' y^(m-1)(second equation); k y' y^(m-1) P/F = k r^(m-1) P^(1-gamma) under the first equation (r, y, y' > 0)",
+   "method": "Function profiles F(r), y(r), P(r), derivatives replaced by eq. (radial), symbolic m, gamma, k (check.py)",
+   "result": "holds"
+  },
+  {
+   "id": "Q03",
+   "location": "main.tex:211-214",
+   "statement": "m = 9, k = 11, gamma = 12/11",
+   "verified_form": "k = m+2 = 11 and gamma = (m+3)/(m+2) = 12/11 at m = 9",
+   "method": "sympy polynomials over QQ, exact rational arithmetic (check.py)",
+   "result": "holds"
+  },
+  {
+   "id": "Q04",
+   "location": "main.tex:307-315",
+   "statement": "eq. regular: F' = y, P' = Z, y' = G = r^8 F P^(-12/11)/y^8, Z' = -8 (G/y) Z - 11 r^8 P^(-1/11)/y^8",
+   "verified_form": "eq. radial at m = 9 solved for y' and P''",
+   "method": "Function profiles F(r), y(r), P(r), derivatives replaced by eq. (radial), symbolic m, gamma, k (check.py)",
+   "result": "holds"
+  },
+  {
+   "id": "L01",
+   "location": "main.tex:232-234, 281-290",
+   "statement": "q = y/r, j = -y^(m-1)P'/(k r^m); the fixed point equations give y = r q; rho = r v turns eq. q, eq. j into eq. integral; differentiation proves eq. radial",
+   "verified_form": "F = f(r^2/2), P = p(r^2/2): F'(r) = r f_s(r^2/2) = r q, and p_s = -k j q^(1-m) gives y^(m-1) P' = -k r^m j (the flux of line 234); the actual kernels m int_0^1 v^(m-1) f(v^2 s) p(v^2 s)^(-gamma) dv and int_0^1 v^(m-1) p(v^2 s)^(1-gamma) dv at s = r^2/2 become, under v = rho/r (Integral.transform), the two integrals of eq. integral; d/dr of both integral equations gives both equations of eq. radial (symbolic m, gamma, k). The contraction and smoothness of the fixed point are not checked (N01)",
+   "method": "sympy exact symbolic identity for symbolic m, gamma, k (check.py)",
+   "result": "holds"
+  },
+  {
+   "id": "L02",
+   "location": "main.tex:226-227, 291-295",
+   "statement": "q(0) = 1, j(0) = 1/m, f_s(0) = 1, p_s(0) = -k/m = -11/9; these are the claimed Hessians D^2F(0) = I, D^2P(0) = -(11/9) I",
+   "verified_form": "averages at f = p = 1 (m = 9, k = 11); Hessian at 0 of g(|x|^2/2) equals g'(0) I for m = 1, 2, 3, 9",
+   "method": "sympy polynomials over QQ, exact rational arithmetic (check.py); sympy exact symbolic identity for symbolic m, gamma, k (check.py)",
+   "result": "holds"
+  },
+  {
+   "id": "T01",
+   "location": "main.tex:342-346",
+   "statement": "A, B > 0 from F, y, y' > 0; B = r^m F P^(-gamma)/y^m",
+   "verified_form": "B = r y'/y with y' from eq. radial",
+   "method": "Function profiles F(r), y(r), P(r), derivatives replaced by eq. (radial), symbolic m, gamma, k (check.py)",
+   "result": "holds"
+  },
+  {
+   "id": "T02",
+   "location": "main.tex:347-351",
+   "statement": "Adot = A(1+B-A), Bdot = B(m + A + gamma C - m B)",
+   "verified_form": "r d/dr of A = r y/F and of B = r^m F P^(-gamma)/y^m, derivatives from eq. radial",
+   "method": "Function profiles F(r), y(r), P(r), derivatives replaced by eq. (radial), symbolic m, gamma, k (check.py)",
+   "result": "holds"
+  },
+  {
+   "id": "T03",
+   "location": "main.tex:352-356",
+   "statement": "Cdot = C(1 + C - (m-1)B) + k A B, using Cdot = C + C^2 - r^2 P''/P and AB = r^(m+1) P^(-gamma)/y^(m-1)",
+   "verified_form": "the first auxiliary identity without the system; AB and Cdot with P'' from eq. radial",
+   "method": "Function profiles F(r), y(r), P(r), derivatives replaced by eq. (radial), symbolic m, gamma, k (check.py)",
+   "result": "holds"
+  },
+  {
+   "id": "T04",
+   "location": "main.tex:357-359",
+   "statement": "Ddot = (k-D)A - (m-1)D + B D(1 + (1-gamma)D)",
+   "verified_form": "r d/dr of D = C/B with B = r^m F P^(-gamma)/y^m",
+   "method": "Function profiles F(r), y(r), P(r), derivatives replaced by eq. (radial), symbolic m, gamma, k (check.py)",
+   "result": "holds"
+  },
+  {
+   "id": "T05",
+   "location": "main.tex:331-337, 361",
+   "statement": "eq. autonomous (substituting eq. constants)",
+   "verified_form": "the general-m system at m = 9, k = 11, gamma = 12/11 equals the printed polynomials",
+   "method": "sympy polynomials over QQ, exact rational arithmetic (check.py)",
+   "result": "holds"
+  },
+  {
+   "id": "T06",
+   "location": "main.tex:338-339, 363-368",
+   "statement": "F = 1+O(r^2), y = r+O(r^3), y' = 1+O(r^2), P' = -(11/9)r+O(r^3); (A,B,D) -> (0,1,0); A, B, D > 0 for small r",
+   "verified_form": "f = 1 + s + f2 s^2 + f3 s^3, p = 1 - (11/9)s + p2 s^2 + p3 s^3 (f2, f3, p2, p3 symbolic), s = r^2/2: A = r^2 + O(r^4), B = 1 + O(r^2), D = (11/9) r^2 + O(r^4). Smoothness of f, p is lem:local (N01)",
+   "method": "sympy exact symbolic identity for symbolic m, gamma, k (check.py)",
+   "result": "holds"
+  },
+  {
+   "id": "S01",
+   "location": "main.tex:97-98, 371-375",
+   "statement": "F = r^(9/2): A = 9/2, B = 7/2; P = (F/det D_x^2F)^(11/12) is a positive constant times r^(-33/2): C = 33/2, D = 33/7",
+   "verified_form": "exact exponents at m = 9; additionally this (F, P) satisfies both equations of eq. radial (not stated in the paper) and F^2 = |x|^9 matches eq. singular",
+   "method": "sympy exact symbolic identity for symbolic m, gamma, k (check.py)",
+   "result": "holds"
+  },
+  {
+   "id": "B01",
+   "location": "main.tex:389-390",
+   "statement": "the upper corner a* = (9/2, 7/2, 33/7) satisfies V(a*) = 0",
+   "verified_form": "exact substitution",
+   "method": "sympy polynomials over QQ, exact rational arithmetic (check.py)",
+   "result": "holds"
+  },
+  {
+   "id": "B02",
+   "location": "main.tex:391-399",
+   "statement": "each V_i is nondecreasing in the other two coordinates on the box; nonzero cross derivatives A, B, (12/11)B^2, 11-D, D(1-D/11), all >= 0 because 0 <= D <= 33/7 < 11",
+   "verified_form": "the off-diagonal Jacobian is exactly these five entries plus dV1/dD = 0; each univariate entry is >= 0 on its box interval",
+   "method": "exact univariate nonnegativity on an interval: square-free decomposition and Sturm root counts (sympy count_roots), endpoint and rational sample signs (check.py)",
+   "result": "holds"
+  },
+  {
+   "id": "B03",
+   "location": "main.tex:400-401",
+   "statement": "on each upper face, comparison with a* gives the corresponding V_i <= 0",
+   "verified_form": "exact affine face forms V1|A=9/2 = -(9/2)(7/2-B); V2|B=7/2 = -(7/2)(9/2-A) - (147/11)(33/7-D); V3|D=33/7 = -(44/7)(9/2-A) - (132/49)(7/2-B), nonnegative coefficients",
+   "method": "exact identity: difference = nonnegative combination of factors whose signs are hypotheses (check.py)",
+   "result": "holds"
+  },
+  {
+   "id": "B04",
+   "location": "main.tex:402-403",
+   "statement": "on the lower faces A = 0, B = 0, D = 0 the components are 0, 0 and 11A",
+   "verified_form": "exact restriction; the D = 0 coefficient must be the printed 11",
+   "method": "sympy polynomials over QQ, exact rational arithmetic (check.py)",
+   "result": "holds"
+  },
+  {
+   "id": "B05",
+   "location": "main.tex:406-409",
+   "statement": "(z - Pi z) . V(Pi z) <= 0",
+   "verified_form": "coordinatewise over the 27 below/inside/above patterns: each face restriction is affine in the other two coordinates and has the required sign (<= 0 upper, >= 0 lower) at the four vertices of its closed face (Pi z lies on that face)",
+   "method": "sympy polynomials over QQ, exact rational arithmetic (check.py); written argument (PROOF.md)",
+   "result": "holds"
+  },
+  {
+   "id": "B06",
+   "location": "main.tex:423-426",
+   "statement": "coordinates tending to (0,1,0) lie below all three upper bounds for small r",
+   "verified_form": "0 < 9/2, 1 < 7/2, 0 < 33/7 with positivity from T06",
+   "method": "sympy polynomials over QQ, exact rational arithmetic (check.py)",
+   "result": "holds"
+  },
+  {
+   "id": "G01",
+   "location": "main.tex:437-439",
+   "statement": "0 <= C = B D <= 33/2",
+   "verified_form": "33/2 - B D = (7/2)(33/7 - D) + D (7/2 - B) on the box; equality at a*",
+   "method": "exact identity: difference = nonnegative combination of factors whose signs are hypotheses (check.py)",
+   "result": "holds"
+  },
+  {
+   "id": "G02",
+   "location": "main.tex:441-448",
+   "statement": "d log F, d log y, d log P / d log r are A, B, -C; the three integrated two-sided bounds",
+   "verified_form": "log-derivatives symbolic; the integrated exponents are derived from the box bounds (u_A, u_B, max B D = u_B u_D) and must equal the printed 9/2, 7/2, 33/2; widening from r to R exact; the integration of a bounded log-derivative is written",
+   "method": "sympy exact symbolic identity for symbolic m, gamma, k (check.py); written argument (PROOF.md)",
+   "result": "holds"
+  },
+  {
+   "id": "G03",
+   "location": "main.tex:449",
+   "statement": "|P'(r)| = C(r)P(r)/r <= (33/2) P(r_0)/r_0",
+   "verified_form": "(33/2)P0/r0 - CP/r = (33/2 - C)P0/r0 + C(P0 - P)/r0 + C P (r - r0)/(r r0), each term >= 0",
+   "method": "exact identity: difference = nonnegative combination of factors whose signs are hypotheses (check.py)",
+   "result": "holds"
+  },
+  {
+   "id": "G04",
+   "location": "main.tex:458-459",
+   "statement": "Hessian eigenvalues y' > 0 and y/r > 0 for r > 0; at the origin the Hessian is I",
+   "verified_form": "from Q01 (eigenvalues) and the D^2F(0) part of L02 (f_s(0) = 1 and the Hessian of g(|x|^2/2) at 0); positivity of y' and y/r is the continuation hypothesis (Q04, N05)",
+   "method": "sympy polynomials over QQ, exact rational arithmetic (check.py)",
+   "result": "holds"
+  },
+  {
+   "id": "G05",
+   "location": "main.tex:473-474",
+   "statement": "u(0,t) = sqrt(1+t^2), so u is not a quadratic polynomial",
+   "verified_form": "d^3/dt^3 sqrt(1+t^2) at t = 1 is -3/(4 sqrt 2) != 0 (its square is 9/32), while a quadratic polynomial restricted to a line has zero third derivative",
+   "method": "sympy exact symbolic identity for symbolic m, gamma, k (check.py)",
+   "result": "holds"
+  },
+  {
+   "id": "X01",
+   "location": "observation (not a claim of the paper), main.tex:350-359",
+   "statement": "stationary points of the general-m system with A, B != 0",
+   "verified_form": "A = 1+B and the B-coordinates are the roots of a monic quadratic with discriminant (m-9)(m-1)(m+3)^2/64 (checked at each integer m scanned; the independent implementation derives it symbolically); for m = 2..8 there is no real stationary point with A, B != 0 (the origin is stationary for every m); at m = 9, B = 7/2 is a double root and a* is the only stationary point with A, B, D > 0; the least m >= 1 with such a point is 9",
+   "method": "sympy polynomials over QQ, exact rational arithmetic (check.py)",
+   "result": "holds"
+  }
+ ],
+ "not_checked": [
+  {
+   "id": "N01",
+   "location": "main.tex:220-280, 296",
+   "statement": "lem:local: existence of the fixed point (contraction in K), smoothness of f, p, and the extension across s = 0",
+   "reason": "analysis (contraction mapping, induction on derivatives); outside scope. Only the substitutions (L01) and the values at 0 (L02) are checked"
+  },
+  {
+   "id": "N02",
+   "location": "main.tex:405-421",
+   "statement": "invariance of the box: Lipschitz bound, C^1 squared distance, d/dlog r d^2 <= 2 L d^2, Gronwall",
+   "reason": "analysis; outside scope. Only the input inequality (z - Pi z) . V(Pi z) <= 0 (B05) is checked"
+  },
+  {
+   "id": "N03",
+   "location": "main.tex:450-454",
+   "statement": "prop:global continuation: compactness of the state set and extension past R",
+   "reason": "ODE continuation theory; outside scope. The bounds it uses (G01-G03) are checked"
+  },
+  {
+   "id": "N04",
+   "location": "main.tex:432, 456-457, 463-472",
+   "statement": "smoothness of the radial extensions and of u on R^10, entire-ness, and the extension of eq. reduced to x = 0 by continuity",
+   "reason": "analysis; outside scope"
+  },
+  {
+   "id": "N05",
+   "location": "main.tex:305-306, 316",
+   "statement": "maximal continuation exists and is a regular smooth ODE for r > 0; y' > 0 throughout",
+   "reason": "qualitative ODE statements; outside scope (y' = G > 0 is immediate from Q04 when F, P, y > 0)"
+  },
+  {
+   "id": "N06",
+   "location": "main.tex:27-110",
+   "statement": "abstract and introduction: literature statements (Trudinger-Wang, Calabi, Chern, Du, Sun-Xing-Xu) and the description of the singular example's regularity",
+   "reason": "not mathematical identities of the construction; outside scope (only F^2 = |x|^9 in S01)"
+  },
+  {
+   "id": "N07",
+   "location": "openai/math lean/docs/353.md; The affine Bernstein theorem in dimensions three through nine",
+   "statement": "the n <= 9 rigidity companion",
+   "reason": "a different paper; outside scope"
+  }
+ ],
+ "counts": {
+  "checked": 35,
+  "holds": 35,
+  "fails": 0,
+  "corrected": 0,
+  "not_checked": 7
+ }
+}
