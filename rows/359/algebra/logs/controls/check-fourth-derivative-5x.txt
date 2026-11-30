@@ -1,0 +1,66 @@
+family359 canonical summary v1
+source_commit fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb
+M01 holds
+M02 holds
+M03 holds
+M04 holds
+M05 holds
+M06 holds
+C01 fails
+C02 holds
+C03 holds
+C04 holds
+C05 fails
+C06 fails
+C07 holds
+C08 holds
+C09 fails
+C10 holds
+C11 holds
+C12 holds
+C13 holds
+C14 holds
+C15 holds
+C16 holds
+C17 holds
+C18 holds
+C19 holds
+C20 holds
+P01 holds
+P02 holds
+P03 holds
+P04 holds
+P05 holds
+P06 holds
+P07 holds
+P08 holds
+P09 holds
+P10 holds
+P11 holds
+P12 holds
+P13 holds
+P14 holds
+P15 holds
+P16 holds
+P17 holds
+P18 holds
+value F3_over_q missing
+value F4_over_q missing
+value R0000 missing
+value zero_section_R0000 -2
+value disk_curvature -2
+value model_terms 4 4 4 -12
+value tensor_components missing
+value C1 1/4
+value limit_K_range -2 -1/2
+value pinch_margins 1 1/4
+end
+summary_sha256 = 62a591f8038980eea71f2e7d01ad13b0ae2e25bdb9d1db20b00ebe91a888b49a
+# negative control: fourth-derivative-5x
+# C01: F^(4)
+# C05: unnormalized VVVV
+# C06: R_{0 0bar 0 0bar} = -2
+# C09: component (2, 2, 2, 2)
+# not holding: C01 C05 C06 C09
+# missing values: F3_over_q F4_over_q tensor_components
+RESULT: fails

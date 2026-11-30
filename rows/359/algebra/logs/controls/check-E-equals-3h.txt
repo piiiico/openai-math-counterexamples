@@ -1,0 +1,63 @@
+family359 canonical summary v1
+source_commit fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb
+M01 holds
+M02 holds
+M03 holds
+M04 holds
+M05 holds
+M06 holds
+C01 holds
+C02 holds
+C03 holds
+C04 holds
+C05 holds
+C06 holds
+C07 holds
+C08 holds
+C09 holds
+C10 holds
+C11 holds
+C12 holds
+C13 holds
+C14 holds
+C15 holds
+C16 holds
+C17 holds
+C18 holds
+C19 holds
+C20 holds
+P01 fails
+P02 holds
+P03 holds
+P04 holds
+P05 holds
+P06 holds
+P07 holds
+P08 fails
+P09 holds
+P10 holds
+P11 holds
+P12 holds
+P13 holds
+P14 holds
+P15 holds
+P16 holds
+P17 holds
+P18 holds
+value F3_over_q 1 2
+value F4_over_q 1 6 6
+value R0000 -2
+value zero_section_R0000 -2
+value disk_curvature -2
+value model_terms 4 4 6 -18
+value tensor_components 81
+value C1 1/4
+value limit_K_range -2 -1/2
+value pinch_margins 1 1/4
+end
+summary_sha256 = f6264b87057df039f7a47e9c539d25117065b0e6160e12c6be794d5a22a2997d
+# negative control: E-equals-3h
+# P01: printed terms 4, 4, 4, -12
+# P08: P_h(E) = 0, sigma 1
+# not holding: P01 P08
+RESULT: fails

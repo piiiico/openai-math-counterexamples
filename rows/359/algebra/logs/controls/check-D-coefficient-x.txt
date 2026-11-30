@@ -1,0 +1,67 @@
+family359 canonical summary v1
+source_commit fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb
+M01 holds
+M02 holds
+M03 holds
+M04 holds
+M05 holds
+M06 holds
+C01 holds
+C02 holds
+C03 holds
+C04 holds
+C05 holds
+C06 fails
+C07 holds
+C08 holds
+C09 fails
+C10 fails
+C11 holds
+C12 holds
+C13 holds
+C14 holds
+C15 holds
+C16 holds
+C17 holds
+C18 holds
+C19 holds
+C20 holds
+P01 holds
+P02 holds
+P03 holds
+P04 holds
+P05 holds
+P06 holds
+P07 holds
+P08 holds
+P09 holds
+P10 fails
+P11 holds
+P12 holds
+P13 holds
+P14 holds
+P15 holds
+P16 fails
+P17 holds
+P18 holds
+value F3_over_q 1 2
+value F4_over_q 1 6 6
+value R0000 missing
+value zero_section_R0000 -2
+value disk_curvature -2
+value model_terms 4 4 4 -12
+value tensor_components missing
+value C1 1/4
+value limit_K_range -2 -1/2
+value pinch_margins 1 1/4
+end
+summary_sha256 = 9e3e36e6e30cb768073367cc50cb8e862d3d63c5f349973bbbf5f0e1b7274dc6
+# negative control: D-coefficient-x
+# C06: R_{i jbar 0 0bar} = -D
+# C09: component (0, 0, 2, 2)
+# C10: eigen-ratio
+# P10: D ratio
+# P16: D = x h + lam (1+x) h G^-1
+# not holding: C06 C09 C10 P10 P16
+# missing values: R0000 tensor_components
+RESULT: fails
