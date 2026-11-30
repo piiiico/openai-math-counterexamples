@@ -1,0 +1,61 @@
+family359 canonical summary v1
+source_commit fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb
+M01 holds
+M02 holds
+M03 holds
+M04 holds
+M05 holds
+M06 holds
+C01 holds
+C02 holds
+C03 fails
+C04 fails
+C05 holds
+C06 holds
+C07 holds
+C08 holds
+C09 holds
+C10 holds
+C11 holds
+C12 holds
+C13 holds
+C14 holds
+C15 holds
+C16 holds
+C17 holds
+C18 holds
+C19 holds
+C20 holds
+P01 holds
+P02 holds
+P03 holds
+P04 holds
+P05 holds
+P06 holds
+P07 holds
+P08 holds
+P09 holds
+P10 holds
+P11 holds
+P12 holds
+P13 holds
+P14 holds
+P15 holds
+P16 holds
+P17 holds
+P18 holds
+value F3_over_q 1 2
+value F4_over_q 1 6 6
+value R0000 -2
+value zero_section_R0000 -2
+value disk_curvature -2
+value model_terms 4 4 4 -12
+value tensor_components 81
+value C1 1/4
+value limit_K_range -2 -1/2
+value pinch_margins 1 1/4
+end
+summary_sha256 = 09bf6ad771b87bb36ff995f59ef336065c75fc884f3bb20116df6ad88ec6ab35
+# negative control: gauge-pure-second
+# not holding: C03 C04
+RESULT: fails
