@@ -1,0 +1,189 @@
+{
+  "verified_at": "2026-11-29T23:17:00Z",
+  "command": "JOBS=6 bash reproduce.sh",
+  "exit_status": 0,
+  "wall_time_seconds_approx": 176,
+  "environment": {
+    "python": "3.13.15",
+    "os": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+    "dependencies": "sympy==1.14.0, mpmath==1.3.0 (requirements.txt), run through uv 0.12.21 --no-project"
+  },
+  "workspace_base": "c6d2b54",
+  "source_commit": "fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb",
+  "openai_math_head_checked": "3344da59991ed94f9ba711217b29c1d760badfa6",
+  "destination_base": "9ed7824d15ab52ea4da17001130acd720861240e",
+  "summary_sha256": "f399d886b3f6e7a0d70a8c9260d16a8a5788bb99ecba895e7d27c5f2157b3682",
+  "outputs": {
+    "output.txt": "9df8599f413e0a07b71ce37b84a561c71b45640020eb51150f9a6b1c70f029d8",
+    "independent/output.txt": "05032d1be64f97206c68125cc1d2f3a24f2a87f61b7196715905fe4edb961cde"
+  },
+  "ledger": {
+    "identities.json": "37060b9e4168f78254f39cd7518d8dacb3d46fe45935da621358244ff007f428",
+    "checked": 45,
+    "holds": 45,
+    "fails": 0,
+    "corrected": 0,
+    "not_checked": 8
+  },
+  "values": {
+    "q_min_real_d": 7,
+    "q_min_d_lt_5_2": 12,
+    "q_min_B_one_plus_B": 3,
+    "q_min_exp_bound": 2,
+    "q_min_z_le_2_lt_q_minus_1": 4,
+    "q_min_cylinder": 16,
+    "k_min_even_exponents": 4,
+    "q_min_margin_C0": 29,
+    "heat_iteration_series": "256/3"
+  },
+  "results": {
+    "check_py": {
+      "items": 45,
+      "result": "holds",
+      "runtime_seconds_approx": 38
+    },
+    "independent": {
+      "items": 45,
+      "result": "holds",
+      "runtime_seconds_approx": 2
+    },
+    "tests": {
+      "check_py_tests": 10,
+      "normal": "OK",
+      "optimized": "OK"
+    },
+    "negative_controls": {
+      "drift-sign": {
+        "exit_status_normal_and_O": {
+          "check_py": [
+            1,
+            1
+          ],
+          "independent": [
+            1,
+            1
+          ]
+        },
+        "items_failing": {
+          "check_py": [
+            "R05",
+            "R09"
+          ],
+          "independent": [
+            "R05"
+          ]
+        }
+      },
+      "q-plus-z": {
+        "exit_status_normal_and_O": {
+          "check_py": [
+            1,
+            1
+          ],
+          "independent": [
+            1,
+            1
+          ]
+        },
+        "items_failing": {
+          "check_py": [
+            "G07",
+            "B02",
+            "B07",
+            "B08",
+            "B09"
+          ],
+          "independent": [
+            "G07"
+          ]
+        }
+      },
+      "drop-pv3": {
+        "exit_status_normal_and_O": {
+          "check_py": [
+            1,
+            1
+          ],
+          "independent": [
+            1,
+            1
+          ]
+        },
+        "items_failing": {
+          "check_py": [
+            "G06"
+          ],
+          "independent": [
+            "G06"
+          ]
+        }
+      },
+      "L-equals-k": {
+        "exit_status_normal_and_O": {
+          "check_py": [
+            1,
+            1
+          ],
+          "independent": [
+            1,
+            1
+          ]
+        },
+        "items_failing": {
+          "check_py": [
+            "B01",
+            "B05"
+          ],
+          "independent": [
+            "B01",
+            "B05"
+          ]
+        }
+      },
+      "a-equals-2": {
+        "exit_status_normal_and_O": {
+          "check_py": [
+            1,
+            1
+          ],
+          "independent": [
+            1,
+            1
+          ]
+        },
+        "items_failing": {
+          "check_py": [
+            "B01",
+            "B04"
+          ],
+          "independent": [
+            "B01",
+            "B04"
+          ]
+        }
+      },
+      "q-eleven": {
+        "exit_status_normal_and_O": {
+          "check_py": [
+            1,
+            1
+          ],
+          "independent": [
+            1,
+            1
+          ]
+        },
+        "items_failing": {
+          "check_py": [
+            "C03"
+          ],
+          "independent": [
+            "C03"
+          ]
+        }
+      }
+    },
+    "coverage_check_py": "97% (coverage.py 7.10.7 --branch, normal run), see logs/coverage.txt"
+  },
+  "review": "one OpenAI Codex review (AI review, not human review), REVIEW.md"
+}

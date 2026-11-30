@@ -1,0 +1,62 @@
+family351 canonical summary v1
+source_commit fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb
+C01 holds
+C02 holds
+C03 fails
+C04 holds
+C05 holds
+G01 holds
+G02 holds
+G03 holds
+G04 holds
+G05 holds
+G06 holds
+G07 holds
+G08 holds
+G09 holds
+G10 holds
+G11 holds
+G12 holds
+K01 holds
+K02 holds
+K03 holds
+K04 holds
+K05 holds
+K06 holds
+R01 holds
+R02 holds
+R03 holds
+R04 holds
+R05 holds
+R06 holds
+R07 holds
+R08 holds
+R09 holds
+R10 holds
+R11 holds
+R12 holds
+B01 holds
+B02 holds
+B03 holds
+B04 holds
+B05 holds
+B06 holds
+B07 holds
+B08 holds
+B09 holds
+B10 holds
+value q_min_real_d 7
+value q_min_d_lt_5_2 12
+value q_min_B_one_plus_B 3
+value q_min_exp_bound 2
+value q_min_z_le_2_lt_q_minus_1 4
+value q_min_cylinder 16
+value k_min_even_exponents 4
+value q_min_margin_C0 29
+value heat_iteration_series 256/3
+end
+summary_sha256 = 9b0f9b2ba9ad613554103531c66856c6ca48e2abb1456b8092b8eb90a57f0d72
+# C03: control: 2 < d < 5/2 claimed at q = 11
+# not holding: C03
+# summary hash differs from the pinned hash
+RESULT: fails

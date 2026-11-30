@@ -1,0 +1,423 @@
+{
+  "schema": "family351-ledger-v1",
+  "source_commit": "fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb",
+  "paper_dir": "preprints/A-closed-Ricci-flow-with-bounded-scalar-curvature-and-finite-time-curvature-blowup-September-24-2026/build/sections/",
+  "conventions": "p = 2 where the paper fixes it (02-construction.tex:7); otherwise p, q symbolic. m = p+q, A^2 = (p-1)/(m-1), B^2 = (q-1)/(m-1), z = r_s^2, v = r_s, u = log phi, D F = F_t|_r - z F_rr - (q-1+z)/r F_r.",
+  "checked": [
+    {
+      "id": "C01",
+      "location": "02-construction.tex:22",
+      "statement": "nu/d = sigma - 1/2",
+      "verified_form": "nu = k - d/2, sigma = k/d: nu/d - sigma + 1/2 = 0",
+      "method": "sympy exact cancellation (check.py)",
+      "result": "holds"
+    },
+    {
+      "id": "C02",
+      "location": "02-construction.tex:23,135",
+      "statement": "sqrt(delta) delta^(nu/d) = theta; sqrt(delta) Y_i e^(-alpha_k tau) = Y_i theta",
+      "verified_form": "exponent 1/2 + nu/d - sigma = 0; alpha_k = nu/d, tau = -log delta",
+      "method": "sympy exact cancellation (check.py)",
+      "result": "holds"
+    },
+    {
+      "id": "C03",
+      "location": "02-construction.tex:11,15; 06-barriers.tex:24-25",
+      "statement": "d = (m-1-sqrt((m-1)(m-9)))/2; choose q large enough that 2 < d < a = 5/2 (paper also says q >= 10)",
+      "verified_form": "p = 2, m = q+2, integer q: d real iff q >= 7; d > 2 for all q >= 7 since (m-5)^2 - (m-1)(m-9) = 16; d < 5/2 iff 2m - 27 > 0 iff q >= 12; d = 4/(1 + sqrt((m-9)/(m-1))) decreases strictly to 2. So q = 10, 11 (allowed by 02:15) have d > 5/2 and are not usable with a = 5/2",
+      "method": "exact integer/rational arithmetic after an exact algebraic reduction (check.py), argument in PROOF.md",
+      "result": "holds"
+    },
+    {
+      "id": "C04",
+      "location": "06-barriers.tex:286",
+      "statement": "d_q = (q+1-sqrt((q+1)(q-7)))/2",
+      "verified_form": "equals d at m = q+2; d^2 - (m-1)d + 2(m-1) = 0",
+      "method": "sympy exact cancellation (check.py)",
+      "result": "holds"
+    },
+    {
+      "id": "C05",
+      "location": "02-construction.tex:136-141",
+      "statement": "f = 1 + gamma Ut_gamma, f_r = (gamma/sqrt delta)(Ut_gg + Ut_g/gamma)",
+      "verified_form": "u = log((A/B) r) + Ut(r/sqrt delta), Ut arbitrary",
+      "method": "sympy exact cancellation (check.py)",
+      "result": "holds"
+    },
+    {
+      "id": "G01",
+      "location": "03-geometry.tex:14-24",
+      "statement": "sectional curvatures h, h_q, j, l, mu of the five plane types",
+      "verified_form": "every coordinate component R_abcd equals K_ab (g_ac g_bd - g_ad g_bc) (pure curvature tensor) with K from eq. sectional, chi, phi, r arbitrary functions of x",
+      "method": "coordinate Christoffel/Riemann/Ricci in stereographic sphere coordinates at (p,q) in {(1,1),(1,2),(2,1),(2,2),(2,3),(3,2),(3,3),(2,4)} (check.py); general (p,q) by the Cartan computation in PROOF.md section 1",
+      "result": "holds"
+    },
+    {
+      "id": "G02",
+      "location": "03-geometry.tex:26-30",
+      "statement": "Ricci eigenvalues lambda_0 = p h + q h_q, lambda_p = h + (p-1) j + q mu, lambda_q = h_q + (q-1) l + p mu",
+      "verified_form": "coordinate Ric_ab = lambda_type(a) g_ab, off-diagonal 0; scalar curvature = lambda_0 + p lambda_p + q lambda_q; the jet eigenvalues used by the flow in Part B, mapped back to derivatives of chi, phi, r, equal the coordinate Ricci at every sample",
+      "method": "coordinate Christoffel/Riemann/Ricci in stereographic sphere coordinates at (p,q) in {(1,1),(1,2),(2,1),(2,2),(2,3),(3,2),(3,3),(2,4)} (check.py); general (p,q) by the Cartan computation in PROOF.md section 1",
+      "result": "holds"
+    },
+    {
+      "id": "G03",
+      "location": "03-geometry.tex:32-38; 04-cap.tex:49",
+      "statement": "warping flow for d/dt|_x r, d/dt|_x phi; [d/dt|_x, d_s] = lambda_0 d_s; d/dt r^2 = -2 lambda_q r^2",
+      "verified_form": "from d/dt chi = -lambda_0 chi, d/dt phi = -lambda_p phi, d/dt r = -lambda_q r; commutator tested on a generic F(x,t)",
+      "method": "x-coordinate jet calculus, d/dt from d/dt g = -2 Ric (check.py)",
+      "result": "holds"
+    },
+    {
+      "id": "G04",
+      "location": "03-geometry.tex:56-63",
+      "statement": "eq. slope-flow for d/dt|_x r_s",
+      "verified_form": "exact jet identity",
+      "method": "x-coordinate jet calculus, d/dt from d/dt g = -2 Ric (check.py)",
+      "result": "holds"
+    },
+    {
+      "id": "G05",
+      "location": "03-geometry.tex:86",
+      "statement": "u_t = z u_rr + (q-1+z)/r u_r - (p-1) e^(-2u)",
+      "verified_form": "u = log phi as a function of (r,t): u_r = u_s/r_s, u_t|_r = u_t|_x - u_r r_t|_x",
+      "method": "x-coordinate jet calculus, d/dt from d/dt g = -2 Ric (check.py)",
+      "result": "holds"
+    },
+    {
+      "id": "G06",
+      "location": "03-geometry.tex:87-88",
+      "statement": "v_t = z v_rr + (q-1-z)/r v_r + (q-1) v (1-v^2)/r^2 - p v^3 u_r^2",
+      "verified_form": "v = r_s as a function of (r,t)",
+      "method": "x-coordinate jet calculus, d/dt from d/dt g = -2 Ric (check.py)",
+      "result": "holds"
+    },
+    {
+      "id": "G07",
+      "location": "03-geometry.tex:93-98",
+      "statement": "Delta r = r_ss + q r_s^2/r + p phi_s r_s/phi; r_t - Delta r = -(q-1+z)/r; (d_t - Delta) F(r,t) = F_t - z F_rr - (q-1+z)/r F_r",
+      "verified_form": "Laplacian of radial functions from coordinates (samples); operator identity on a generic composed function F(r(x,t),t)",
+      "method": "coordinate Christoffel/Riemann/Ricci in stereographic sphere coordinates at (p,q) in {(1,1),(1,2),(2,1),(2,2),(2,3),(3,2),(3,3),(2,4)} (check.py); general (p,q) by the Cartan computation in PROOF.md section 1; x-coordinate jet calculus, d/dt from d/dt g = -2 Ric (check.py)",
+      "result": "holds"
+    },
+    {
+      "id": "G08",
+      "location": "03-geometry.tex:103-105",
+      "statement": "(d_t - Delta) log(phi/r) = (q-1)/r^2 - (p-1)/phi^2",
+      "verified_form": "exact jet identity",
+      "method": "x-coordinate jet calculus, d/dt from d/dt g = -2 Ric (check.py)",
+      "result": "holds"
+    },
+    {
+      "id": "G09",
+      "location": "03-geometry.tex:126-137",
+      "statement": "delta^nu gamma_1^(-d) = Y_1^(-d); d_(log r) log(phi/r) = f - 1; eps_1 below (A/B)(exp(c_1 Y_1^(-d)/2) - 1)",
+      "verified_form": "exponent identity; jet identity; (A/B)e^c = A/B + (A/B)(e^c - 1) (one-line algebra; the use of Ut >= c_1 Y_1^(-d)/2 and the monotonicity of exp are written)",
+      "method": "sympy exact cancellation (check.py); x-coordinate jet calculus, d/dt from d/dt g = -2 Ric (check.py)",
+      "result": "holds"
+    },
+    {
+      "id": "G10",
+      "location": "03-geometry.tex:162-168",
+      "statement": "1 - B^2 = 2/(q+1); r u_r = 1 + gamma Ut_gamma; (p-1) r^2 e^(-2u) = (q-1) e^(-2Ut); |z-1| <= 3/q; r|u_r| <= 1 + 1/q; e^(2/q) <= 1 + 4/q for large q; C_0 = 4",
+      "verified_form": "p = 2 for 1 - B^2; 3/q - 1/q - 2/(q+1) = 2/(q(q+1)); e^(2/q) <= 1 + 4/q holds exactly for integer q >= 2 (convexity, e < 3) and fails at q = 1 (e^2 > 5). The slope bound also uses the split into the profile range (|gamma Ut_gamma| <= 1/q) and the inner range (0 <= f <= 1) of 03-geometry.tex:152-161, which is analysis and is taken as given",
+      "method": "sympy exact cancellation (check.py); exact integer/rational arithmetic after an exact algebraic reduction (check.py), argument in PROOF.md",
+      "result": "holds"
+    },
+    {
+      "id": "G11",
+      "location": "03-geometry.tex:208-216",
+      "statement": "delta^(-1) g = d gamma^2/z + (A/B)^2 gamma^2 e^(2Ut) g_Sp + gamma^2 g_Sq; at z = B^2, Ut = 0 it is the Ricci-flat cone with link A^2 g_Sp + B^2 g_Sq",
+      "verified_form": "coefficients after r = sqrt(delta) gamma, ds = dr/sqrt z (substitution); s = gamma/B; Ricci-flatness for symbolic p, q by putting chi = 1, phi = A x, r = B x into the jet eigenvalues, and by coordinates at (2,2), (2,3), (3,2), (2,4)",
+      "method": "sympy exact cancellation (check.py); coordinate Christoffel/Riemann/Ricci in stereographic sphere coordinates at (p,q) in {(1,1),(1,2),(2,1),(2,2),(2,3),(3,2),(3,3),(2,4)} (check.py); general (p,q) by the Cartan computation in PROOF.md section 1",
+      "result": "holds"
+    },
+    {
+      "id": "G12",
+      "location": "03-geometry.tex:74; 06-barriers.tex:183",
+      "statement": "(d_t - Delta) R = 2|Ric|^2",
+      "verified_form": "R = lambda_0 + p lambda_p + q lambda_q, |Ric|^2 = lambda_0^2 + p lambda_p^2 + q lambda_q^2, symbolic p, q, under the warping flow (added after the AI review)",
+      "method": "x-coordinate jet calculus, d/dt from d/dt g = -2 Ric (check.py)",
+      "result": "holds"
+    },
+    {
+      "id": "K01",
+      "location": "04-cap.tex:88-91",
+      "statement": "|Rm|^2 = 4(p h^2 + q h_q^2 + p(p-1)/2 j^2 + q(q-1)/2 l^2 + pq mu^2)",
+      "verified_form": "full contraction sum_{abcd} R_abcd R^abcd from coordinates; plane count",
+      "method": "coordinate Christoffel/Riemann/Ricci in stereographic sphere coordinates at (p,q) in {(1,1),(1,2),(2,1),(2,2),(2,3),(3,2),(3,3),(2,4)} (check.py); general (p,q) by the Cartan computation in PROOF.md section 1",
+      "result": "holds"
+    },
+    {
+      "id": "K02",
+      "location": "04-cap.tex:121-130",
+      "statement": "eq. scalar-f; phi_ss/phi = z(u_rr + u_r^2) + z_r u_r/2; r_ss = z_r/2",
+      "verified_form": "R = lambda_0 + p lambda_p + q lambda_q, f = r u_r, as functions of r",
+      "method": "x-coordinate jet calculus, d/dt from d/dt g = -2 Ric (check.py)",
+      "result": "holds"
+    },
+    {
+      "id": "K03",
+      "location": "04-cap.tex:151-166",
+      "statement": "at f = 1 the terms reduce to p(p-1)/(phi/r)^2 + q(q-1) - m(m-1) z, vanish at phi/r = A/B, z = B^2, are <= -kappa under the strict gap; pf + q <= m",
+      "verified_form": "identity; exact value -kappa = p(p-1)(1/(A/B+eps_1)^2 - B^2/A^2), positivity by factorisation; m - (pf+q) = p(1-f)",
+      "method": "sympy exact cancellation (check.py); exact identity: difference = sum of products of factors whose signs are hypotheses (check.py nonneg_certificate)",
+      "result": "holds"
+    },
+    {
+      "id": "K04",
+      "location": "04-cap.tex:181-188",
+      "statement": "eq. w-operator (the equality) for w = 1 - v; u_r = phi_s/(phi v)",
+      "verified_form": "exact jet identity",
+      "method": "x-coordinate jet calculus, d/dt from d/dt g = -2 Ric (check.py)",
+      "result": "holds"
+    },
+    {
+      "id": "K05",
+      "location": "04-cap.tex:189-192",
+      "statement": "operator applied to r/theta = sigma r/(delta theta) + ((q-1)[v(1+v)-1] + z)/(r theta)",
+      "verified_form": "symbolic, theta = (T-t)^sigma",
+      "method": "sympy exact cancellation (check.py)",
+      "result": "holds"
+    },
+    {
+      "id": "K06",
+      "location": "04-cap.tex:194",
+      "statement": "for large q, B(1+B) > 1",
+      "verified_form": "p = 2: B(1+B) > 1 iff (q-1)(q+1) > 4 iff q^2 > 5 iff integer q >= 3",
+      "method": "exact integer/rational arithmetic after an exact algebraic reduction (check.py), argument in PROOF.md",
+      "result": "holds"
+    },
+    {
+      "id": "R01",
+      "location": "05-reaction.tex:50-56",
+      "statement": "eq. cutoff-heat expansion for V = zeta H",
+      "verified_form": "a, b, F, zeta, H arbitrary functions of (y, rho), H_rho = a H_yy + b H_y + F",
+      "method": "sympy exact cancellation (check.py)",
+      "result": "holds"
+    },
+    {
+      "id": "R02",
+      "location": "05-reaction.tex:74-78",
+      "statement": "R_j = 7/4 - 2^(-j)/4; error factors grow as 4^j, iteration contributes 16^(-j)",
+      "verified_form": "d_j = R_(j+1) - R_j = 2^(-j-3); sum_j 16^(-j) d_j^(-2) = 256/3",
+      "method": "sympy exact cancellation (check.py)",
+      "result": "holds"
+    },
+    {
+      "id": "R03",
+      "location": "05-reaction.tex:98-113",
+      "statement": "on P_2: 1 <= R_c/r_c <= 3; for q >= 16: r_c/2 <= r <= 7r_c/2, r^2 <= (49/256) delta_c < delta(t); earliest time >= t_c - delta_c/(16q)",
+      "verified_form": "(R_c/r_c)^2 = 1 - 2(q-1)rho/q in [1, 9 - 8/q]; r/r_c = R_c/r_c + y/sqrt q; q >= 16 is exactly the threshold for the lower bound on the closed cylinder (q = 15 fails at y = -2, rho = 0)",
+      "method": "sympy exact cancellation (check.py); exact integer/rational arithmetic after an exact algebraic reduction (check.py), argument in PROOF.md",
+      "result": "holds"
+    },
+    {
+      "id": "R04",
+      "location": "05-reaction.tex:126,131",
+      "statement": "R_c'(t) = -(q-1)/R_c(t)",
+      "verified_form": "differentiate R_c = sqrt(r_c^2 + 2(q-1)(t_c - t))",
+      "method": "sympy exact cancellation (check.py)",
+      "result": "holds"
+    },
+    {
+      "id": "R05",
+      "location": "05-reaction.tex:131-139",
+      "statement": "H = q(v-1) pulled back satisfies H_rho = a H_yy + b H_y + F with a = z, b, F as printed",
+      "verified_form": "chain rule with t = t_c + h_c^2 rho, r = R_c(t) + h_c y and v_t from G06",
+      "method": "sympy exact cancellation (check.py)",
+      "result": "holds"
+    },
+    {
+      "id": "R06",
+      "location": "05-reaction.tex:140-148",
+      "statement": "q|v-1| = q|z-1|/(v+1); |h_c(q-1)(1/r - 1/R_c)| = (q-1)h_c^2|y|/(r R_c) <= C; q h_c^2 = r_c^2",
+      "verified_form": "identities; bound 4(q-1)/q < 4 on P_2 for q >= 16",
+      "method": "sympy exact cancellation (check.py)",
+      "result": "holds"
+    },
+    {
+      "id": "R07",
+      "location": "05-reaction.tex:152-155",
+      "statement": "z_r = 2v H_y/(q h_c)",
+      "verified_form": "chain rule on H = q(v(R_c + h_c y, t) - 1) and z = v^2",
+      "method": "sympy exact cancellation (check.py)",
+      "result": "holds"
+    },
+    {
+      "id": "R08",
+      "location": "05-reaction.tex:157-162",
+      "statement": "eq. ur-equation for w = u_r",
+      "verified_form": "exact jet identity",
+      "method": "x-coordinate jet calculus, d/dt from d/dt g = -2 Ric (check.py)",
+      "result": "holds"
+    },
+    {
+      "id": "R09",
+      "location": "05-reaction.tex:163-178",
+      "statement": "b_W, c_W for W = r_c u_r pulled back; W_y(0,0) = r_c h_c u_rr(r_c,t_c)",
+      "verified_form": "chain rule with the u_r equation",
+      "method": "sympy exact cancellation (check.py)",
+      "result": "holds"
+    },
+    {
+      "id": "R10",
+      "location": "05-reaction.tex:227-240",
+      "statement": "the 3x3 reaction matrix in coordinates (alpha, sqrt p beta, sqrt q chi); mixed terms 2ph alpha beta, 2q h_q alpha chi, 2pq mu beta chi",
+      "verified_form": "symbolic p, q, plus literal enumeration of ordered frame pairs at (2,3), (3,4), (2,10)",
+      "method": "sympy exact cancellation (check.py)",
+      "result": "holds"
+    },
+    {
+      "id": "R11",
+      "location": "05-reaction.tex:242-249",
+      "statement": "eq. curv-sideways",
+      "verified_form": "exact jet identity",
+      "method": "x-coordinate jet calculus, d/dt from d/dt g = -2 Ric (check.py)",
+      "result": "holds"
+    },
+    {
+      "id": "R12",
+      "location": "05-reaction.tex:250-255",
+      "statement": "r^2 times the entries: diagonal at most 0, q-1+C_0, C_0; off-diagonal O(sqrt q), O(1), O(sqrt q); largest eigenvalue at most q-1+C sqrt q",
+      "verified_form": "scaled-entry identities in z, r u_r, r^2 u_rr, r z_r, r^2 e^(-2u) (jets); diagonal bounds by exact identities; Gershgorin with an explicit C in PROOF.md section 4",
+      "method": "x-coordinate jet calculus, d/dt from d/dt g = -2 Ric (check.py); written proof",
+      "result": "holds"
+    },
+    {
+      "id": "B01",
+      "location": "06-barriers.tex:23-35",
+      "statement": "a = 5/2; 2 < d < a; L = k-1, e = a - L/sigma = a - d + d/k; large even k gives 0 < e < 1, nu > 1, sigma > 1/2; m_frak = (a-2)(q-1) - C sqrt q - 2a^2 - 1 > 0",
+      "verified_form": "e identity; for q >= 12 every even k >= 4 works and k = 2 never does; m_frak = (q-28)/2 - C sqrt q, positive iff sqrt q > C + sqrt(C^2+28), so q >= 29 is necessary for any C >= 0",
+      "method": "sympy exact cancellation (check.py); exact identity: difference = sum of products of factors whose signs are hypotheses (check.py nonneg_certificate); exact integer/rational arithmetic after an exact algebraic reduction (check.py), argument in PROOF.md",
+      "result": "holds"
+    },
+    {
+      "id": "B02",
+      "location": "06-barriers.tex:88-95",
+      "statement": "eq. inner-barrier-computation (equality and inequality)",
+      "verified_form": "D H/H for H = delta^L (r^2 + b_0 theta^2)^(-a/2); difference of the two lines = a sigma b_0 theta^2/(delta D_0) + a(a+2) z (D_0 - r^2)/D_0^2",
+      "method": "sympy exact cancellation (check.py); exact identity: difference = sum of products of factors whose signs are hypotheses (check.py nonneg_certificate)",
+      "result": "holds"
+    },
+    {
+      "id": "B03",
+      "location": "06-barriers.tex:100-103",
+      "statement": "L D_0/delta <= L xi^2 + L b_0 delta^(2 sigma - 1) <= 1 at late times",
+      "verified_form": "identity at r = xi sqrt delta; L xi^2 <= 1/4 for xi <= 1/(2 sqrt L). The bound on the whole cap also uses that D_0 increases with r and that delta^(2 sigma - 1) -> 0 (sigma > 1/2, B01); written only",
+      "method": "sympy exact cancellation (check.py)",
+      "result": "holds"
+    },
+    {
+      "id": "B04",
+      "location": "06-barriers.tex:105-117",
+      "statement": "c D_0 <= 2(q-1) + C sqrt q + b_0 C_*; D H/H - c >= (-1 + a(q-1) - 2a^2 - 2(q-1) - C sqrt q - b_0 C_*)/D_0 > 0",
+      "verified_form": "numerator = m_frak - b_0 C_*; certificate from L/delta <= 1/D_0, z <= 2 and the c D_0 bound",
+      "method": "sympy exact cancellation (check.py); exact identity: difference = sum of products of factors whose signs are hypotheses (check.py nonneg_certificate)",
+      "result": "holds"
+    },
+    {
+      "id": "B05",
+      "location": "06-barriers.tex:119-129",
+      "statement": "H = delta^(L-a/2)(xi^2 + b_0 delta^(2 sigma - 1))^(-a/2) at r = xi sqrt delta; |Ric|/H <= C delta^(nu-1-(L-a/2)) = C delta^((a-d)/2)",
+      "verified_form": "power identity; exponent nu - 1 - (L - a/2) = (a-d)/2. The ratio bound itself uses lem:annuli (analysis, N02)",
+      "method": "sympy exact cancellation (check.py)",
+      "result": "holds"
+    },
+    {
+      "id": "B06",
+      "location": "06-barriers.tex:143-152",
+      "statement": "delta^L = theta^(a-e); H <= r^(-e) (r >= theta); H <= b_0^(-a/2) r^(-e) (r <= theta)",
+      "verified_form": "L/sigma = a - e; power identities; monotonicity steps in PROOF.md section 3",
+      "method": "sympy exact cancellation (check.py); written proof",
+      "result": "holds"
+    },
+    {
+      "id": "B07",
+      "location": "06-barriers.tex:163-172",
+      "statement": "D(r^alpha) = -alpha(q-1+alpha z) r^(alpha-2); D(-r^l0) = l0(q-1+l0 z) r^(-2e); D(r^-1) = (q-1-z) r^-3",
+      "verified_form": "symbolic",
+      "method": "sympy exact cancellation (check.py)",
+      "result": "holds"
+    },
+    {
+      "id": "B08",
+      "location": "06-barriers.tex:173-184",
+      "statement": "D S_eps >= 2|Ric|^2 for S_eps = C_1 - C_2 r^l0 + eps/r, given |Ric| <= K_R r^(-e) (prop:ricci-barrier), 0 <= z <= 2 < q-1, C_2 >= 2K_R^2/(l0(q-1))",
+      "verified_form": "D S_eps - 2K_R^2 r^(-2e) = (C_2 l0 (q-1) - 2K_R^2) r^(-2e) + C_2 l0^2 z r^(-2e) + eps (q-1-z) r^(-3); 2 < q-1 iff q >= 4",
+      "method": "exact identity: difference = sum of products of factors whose signs are hypotheses (check.py nonneg_certificate); exact integer/rational arithmetic after an exact algebraic reduction (check.py), argument in PROOF.md",
+      "result": "holds"
+    },
+    {
+      "id": "B09",
+      "location": "06-barriers.tex:230-243",
+      "statement": "D H_o = (b_1/r^2)[1 - (2(q-1) - 4z) delta/r^2] >= b_1/(2r^2) > D_1 H_o/r^2; 1/2 <= H_o <= 1",
+      "verified_form": "equality symbolic; with w = delta/r^2 <= 1/Gamma^2: 1/2 - (2(q-1)-4z)w = 2(q-1)(1/(4(q-1)) - w) + 4zw; H_o - 1/2 = b_1(1/(2b_1) - w); b_1/2 - D_1 H_o = (b_1 - 2D_1 - 1)/2 + 1/2 + D_1 b_1 w",
+      "method": "sympy exact cancellation (check.py); exact identity: difference = sum of products of factors whose signs are hypotheses (check.py nonneg_certificate)",
+      "result": "holds"
+    },
+    {
+      "id": "B10",
+      "location": "06-barriers.tex:268-280,310-318",
+      "statement": "j(0,t) = phi(0,t)^(-2) where phi_s = 0; theta = (T-t)^(k/d_q); 2k/d_q > 1; dimension q+3 >= 4",
+      "verified_form": "symbolic; 2k - d = 2(k-4) + (5/2 - d) + 11/2",
+      "method": "sympy exact cancellation (check.py)",
+      "result": "holds"
+    }
+  ],
+  "not_checked": [
+    {
+      "id": "N01",
+      "location": "02-construction.tex:25-147",
+      "statement": "Proposition prop:input (Stolarski's construction, profile bounds, inner inputs)",
+      "reason": "external existence input; outside scope"
+    },
+    {
+      "id": "N02",
+      "location": "03-geometry.tex:52-78,115-222",
+      "statement": "maximum-principle and profile arguments in lem:gradients, lem:gap, lem:uniform, lem:annuli (only their algebra is in G04, G09, G10, G11)",
+      "reason": "analysis, not algebra"
+    },
+    {
+      "id": "N03",
+      "location": "04-cap.tex:35-247",
+      "statement": "curvature point-picking, Shi estimates, pole-size and cap-slope comparison arguments (only their algebra is in K01-K06)",
+      "reason": "analysis, not algebra"
+    },
+    {
+      "id": "N04",
+      "location": "05-reaction.tex:15-83",
+      "statement": "Lemma heat-perturbation: Calderon-Zygmund, interpolation, parabolic Sobolev embedding (only the expansion R01 and the series R02)",
+      "reason": "analysis, not algebra"
+    },
+    {
+      "id": "N05",
+      "location": "05-reaction.tex:193-204",
+      "statement": "(d_t - Delta)|Ric|^2 = -2|nabla Ric|^2 + 4<Rm(Ric),Ric> and Kato's inequality",
+      "reason": "standard Ricci-flow identity; not recomputed"
+    },
+    {
+      "id": "N06",
+      "location": "05-reaction.tex:257-260; 06-barriers.tex:190",
+      "statement": "|<Rm(Ric),Ric>| <= C_m |Rm||Ric|^2 and |R| <= sqrt(m+1)|Ric|",
+      "reason": "Cauchy-Schwarz type bounds; written only"
+    },
+    {
+      "id": "N07",
+      "location": "06-barriers.tex:130-141,186-219,246-266",
+      "statement": "first-contact / comparison arguments and the assembly of thm:main",
+      "reason": "analysis, not algebra"
+    },
+    {
+      "id": "N08",
+      "location": "02-construction.tex:87",
+      "statement": "0 < beta < nu/(2 nu + 1) <= beta_init < 1/2",
+      "reason": "ranges imported from the construction"
+    }
+  ],
+  "counts": {
+    "checked": 45,
+    "holds": 45,
+    "not_checked": 8
+  }
+}
