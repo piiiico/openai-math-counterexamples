@@ -1,0 +1,13 @@
+family053 canonical summary v1
+source_commit fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb
+P01 holds
+P02 holds
+P03 holds
+H01 holds
+# H01: reading note: with the restriction sign of 06:296 the factor is as printed; the raw low-ratio factor is -1/(1+delta_i-(A_0+2D)_i)
+H02 holds
+H03 holds
+H04 holds
+H05 fails
+# H05: expected holds: curve-integration r=1; curve-integration r=2; curve-integration r=3; curve-integration r=4; curve-integration r=5
+RESULT: fails

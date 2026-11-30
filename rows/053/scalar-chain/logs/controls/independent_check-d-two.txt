@@ -1,0 +1,5 @@
+family053 canonical summary v1
+source_commit fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb
+P01 fails
+# P01: expected holds: t0 = 25 chi - 1 symbolically; t0 = 25 chi - 1 for chi in SIGN
+RESULT: fails
