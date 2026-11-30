@@ -1,0 +1,68 @@
+# negative control: G-plus
+# P02_boxes: 64
+# P04_boxes: 64
+family072 canonical summary v1
+source_commit fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb
+M01 holds
+M02 holds
+M03 holds
+G01 holds
+G02 holds
+D01 holds
+D02 holds
+P01 holds
+P02 holds
+P03 holds
+P04 holds
+P05 holds
+L01 holds
+L02 holds
+L03 holds
+K01 holds
+K02 holds
+K03 holds
+K04 holds
+K05 holds
+E01 holds
+E02 holds
+E03 holds
+E04 holds
+E05 holds
+E06 holds
+E07 holds
+J01 fails
+J02 fails
+J03 fails
+J04 fails
+C01 holds
+C02 fails
+C03 fails
+C04 holds
+H01 fails
+H02 fails
+A01 holds
+A02 holds
+T01 holds
+T02 holds
+T03 fails
+T04 holds
+B01 fails
+B02 holds
+B03 holds
+F01 holds
+value strip_C 64
+value omitted_radius 1/4
+value dyadic_n3 -7/8 -5/8 -3/8 -1/8 1/8 3/8 5/8 7/8
+value dxdtheta_r_half_theta_pi 4/9
+value Ea_coeffs 0 -1
+value Eq2_coeffs 0 1 1
+value kkEJ 10/9 37/9 16/9
+value involution_jacobian_exponent -3
+value hess_det_factor 731/2269
+value base_box_log2_coeff 2
+value kG_i 0 1
+value barrier_center_radius2 5/4 1/4
+value kraetzer_m1 1/4
+end
+summary_sha256 = 0b9e38558f2bf8b9a105e0dda359ec825d5f801c06a543380be20f98fc713913
+RESULT: fails
