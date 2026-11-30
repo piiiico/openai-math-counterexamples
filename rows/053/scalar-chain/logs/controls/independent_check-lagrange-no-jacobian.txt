@@ -1,0 +1,15 @@
+family053 canonical summary v1
+source_commit fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb
+P01 holds
+P02 holds
+P03 holds
+H01 holds
+# H01: reading note: with the restriction sign of 06:296 the factor is as printed; the raw low-ratio factor is -1/(1+delta_i-(A_0+2D)_i)
+H02 holds
+H03 holds
+H04 holds
+H05 holds
+H06 holds
+H07 fails
+# H07: expected holds: lagrange-hilbert Q^1; lagrange-hilbert Q^2; lagrange-hilbert Q^3; lagrange-hilbert Q^4; lagrange-hilbert Q^5; lagrange-hilbert Q^6; lagrange-hilbert Q^7; lagrange-hilbert Q^8
+RESULT: fails

@@ -1,0 +1,7 @@
+# COVERAGE_FILE in a scratch directory; uv run --no-project --python 3.13 --with coverage==7.10.7 python -m coverage run -p --branch --include=check.py <run>, for <run> = check.py, check.py --negative-control <each of the six>, -m unittest -q test_check; then coverage combine and coverage report -m
+# missing lines are defensive "fails" returns for sub-checks that no control mutates and the error handler
+Name       Stmts   Miss Branch BrPart  Cover   Missing
+------------------------------------------------------
+check.py     703     44    344     40    92%   95, 196, 269, 274, 314, 335, 384, 389, 398, 409, 430, 451, 456, 521, 529, 553, 602, 622, 647, 651, 662, 666, 696, 710, 737, 803, 811, 837, 852, 854, 884, 888, 895, 897, 908, 916, 919, 937, 939, 991-993, 1026-1027
+------------------------------------------------------
+TOTAL        703     44    344     40    92%

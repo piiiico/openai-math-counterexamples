@@ -1,0 +1,21 @@
+family053 canonical summary v1
+source_commit fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb
+P01 holds
+P02 holds
+P03 holds
+H01 holds
+# H01: reading note: with the restriction sign of 06:296 the factor is as printed; the raw low-ratio factor is -1/(1+delta_i-(A_0+2D)_i)
+H02 holds
+H03 holds
+H04 holds
+H05 holds
+H06 holds
+H07 holds
+H08 holds
+H09 holds
+H10 holds
+H11 holds
+H12 holds
+H13 fails
+# H13: expected holds: integrand identity; exact a(chi) = closed right side (mismatch at [1, 2, 3, 4, 5])
+RESULT: fails

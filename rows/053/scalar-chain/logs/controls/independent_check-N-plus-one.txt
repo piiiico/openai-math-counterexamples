@@ -1,0 +1,6 @@
+family053 canonical summary v1
+source_commit fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb
+P01 holds
+P02 fails
+# P02: expected holds: N = t - 1 + d s_K; N - t = d s_K - 1; N - t = d s_K - 1 for chi in SIGN
+RESULT: fails

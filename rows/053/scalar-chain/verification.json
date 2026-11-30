@@ -1,0 +1,188 @@
+{
+  "verified_at": "2026-11-30T00:47:00Z",
+  "command": "JOBS=6 bash reproduce.sh",
+  "exit_status": 0,
+  "wall_time_seconds_approx": 147,
+  "environment": {
+    "python": "3.13.15",
+    "os": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+    "dependencies": "check.py: standard library only; independent: sympy==1.14.0, mpmath==1.3.0 (requirements.txt), run through uv 0.12.21 --no-project"
+  },
+  "workspace_base": "81217a8",
+  "source_commit": "fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb",
+  "openai_math_head_checked": "3344da59991ed94f9ba711217b29c1d760badfa6",
+  "destination_base": "9ed7824d15ab52ea4da17001130acd720861240e",
+  "row_pin": {
+    "file": "source/01-introduction.tex",
+    "sha256": "c20517004f3a96ab331bb22428986f28851792319a601f842f66a8b9bee4d0e9",
+    "equals_rows_tsv_source_sha256": true
+  },
+  "summary_sha256": "47ca3043380e0142f1b91d723a51ed6dc734fd8163db75b8403ef7b9f3378db4",
+  "outputs": {
+    "output.txt": "d8cff317743b39517e9da2c0df26e4da0d87615f7d02cafdb857416013213906",
+    "independent/output.txt": "80ca3a5b2843614c98f9a2ed75eb76ae19026bf9608cdb7cb9d410a7acd84b55"
+  },
+  "ledger": {
+    "identities.json": "a7ebec07e5bb4c14f182ef5a71cae80a622f5434b0261e8e4498d7842fb79a7d",
+    "checked": 23,
+    "holds": 23,
+    "corrected": 0,
+    "fails": 0,
+    "not_checked": 14
+  },
+  "values": {
+    "res0_sha256_chi1_200": "8b5c2210e8d522d61aa4c34cfa842b5b01eef12075a87abba8a090bc6c393b60",
+    "a_sha256_series_chi": "eb99a9092f5ca72038715558075b257ba75e783b79692dddfca871b6124915ac",
+    "res_inf_nonzero_chi": [
+      1,
+      2,
+      3
+    ],
+    "a_negative_count": 32,
+    "a_positive_count": 0,
+    "two_power_exponent_chi16": -16,
+    "series_chi": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      36,
+      49
+    ],
+    "sign_chi": "1..200"
+  },
+  "results": {
+    "check_py": {
+      "items": 23,
+      "result": "holds",
+      "runtime_seconds_approx": 28
+    },
+    "independent": {
+      "items": 23,
+      "result": "holds",
+      "runtime_seconds_approx": 24
+    },
+    "tests": {
+      "check_py_tests": 16,
+      "normal": "OK",
+      "optimized": "OK"
+    },
+    "coverage": "logs/coverage.txt (92% branch-aware over the normal run, the six controls and the unit tests)",
+    "negative_controls": {
+      "d-two": {
+        "exit_status_normal_and_O": {
+          "check_py": [
+            1,
+            1
+          ],
+          "independent": [
+            1,
+            1
+          ]
+        },
+        "first_failing_item": "P01",
+        "stdout_matches_logs_controls": true
+      },
+      "E-sign": {
+        "exit_status_normal_and_O": {
+          "check_py": [
+            1,
+            1
+          ],
+          "independent": [
+            1,
+            1
+          ]
+        },
+        "first_failing_item": "H13",
+        "stdout_matches_logs_controls": true
+      },
+      "drop-1p2q": {
+        "exit_status_normal_and_O": {
+          "check_py": [
+            1,
+            1
+          ],
+          "independent": [
+            1,
+            1
+          ]
+        },
+        "first_failing_item": "H13",
+        "stdout_matches_logs_controls": true
+      },
+      "N-plus-one": {
+        "exit_status_normal_and_O": {
+          "check_py": [
+            1,
+            1
+          ],
+          "independent": [
+            1,
+            1
+          ]
+        },
+        "first_failing_item": "P02",
+        "stdout_matches_logs_controls": true
+      },
+      "lagrange-no-jacobian": {
+        "exit_status_normal_and_O": {
+          "check_py": [
+            1,
+            1
+          ],
+          "independent": [
+            1,
+            1
+          ]
+        },
+        "first_failing_item": "H07",
+        "stdout_matches_logs_controls": true
+      },
+      "genus-exponent": {
+        "exit_status_normal_and_O": {
+          "check_py": [
+            1,
+            1
+          ],
+          "independent": [
+            1,
+            1
+          ]
+        },
+        "first_failing_item": "H05",
+        "stdout_matches_logs_controls": true
+      }
+    }
+  },
+  "review": "REVIEW.md (one OpenAI Codex read-only review, 2026-11-30 00:13:44-00:16:39 UTC; findings 3, 4, 5, 7 and 9 led to stronger checks with unchanged verdicts; H01 later relabelled to holds at the coordinator's request; AI review, not human review)",
+  "reading_notes": {
+    "H01": "holds under the paragraph's stated reading (06-coefficient.tex:313-314, 'After the Euler restrictions, the one-body factors ..., including their signs'): the printed 1/(1+delta_i-(A_0+2D)_i) at 06:330 is the per-position factor of the signed first term of eq:curve-one-body (06:332). A literal reading of 'the low ratio' at 06:327-328 gives -1/(1+delta_i-(A_0+2D)_i); that (-1)^r is absorbed by the restriction sign of 06:296, and eq:curve-one-body holds as printed either way. Wording only. Relabelled from 'corrected' to 'holds' at the coordinator's request in both implementations (disclosed in independent/NOTES.md and REVIEW.md)."
+  }
+}
