@@ -1,0 +1,4 @@
+negative control: p-over-k0
+FAIL: a point P over Q exists in the chosen field
+FAIL: not evaluated: checks that depend on P (no point of D over Q in the chosen field)
+RESULT: fails

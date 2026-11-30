@@ -1,0 +1,8 @@
+negative control: twist-2s4
+FAIL: #E(F_5) = 4 (paper line 119) [2]
+FAIL: Frobenius polynomial T^2 - 2T + 5 (a_1 = 2) [4]
+FAIL: h maps D(k0) into E(k0)
+FAIL: h maps the Z = 0 points of D(k0) onto the four branch points
+FAIL: Q lies on E over k0
+FAIL: not evaluated: checks that depend on Q (Q is not a point of E)
+RESULT: fails

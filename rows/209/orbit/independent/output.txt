@@ -1,0 +1,9 @@
+family 209 orbit: independent implementation (cubic model in t = 1/(s - sigma))
+#E(F_5^m), m = 1, 2, 4, 8: {'1': 4, '2': 32, '4': 640, '8': 391680}
+Q_order = 40, D_k0_count = 668
+orbit signs = [1, -1, -1, 1]
+lift: {'precision': 6, 'Y0_trace': 0, 'Y0_norm': 1068, 'X0_trace': 0, 'X0_norm': 2812, 'fermat_holds': True, 'reduces_to_P': True, 'split_points_reduce_to_orbit': True}
+note: cubic in the literal TASK.md index order (c3 t^3 + c2 t^2 + c1 t + 1) is a model of E: False; used Y^2 = c1 t^3 + c2 t^2 + c3 t + c4
+checks passed: 73/73
+summary_sha256 = 9d83cda81d41eaba850b08a75793e4260db33d9ffc20506b6e80cef63d968732
+RESULT: holds

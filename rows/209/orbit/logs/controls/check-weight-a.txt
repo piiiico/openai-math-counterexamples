@@ -1,0 +1,5 @@
+negative control: weight-a
+FAIL: weighted sum with integer lifts equals 4Q
+FAIL: reduced-weight sum minus 4Q lies in 5E(k)
+FAIL: weighted sum is nonzero in E(k)/5E(k)
+RESULT: fails
