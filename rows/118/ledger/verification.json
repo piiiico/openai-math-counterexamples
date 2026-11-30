@@ -1,0 +1,170 @@
+{
+  "verified_at": "2026-11-30T02:22:32Z",
+  "command": "JOBS=6 bash reproduce.sh",
+  "exit_status": 0,
+  "wall_time_seconds_approx": 46,
+  "environment": {
+    "python": "3.13.15",
+    "os": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+    "dependencies": "sympy==1.14.0, mpmath==1.3.0 (requirements.txt), run through uv --no-project"
+  },
+  "workspace_base": "53c0a6c",
+  "source_commit": "fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb",
+  "source_sha256": {
+    "introduction.tex": "ea6b033b62d79335d053e25e7bbcb1d2eb9edbac15e6dab29d850f7b20d343df",
+    "instance.tex": "bfbc5a9eaa0fae35fa0c87f06b8d0248250550e003390a6cce2c5c4a01e94f64",
+    "trees.tex": "cf6e77bfba658b386de5178b54e093dee3b04ad78c976ed1e5aa558c5297d163",
+    "soundness.tex": "bbbfe49b642fb5c9d1c5015429cc48fc97e34b8f692365bde96582d1e0ffa5fc",
+    "consequences.tex": "5a14163ac00709a5ab7dbf2489a89ba69170655bc4edde9179a0ad4897964b33",
+    "completeness.tex": "e988a8605188f031c65ce4b3b8b5e409aa4c856403d403817db6471449b66d92",
+    "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  "row_118_source_sha256": "ea6b033b62d79335d053e25e7bbcb1d2eb9edbac15e6dab29d850f7b20d343df;bfbc5a9eaa0fae35fa0c87f06b8d0248250550e003390a6cce2c5c4a01e94f64",
+  "openai_math_head_checked": "3344da59991ed94f9ba711217b29c1d760badfa6",
+  "destination_base": "e1686e6870ef54c82ed589845e7597593e7a5dcb",
+  "summary_sha256": "2a63a0ade73da43209eade0901c24f576aec844c17c66da39cb86f55e46771a3",
+  "outputs": {
+    "output.txt": "caa8ef6da5cc7febd22a470ee67e134c8f473ea49e3a799fc107ea1cec548381",
+    "independent/output.txt": "caa8ef6da5cc7febd22a470ee67e134c8f473ea49e3a799fc107ea1cec548381"
+  },
+  "ledger": {
+    "identities.json": "3dc56c97022fc9b11512dd63ef5381e4406d79b12d7a8a17cb6cf48a4f8cd662",
+    "checked": 46,
+    "holds": 45,
+    "corrected": 1,
+    "fails": 0,
+    "not_checked": 9
+  },
+  "results": {
+    "check_py": {
+      "items": 46,
+      "result": "holds (45 holds, X01 corrected as expected)",
+      "exit_status": 0,
+      "runtime_seconds": 5.3
+    },
+    "independent": {
+      "items": 46,
+      "result": "holds",
+      "exit_status": 0,
+      "runtime_seconds": 3.9
+    },
+    "tests": {
+      "check_py_tests": 19,
+      "normal": "OK",
+      "optimized": "OK"
+    },
+    "coverage": "logs/coverage.txt (check.py 99% statements, branch coverage on)",
+    "negative_controls": {
+      "drop-Tm-Um-equation": {
+        "exit_status_normal_and_O": {
+          "check_py": [
+            1,
+            1
+          ],
+          "independent": [
+            1,
+            1
+          ]
+        },
+        "items_failing_check_py": [
+          "E04"
+        ],
+        "logs": {
+          "check_py": "logs/controls/check-drop-Tm-Um-equation.txt",
+          "independent": "logs/controls/independent_check-drop-Tm-Um-equation.txt"
+        }
+      },
+      "row-threshold-72K": {
+        "exit_status_normal_and_O": {
+          "check_py": [
+            1,
+            1
+          ],
+          "independent": [
+            1,
+            1
+          ]
+        },
+        "items_failing_check_py": [
+          "G03",
+          "S07",
+          "K02",
+          "X01 verdict holds instead of corrected"
+        ],
+        "logs": {
+          "check_py": "logs/controls/check-row-threshold-72K.txt",
+          "independent": "logs/controls/independent_check-row-threshold-72K.txt"
+        }
+      },
+      "K-without-c-plus-one": {
+        "exit_status_normal_and_O": {
+          "check_py": [
+            1,
+            1
+          ],
+          "independent": [
+            1,
+            1
+          ]
+        },
+        "items_failing_check_py": [
+          "G02",
+          "L01",
+          "K02"
+        ],
+        "logs": {
+          "check_py": "logs/controls/check-K-without-c-plus-one.txt",
+          "independent": "logs/controls/independent_check-K-without-c-plus-one.txt"
+        }
+      },
+      "mu-scale-ten": {
+        "exit_status_normal_and_O": {
+          "check_py": [
+            1,
+            1
+          ],
+          "independent": [
+            1,
+            1
+          ]
+        },
+        "items_failing_check_py": [
+          "E06",
+          "E07",
+          "N01",
+          "N02"
+        ],
+        "logs": {
+          "check_py": "logs/controls/check-mu-scale-ten.txt",
+          "independent": "logs/controls/independent_check-mu-scale-ten.txt"
+        }
+      },
+      "R-factor-one": {
+        "exit_status_normal_and_O": {
+          "check_py": [
+            1,
+            1
+          ],
+          "independent": [
+            1,
+            1
+          ]
+        },
+        "items_failing_check_py": [
+          "S04",
+          "K02"
+        ],
+        "logs": {
+          "check_py": "logs/controls/check-R-factor-one.txt",
+          "independent": "logs/controls/independent_check-R-factor-one.txt"
+        }
+      }
+    }
+  },
+  "ai_review": {
+    "tool": "OpenAI Codex CLI 0.172.0, codex exec -s read-only",
+    "prompt": "logs/codex-review-prompt.md",
+    "transcript": "logs/codex-review-raw.txt",
+    "record": "REVIEW.md"
+  }
+}

@@ -1,0 +1,459 @@
+{
+ "schema": "family118-ledger-v1",
+ "source_commit": "fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb",
+ "paper_dir": "preprints/Additive-hardness-and-unbounded-configuration-gaps-in-bin-packing-September-24-2026/build/source",
+ "source_sha256": {
+  "introduction.tex": "ea6b033b62d79335d053e25e7bbcb1d2eb9edbac15e6dab29d850f7b20d343df",
+  "instance.tex": "bfbc5a9eaa0fae35fa0c87f06b8d0248250550e003390a6cce2c5c4a01e94f64",
+  "trees.tex": "cf6e77bfba658b386de5178b54e093dee3b04ad78c976ed1e5aa558c5297d163",
+  "soundness.tex": "bbbfe49b642fb5c9d1c5015429cc48fc97e34b8f692365bde96582d1e0ffa5fc",
+  "consequences.tex": "5a14163ac00709a5ab7dbf2489a89ba69170655bc4edde9179a0ad4897964b33",
+  "completeness.tex": "e988a8605188f031c65ce4b3b8b5e409aa4c856403d403817db6471449b66d92",
+  "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+ },
+ "conventions": "P0 = 100^11, K = 25(c+1)(1+5P0), Q_v = 3^v, gamma = 1/(1000 P0), mu = gamma/(1000 Q_n), nu = mu/1000; thirteen subclasses in roles X, A, U, D, F; ten count equations in the printed order. Toy grid as in independent/TASK.md.",
+ "second_implementation": "independently re-derived by independent/independent_check.py (see independent/NOTES.md)",
+ "counts": {
+  "checked": 46,
+  "holds": 45,
+  "corrected": 1,
+  "fails": 0,
+  "not_checked": 9
+ },
+ "checked": [
+  {
+   "id": "G01",
+   "location": "instance.tex:34,309-311",
+   "statement": "P_0=100^{11}; each coefficient has absolute value at most 4, so |p(i)| <= 4 sum_{j=0}^9 100^j < P_0",
+   "verified_form": "4*sum_{j<10}100^j = 4040404040404040404 < 100^11, and max over the 13 subclasses of |p(s)| is at most that bound",
+   "method": "exact integers",
+   "result": "holds"
+  },
+  {
+   "id": "G02",
+   "location": "instance.tex:34; row 118 claim_checked",
+   "statement": "K=25(c+1)(1+5P_0); the row quotes K=25(1+5P_0) ~ 1.25e24 at c=0",
+   "verified_form": "K(0)=1250000000000000000000025, in [1.25e24, 1.26e24); K(c)-25(c+1)(1+5P_0) = 0 symbolically",
+   "method": "exact integers; sympy polynomial identity over QQ, reduced to 0 (check.py)",
+   "result": "holds"
+  },
+  {
+   "id": "G03",
+   "location": "instance.tex:35; consequences.tex:10,78",
+   "statement": "d >= max{72K, 120K/rho}",
+   "verified_form": "max{72, 120/rho} = 960 at rho=1/8 and 11520 at rho=1/96; 120/rho >= 72 exactly on 0 < rho <= 5/3",
+   "method": "Fraction arithmetic; sympy solve_univariate_inequality for the crossover",
+   "result": "holds"
+  },
+  {
+   "id": "G04",
+   "location": "instance.tex:108-111",
+   "statement": "the last child ends at most (4D_*+1)lambda_ell past the parent's left endpoint; this is < lambda_{ell-1} since 4D_*+1 < 100(D_*+1), and < g/25 < 1/10 at ell=1",
+   "verified_form": "100(D+1)-(4D+1) > 0 and 1/25 - (4D+1)/(100(D+1)) > 0 for D >= 1; 1/10 - 1/(25*16Y) > 0 for Y = (R+1)^m >= 2",
+   "method": "shift x = lo + y and nonnegative-coefficient certificate of the expanded numerator, denominator sign certified the same way (check.py)",
+   "result": "holds"
+  },
+  {
+   "id": "G05",
+   "location": "instance.tex:118-125",
+   "statement": "successive H values differ by (R+1)^{e-1} within an edge and across (e,R)->(e+1,1); theta_{e+1}-theta_e = R(R+1)^{e-1} = H_{e,R}+1",
+   "verified_form": "with X=(R+1)^{e-1}: H(j+1)-H(j) = X, H_{e+1,1}-H_{e,R} = X = theta_e+1, theta_{e+1}-theta_e = RX = H_{e,R}+1",
+   "method": "sympy polynomial identity over QQ, reduced to 0 (check.py)",
+   "result": "holds"
+  },
+  {
+   "id": "G06",
+   "location": "instance.tex:99-103",
+   "statement": "eq. (coordinate-order): H_{r'}-H_r >= theta_e+1 (r'>r), theta_f-theta_e >= H_{e,R}+1 (f>e)",
+   "verified_form": "both bounds over all ordered pairs of positions and edges, equality of the second at f=e+1",
+   "method": "exhaustive integers, 1 <= R <= 5, 1 <= m <= 4",
+   "result": "holds"
+  },
+  {
+   "id": "G07",
+   "location": "instance.tex:89,126",
+   "statement": "0 <= H_r <= R(R+1)^{m-1}-1 < (R+1)^m, so b_r in [1/2, 9/16)",
+   "verified_form": "(R+1)Y - 1 - (RY-1) > 0 for R, Y >= 1 (Y=(R+1)^{m-1}); 0 <= H_{e,j} = jX-1 <= RXZ-1 with j = R-a, Z = (R+1)^{m-e} >= 1; b_r in [1/2,9/16) at every toy position",
+   "method": "shift x = lo + y and nonnegative-coefficient certificate of the expanded numerator, denominator sign certified the same way (check.py); exact Fraction enumeration over the 81-point toy grid (Ds, L, R, m) in {1,2,3}^4: complete Ds-ary trees of depth L on both sides, all m edges incident (check.py)",
+   "result": "holds"
+  },
+  {
+   "id": "G08",
+   "location": "instance.tex:93-94,130-141",
+   "statement": "Delta <= lambda_ell/10, lambda_1+2Delta <= (6/5)lambda_1 <= 3g/500 < g, Delta < g <= 1/16, lambda_ell+Delta <= (11/10)lambda_ell < 3lambda_ell, lambda_1+Delta < g-Delta",
+   "verified_form": "the (6/5) and 3g/500 steps symbolically in g, D_*; all listed inequalities exactly at every toy",
+   "method": "sympy polynomial identity over QQ, reduced to 0 (check.py); exact Fraction enumeration over the 81-point toy grid (Ds, L, R, m) in {1,2,3}^4: complete Ds-ary trees of depth L on both sides, all m edges incident (check.py)",
+   "result": "holds"
+  },
+  {
+   "id": "G09",
+   "location": "instance.tex:83-104",
+   "statement": "lem:geometry parts 1-3: child cells inside parents, nonroot cells in the first tenth of the root, depth-ell gaps >= 3lambda_ell, job gaps >= g-Delta, test intervals pairwise disjoint, intervals of length <= lambda_ell+Delta (lambda_1+Delta) meet at most one depth-ell (job) cell",
+   "verified_form": "all containments; sibling gaps exactly 3 lambda_ell and the last child ending exactly (4D_*+1) lambda_ell past its parent's left endpoint; adjacent gaps (sorted cells, both trees); disjointness of the half-open tests, at every toy; the 'meets at most one' claims as strict gap > length",
+   "method": "exact Fraction enumeration over the 81-point toy grid (Ds, L, R, m) in {1,2,3}^4: complete Ds-ary trees of depth L on both sides, all m edges incident (check.py)",
+   "result": "holds"
+  },
+  {
+   "id": "C01",
+   "location": "instance.tex:196-263",
+   "statement": "t_v >= P+2d; J_v = dR deg(v); t_v+J_v-P >= 2d+J_v zero-length local items; the length-one stocks dk and d(n-k) fit for every 0 <= k <= n",
+   "verified_form": "for K4, P3, K3 plus an isolated vertex and K_{1,4}, with symbolic d, R, |V(T+)|, |V(T-)|, P (d, R, P >= 1, tree sizes >= 2); J_v = dR deg(v) is transcribed from the definition, not derived",
+   "method": "shift x = lo + y and nonnegative-coefficient certificate of the expanded numerator, denominator sign certified the same way (check.py)",
+   "result": "holds"
+  },
+  {
+   "id": "C02",
+   "location": "instance.tex:264-271",
+   "statement": "each role has exactly B = sum_v (t_v+2J_v) items; sum_v J_v = 2dmR; the labelled roles have t_v+2J_v items at every label",
+   "verified_form": "the 13 subclass counts built from the inventory paragraphs, summed by role, minus B, are 0 symbolically for the four graphs",
+   "method": "sympy polynomial identity over QQ, reduced to 0 (check.py)",
+   "result": "holds"
+  },
+  {
+   "id": "C03",
+   "location": "instance.tex:391",
+   "statement": "B = nt + 4dmR",
+   "verified_form": "B - (n(d(|V(T+)|+|V(T-)|)+P) + 4dmR) = 0 for the four graphs",
+   "method": "sympy polynomial identity over QQ, reduced to 0 (check.py)",
+   "result": "holds"
+  },
+  {
+   "id": "E01",
+   "location": "instance.tex:303-311",
+   "statement": "every coefficient delta_j(i) has absolute value at most 4",
+   "verified_form": "max |delta_j(s)| over 13 subclasses and 10 equations is 4",
+   "method": "exact integers",
+   "result": "holds"
+  },
+  {
+   "id": "E02",
+   "location": "instance.tex:341-342",
+   "statement": "on a five-item tuple each role total lies in [-5,20] and each subclass-equation total in [-5,5]",
+   "verified_form": "attained extremes over all 6188 five-multisets: role -5..20, others -5..5",
+   "method": "exhaustive enumeration",
+   "result": "holds"
+  },
+  {
+   "id": "E03",
+   "location": "instance.tex:342-347",
+   "statement": "radix argument: a zero radix-100 combination forces all ten totals to vanish",
+   "verified_form": "for each of the 6188 five-multisets, total p = 0 iff all ten totals are 0",
+   "method": "exhaustive enumeration",
+   "result": "holds"
+  },
+  {
+   "id": "E04",
+   "location": "instance.tex:332-333,349-356",
+   "statement": "zero total primary score on a five-item tuple is equivalent to following Table 1",
+   "verified_form": "the zero-score five-multisets are exactly the four table patterns (4 of 6188)",
+   "method": "exhaustive enumeration",
+   "result": "holds"
+  },
+  {
+   "id": "E05",
+   "location": "instance.tex:355-356",
+   "statement": "each of the four patterns satisfies every equation",
+   "verified_form": "each table row has one subclass per role and all ten totals 0",
+   "method": "exact integers",
+   "result": "holds"
+  },
+  {
+   "id": "E06",
+   "location": "instance.tex:358-364",
+   "statement": "|a_i - 1/5| <= 1/1000 + 2/(10^6 P_0) + 6/(10^9 P_0 Q_n) < 1/30, so 1/6 < a_i < 7/30",
+   "verified_form": "gamma P_0 + 2Q_n mu + 6 nu equals the printed sum exactly; 1/30 minus it is > 0 for Q_n >= 3",
+   "method": "sympy polynomial identity over QQ, reduced to 0 (check.py); shift x = lo + y and nonnegative-coefficient certificate of the expanded numerator, denominator sign certified the same way (check.py)",
+   "result": "holds"
+  },
+  {
+   "id": "E07",
+   "location": "instance.tex:365-371",
+   "statement": "(10Q_n mu + 30 nu)/gamma = 1/100 + 3/(100000 Q_n) < 1 and 30nu/mu = 3/100 < 1",
+   "verified_form": "both ratios reduced exactly; 1 - ratio > 0 for Q_n >= 3",
+   "method": "sympy polynomial identity over QQ, reduced to 0 (check.py); shift x = lo + y and nonnegative-coefficient certificate of the expanded numerator, denominator sign certified the same way (check.py)",
+   "result": "holds"
+  },
+  {
+   "id": "E08",
+   "location": "instance.tex:337,378-384",
+   "statement": "the complete inventory has sum_i p(i) = sum_i q(i) = 0",
+   "verified_form": "sum_s N_s p(s) and sum_v 3^v (N_X,v + N_D,v - 2N_A,v) are 0 symbolically for the four graphs",
+   "method": "sympy polynomial identity over QQ, reduced to 0 (check.py)",
+   "result": "holds"
+  },
+  {
+   "id": "E09",
+   "location": "instance.tex:434-443",
+   "statement": "Q_{v_X}+Q_{v_D}-2Q_{v_A} <= 0 forces v_X <= v_A and v_D <= v_A, with equality iff all three labels agree",
+   "verified_form": "all label triples for 1 <= n <= 7",
+   "method": "exhaustive integers",
+   "result": "holds"
+  },
+  {
+   "id": "N01",
+   "location": "instance.tex:393-402",
+   "statement": "D_geom = 160(R+1)^m[100(D_*+1)]^L and D_size = 10^9 P_0 3^n D_geom are common denominators",
+   "verified_form": "g D_geom = 10W^L, lambda_ell D_geom = 10W^{L-ell}, Delta D_geom = 1 (W=100(D_*+1)); gamma, mu, nu times D_size/D_geom are 10^6 3^n, 1000, 1",
+   "method": "sympy polynomial identity over QQ, reduced to 0 (check.py)",
+   "result": "holds"
+  },
+  {
+   "id": "N02",
+   "location": "instance.tex:399-402",
+   "statement": "D_geom accommodates every coordinate and D_size every size",
+   "verified_form": "every occurring coordinate times D_geom is an integer at every toy; (1/5 + gamma p + mu q) D_size is an integer for every subclass and q in {0, 3^v, -2*3^v}, n = 1..5, and nu D_size = D_geom",
+   "method": "exact Fraction enumeration over the 81-point toy grid (Ds, L, R, m) in {1,2,3}^4: complete Ds-ary trees of depth L on both sides, all m edges incident (check.py)",
+   "result": "holds"
+  },
+  {
+   "id": "L01",
+   "location": "instance.tex:420-431",
+   "statement": "25c + 5(25cP_0) = 25c(1+5P_0) < K",
+   "verified_form": "the identity, and K - 25c(1+5P_0) = 25(1+5P_0) > 0 for all c >= 0",
+   "method": "sympy polynomial identity over QQ, reduced to 0 (check.py); shift x = lo + y and nonnegative-coefficient certificate of the expanded numerator, denominator sign certified the same way (check.py)",
+   "result": "holds"
+  },
+  {
+   "id": "L02",
+   "location": "instance.tex:445-457",
+   "statement": "eq. (label-prefix-conservation): E_r(S) = O_A(S) - O_r(S) <= O_A(S)",
+   "verified_form": "model with labels {1,2,3}, two A and two role-r items per label: every set of disjoint table pairs with v_r <= v_A (1657 sets) and every prefix S",
+   "method": "exhaustive enumeration",
+   "result": "holds"
+  },
+  {
+   "id": "F01",
+   "location": "instance.tex:480-490,511-513",
+   "statement": "in kind M the five coordinates sum to h - z, and h <= b",
+   "verified_form": "row + anchor + U + D + flag coordinates minus (h - z) is 0 for short and long rows; b - h >= 0 for nonnegative lengths",
+   "method": "sympy polynomial identity over QQ, reduced to 0 (check.py); shift x = lo + y and nonnegative-coefficient certificate of the expanded numerator, denominator sign certified the same way (check.py)",
+   "result": "holds"
+  },
+  {
+   "id": "F02",
+   "location": "instance.tex:488-490",
+   "statement": "#{h<=a} = #{b<=a} + #{h<=a<b} for h <= b",
+   "verified_form": "pointwise identity of the indicator events on a grid of halves and quarters, tied endpoints included",
+   "method": "exhaustive Fractions",
+   "result": "holds"
+  },
+  {
+   "id": "F03",
+   "location": "instance.tex:495-499,517-519",
+   "statement": "in kind G the coordinates sum to the left side of eq. (key-feasibility)",
+   "verified_form": "row + key + Waux + DG + FG coordinates minus the printed left side is 0 in all four short/nonpermit cases",
+   "method": "sympy polynomial identity over QQ, reduced to 0 (check.py)",
+   "result": "holds"
+  },
+  {
+   "id": "F04",
+   "location": "instance.tex:500-504,519-534",
+   "statement": "feasibility implies r' <= r and f <= e (each violation leaves at least g - Delta > 0); at the exact position and edge, short rows admit permits or nonpermits, long rows only permits",
+   "verified_form": "every key position, row position, edge and indicator pair at every toy (18144 cases)",
+   "method": "exact Fraction enumeration over the 81-point toy grid (Ds, L, R, m) in {1,2,3}^4: complete Ds-ary trees of depth L on both sides, all m edges incident (check.py)",
+   "result": "holds"
+  },
+  {
+   "id": "T01",
+   "location": "trees.tex:61-64,100-104",
+   "statement": "p_{h_{a-1}+i} = 2^{i-1} = M_i/2 and the spine budget sum_{j<=i} 2^{j-1} = 2^i - 1 = M_i - 1",
+   "verified_form": "sympy summation, and integers for 1 <= i <= 63",
+   "method": "sympy polynomial identity over QQ, reduced to 0 (check.py)",
+   "result": "holds"
+  },
+  {
+   "id": "T02",
+   "location": "trees.tex:74-76,110-116",
+   "statement": "for i < N, each spine endpoint gets 1 + sum_{j=i+1}^N 2^{j-1} continuation chains, one more than the remaining budget",
+   "verified_form": "the count equals 2^N - 2^i + 1 and exceeds the budget for 1 <= i < N <= 39",
+   "method": "exact integers",
+   "result": "holds"
+  },
+  {
+   "id": "T03",
+   "location": "trees.tex:56-89,124-130",
+   "statement": "the phase construction: all leaves at depth L = h_{2d-1}; each depth gets one quota; exactly p_ell red and p_ell blue vertices at depth ell",
+   "verified_form": "the auxiliary tree built explicitly for d=1 (3 vertices, L=1) and d=2 (1629083 vertices, L=13)",
+   "method": "explicit construction, exact counts",
+   "result": "holds"
+  },
+  {
+   "id": "T04",
+   "location": "trees.tex:132-156",
+   "statement": "every complete path has exactly 2d-1 coloured vertices; P^+ and P^- are nonempty; pruning creates no new leaf above depth L; the retained red (blue) marks respect p_ell and hit every retained path at least d times",
+   "verified_form": "on the explicit trees for d=1, 2",
+   "method": "explicit construction, exact counts",
+   "result": "holds"
+  },
+  {
+   "id": "T05",
+   "location": "trees.tex:37-45",
+   "statement": "lem:competing-trees part 2 (combined quota) and part 1 (separate markings)",
+   "verified_form": "d=1 only: every pair of markings within the combined quota p_1 = 1 misses one tree; separate markings exist",
+   "method": "exhaustive enumeration",
+   "result": "holds"
+  },
+  {
+   "id": "S01",
+   "location": "soundness.tex:59-90",
+   "statement": "C_v(a) >= B_v(a)+d-3K and A_v(a) <= B_v(a)+3K give I_v(a) >= d-6K; 2dN' - (dN'-3K) = dN'+3K",
+   "verified_form": "both linear identities",
+   "method": "sympy polynomial identity over QQ, reduced to 0 (check.py)",
+   "result": "holds"
+  },
+  {
+   "id": "S02",
+   "location": "soundness.tex:217-240",
+   "statement": "B+d-3K <= B+3K-xi+x+u is equivalent to u - xi >= d - x - 6K; L >= d-3K-xi-(d-u) = u-xi-3K >= d-x-9K",
+   "verified_form": "the rearrangement and the chain as linear identities",
+   "method": "sympy polynomial identity over QQ, reduced to 0 (check.py)",
+   "result": "holds"
+  },
+  {
+   "id": "S03",
+   "location": "soundness.tex:287-290",
+   "statement": "by d >= 72K, d - d/8 - 9K >= 3d/4",
+   "verified_form": "d - d/8 - 9K - 3d/4 = (d - 72K)/8, so the step holds exactly when d >= 72K",
+   "method": "sympy polynomial identity over QQ, reduced to 0 (check.py)",
+   "result": "holds"
+  },
+  {
+   "id": "S04",
+   "location": "soundness.tex:296-301",
+   "statement": "2(R-P)(3d/4) - (dR+3nK) = (d/2)(R-3P) - 3nK = (97d/2)P + (50d-3)nK + 50d > 0",
+   "verified_form": "both printed forms with R = 100(P+nK+1); positivity for d >= 1 and P, n, K >= 0",
+   "method": "sympy polynomial identity over QQ, reduced to 0 (check.py); shift x = lo + y and nonnegative-coefficient certificate of the expanded numerator, denominator sign certified the same way (check.py)",
+   "result": "holds"
+  },
+  {
+   "id": "S05",
+   "location": "soundness.tex:319",
+   "statement": "d >= 72K gives d - 6K > d/8",
+   "verified_form": "with d = 72K + y: 7d/8 - 6K = 57K + 7y/8 > 0 for K >= 1, y >= 0",
+   "method": "shift x = lo + y and nonnegative-coefficient certificate of the expanded numerator, denominator sign certified the same way (check.py)",
+   "result": "holds"
+  },
+  {
+   "id": "S06",
+   "location": "soundness.tex:333-348",
+   "statement": "|C \\ V_+| <= 6Kn/(d/8) = 48Kn/d; dk/(d-6K) - k = 6Kk/(d-6K) <= 12Kn/d using k <= n and d >= 12K",
+   "verified_form": "dn - n(d-6K) = 6Kn (eq. sound-residual-plus), the two identities, and 12Kn/d - 6Kk/(d-6K) >= 0 with n = k + s, d = 12K + y",
+   "method": "sympy polynomial identity over QQ, reduced to 0 (check.py); shift x = lo + y and nonnegative-coefficient certificate of the expanded numerator, denominator sign certified the same way (check.py)",
+   "result": "holds"
+  },
+  {
+   "id": "S07",
+   "location": "soundness.tex:308-310,349",
+   "statement": "12Kn/d + 48Kn/d = 60Kn/d <= rho n by d >= 120K/rho",
+   "verified_form": "the sum, and 60K/d <= rho at the printed minimum d for rho = 1/8 and 1/96; the chain itself needs only d >= max{72K, 60K/rho} (480K at rho = 1/8), so the printed 120K/rho has a factor-2 margin",
+   "method": "Fraction arithmetic; sympy polynomial identity over QQ, reduced to 0 (check.py)",
+   "result": "holds"
+  },
+  {
+   "id": "K01",
+   "location": "consequences.tex:10-16",
+   "statement": "the minimum vertex cover of K4 has size three, whereas k + rho n = 2 + 4/8 = 5/2 < 3",
+   "verified_form": "tau(K4) = 3 by exhausting all 16 vertex subsets; 2 + 4/8 = 5/2 < 3",
+   "method": "exhaustive enumeration",
+   "result": "holds"
+  },
+  {
+   "id": "K02",
+   "location": "consequences.tex:10-13; instance.tex:35,44",
+   "statement": "R = 100(P+4K+1) for K4; at c = 0, rho = 1/8 the smallest admissible d",
+   "verified_form": "R(n=4) - 100(P+4K+1) = 0; d_min = 960 K(0) = 1200000000000000000000024000, a natural number",
+   "method": "sympy polynomial identity over QQ, reduced to 0 (check.py); exact integers",
+   "result": "holds"
+  },
+  {
+   "id": "K03",
+   "location": "consequences.tex:36-38,48-49,70-72,78",
+   "statement": "eta = 1/16 from 7/8 + 1/16; rho = 1/96 < eta/3; (2+eta)M = k + (eta/3)n with n = 3M, k = 2M",
+   "verified_form": "the three exact identities and the inequality",
+   "method": "Fraction arithmetic; sympy polynomial identity over QQ, reduced to 0 (check.py)",
+   "result": "holds"
+  },
+  {
+   "id": "K04",
+   "location": "consequences.tex:41-67",
+   "statement": "the slot graph satisfies alpha(G) = MAXSAT(F) and tau(G) = 3M - MAXSAT(F)",
+   "verified_form": "all 4160 formulas with M in {1,2} clauses of three ordered slots from {x1,-x1,x2,-x2}: alpha, tau and MAXSAT each by its own brute-force search",
+   "method": "exhaustive enumeration",
+   "result": "holds"
+  },
+  {
+   "id": "X01",
+   "location": "row 118 claim_checked (destination rows.tsv); instance.tex:33-37; consequences.tex:10",
+   "statement": "the row quotes d >= 72K (instance.tex:33-37)",
+   "verified_form": "clarification of the row text: the row quotes one of the two prescribed lower bounds. The printed condition is d >= max{72K, 120K/rho}; for the K4 instance rho = 1/8, so the prescribed minimum is d >= 960K. The row's 72K is implied by it but is not the binding bound. The check compares the paper's bound with the row's value 72 as pinned at destination e1686e6",
+   "method": "Fraction arithmetic (check.py)",
+   "result": "corrected",
+   "scope": "destination row text, not the paper; the paper states the full condition"
+  }
+ ],
+ "not_checked": [
+  {
+   "id": "NC01",
+   "location": "instance.tex:3-18; completeness.tex",
+   "statement": "Proposition completeness (a cover of size k gives a packing into B bins) and Proposition fractional (configuration-LP value exactly B, both formulations)",
+   "reason": "outside the parameter chain; written proof. The kernel-checked Lean statement main_results gives the final gap conclusion; this packet does not check the Lean's fidelity to these intermediate lemmas",
+   "result": "not-checked"
+  },
+  {
+   "id": "NC02",
+   "location": "trees.tex:91-122",
+   "statement": "the obstruction: no quota-respecting marking of the auxiliary tree hits every complete path, for general d",
+   "reason": "written adversary argument; only its counting inputs (T01, T02) and the d = 1 case (T05) are computed; an exhaustive check at d = 2 is out of reach",
+   "result": "not-checked"
+  },
+  {
+   "id": "NC03",
+   "location": "soundness.tex:50-92,95-147",
+   "statement": "the combinatorial reasoning of lem:coverage and lem:side-choice (which tuples cover which points, the marking projection)",
+   "reason": "written proof; only the arithmetic (S01) is computed",
+   "result": "not-checked"
+  },
+  {
+   "id": "NC04",
+   "location": "soundness.tex:149-242",
+   "statement": "the counting argument of lem:job-matches (exclusion of positions, the row-order accounting)",
+   "reason": "written proof; only the arithmetic (S02) is computed",
+   "result": "not-checked"
+  },
+  {
+   "id": "NC05",
+   "location": "soundness.tex:246-283",
+   "statement": "the Waux capacity count of lem:edge-cover, eq. (sound-edge-capacity)",
+   "reason": "written counting argument; the final contradiction arithmetic is S03, S04",
+   "result": "not-checked"
+  },
+  {
+   "id": "NC06",
+   "location": "instance.tex:387-409",
+   "statement": "polynomial running time and bit-length bounds O(n + m log(n+2))",
+   "reason": "complexity claim, not an exact identity",
+   "result": "not-checked"
+  },
+  {
+   "id": "NC07",
+   "location": "instance.tex:411-466",
+   "statement": "the 3K union bound per label and the global 3nK loss (prose combination of L01, L02, E09)",
+   "reason": "prose; the ingredients are checked",
+   "result": "not-checked"
+  },
+  {
+   "id": "NC08",
+   "location": "consequences.tex:31-39",
+   "statement": "Hastad's Theorem 6.5 (PCP consequence) and NP-hardness",
+   "reason": "external theorem, outside scope",
+   "result": "not-checked"
+  },
+  {
+   "id": "NC09",
+   "location": "lem:geometry for arbitrary trees",
+   "statement": "geometry for trees other than the toy grid and the d = 1, 2 trees",
+   "reason": "the symbolic steps (G04, G05, G07, G08) cover all parameters; the toy grid is a finite sanity check",
+   "result": "not-checked"
+  }
+ ]
+}

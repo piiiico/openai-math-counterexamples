@@ -1,0 +1,70 @@
+# S04 failure: second form
+# K02 failure: R = 100(P+4K+1)
+family118 canonical summary v1
+source_commit fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb
+G01 holds
+G02 holds
+G03 holds
+G04 holds
+G05 holds
+G06 holds
+G07 holds
+G08 holds
+G09 holds
+C01 holds
+C02 holds
+C03 holds
+E01 holds
+E02 holds
+E03 holds
+E04 holds
+E05 holds
+E06 holds
+E07 holds
+E08 holds
+E09 holds
+N01 holds
+N02 holds
+L01 holds
+L02 holds
+F01 holds
+F02 holds
+F03 holds
+F04 holds
+T01 holds
+T02 holds
+T03 holds
+T04 holds
+T05 holds
+S01 holds
+S02 holds
+S03 holds
+S04 fails
+S05 holds
+S06 holds
+S07 holds
+K01 holds
+K02 fails
+K03 holds
+K04 holds
+X01 corrected
+value K4 tau=3 k+rho*n=5/2
+value K_c0 1250000000000000000000025
+value aux_trees d=1:L=1,V=3,leaves=2,Dmax=2 d=2:L=13,V=1629083,leaves=699050,Dmax=1024
+value chain_minimum_over_K rho=1/8:480 rho=1/96:5760
+value clause_graphs 4160
+value conservation_matchings 1657
+value d_min_over_K rho=1/8:960 rho=1/96:11520
+value five_multisets 6188
+value key_cases 18144
+value max_abs_coefficient 4
+value primary_abs_bound 4040404040404040404
+value row_threshold row=72K paper_binding=960K
+value scale_ratios 3/100
+value total_ranges role -5 20 sub -5 5
+value toy_cells 81 1638
+value zero_score_multisets 4
+end
+summary_sha256 = dc3cff212169c1d01f6fa5f24cbaf371e0d155e8eb52a623bf616477710c0278
+# negative control: R-factor-one
+RESULT: fails
