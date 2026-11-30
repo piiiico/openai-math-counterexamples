@@ -1,0 +1,57 @@
+family050 canonical summary v1
+source_commit fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb
+M01 holds
+M02 holds
+M03 holds
+M04 holds
+M05 holds
+M06 holds
+M07 holds
+M08 holds
+M09 holds
+M10 holds
+G01 holds
+G02 holds
+G03 holds
+B01 holds
+B02 holds
+B03 holds
+L01 holds
+L02 holds
+L03 holds
+L04 holds
+L05 holds
+L06 holds
+A01 holds
+A02 holds
+A03 holds
+A04 holds
+A05 holds
+A06 holds
+A07 fails
+A08 holds
+A09 holds
+F01 holds
+F02 holds
+F03 holds
+F04 holds
+F05 holds
+O01 holds
+O02 holds
+O03 holds
+O04 holds
+X01 holds
+X02 holds
+X03 fails
+value orders_A_B_AinvB 6,6,8
+value projective_orders_A_B 3,3
+value node_count 6
+value node_lambda_orders 6,6,6,6,8,8
+value min_common_b 24
+value range_thresholds_m1_to_12 4,8,10,14,16,20,22,26,28,32,34,38
+value sym_r_det_exponents_r1_to_8 1,3,6,10,15,21,28,36
+value mass_over_pi 48
+end
+summary_sha256 = 92b8f18ec884e960a0b3f69a26845b0c2e1d98084f80f276f18addcf81837b0b
+failed items: A07,X03
+RESULT: fails
