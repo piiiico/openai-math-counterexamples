@@ -1,0 +1,68 @@
+# P04 dx/dtheta at r = 1/2, theta = pi: 4/9
+family072 canonical summary v1
+source_commit fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb
+M01 holds
+M02 holds
+M03 holds
+G01 holds
+G02 holds
+D01 holds
+D02 holds
+P01 holds
+P02 holds
+P03 holds
+P04 holds
+P05 holds
+L01 holds
+L02 holds
+L03 holds
+K01 holds
+K02 holds
+K03 holds
+K04 fails
+K05 fails
+E01 holds
+E02 holds
+E03 holds
+E04 holds
+E05 holds
+E06 holds
+E07 holds
+J01 holds
+J02 holds
+J03 fails
+J04 fails
+C01 holds
+C02 holds
+C03 holds
+C04 holds
+H01 holds
+H02 holds
+A01 holds
+A02 holds
+T01 holds
+T02 holds
+T03 holds
+T04 holds
+B01 holds
+B02 holds
+B03 holds
+F01 holds
+value strip_C 64
+value omitted_radius 1/4
+value dyadic_n3 -7/8 -5/8 -3/8 -1/8 1/8 3/8 5/8 7/8
+value dxdtheta_r_half_theta_pi 4/9
+value Ea_coeffs 0 1
+value Eq2_coeffs 0 1 1
+value kkEJ -2/9 13/9 16/9
+value involution_jacobian_exponent -3
+value hess_det_factor -1
+value base_box_log2_coeff 2
+value kG_i 0 -1
+value barrier_center_radius2 -1/4 1/4
+value kraetzer_m1 1/4
+end
+summary_sha256 = b7162c70186f0e5a74f506e491c5701058ce96eaf73b71bfbe08be1bbce79e6c
+# negative control: moment-sign
+# failing items: K04 K05 J03 J04
+RESULT: fails
