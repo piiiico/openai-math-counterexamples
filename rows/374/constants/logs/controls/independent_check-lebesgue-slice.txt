@@ -1,0 +1,81 @@
+FAIL S02: slice central probability != a+bt
+SKIP S03: prerequisite value 'mu' missing
+SKIP S04: prerequisite value 'mu' missing
+FAIL S05: conditional symmetric difference != b|t|
+FAIL S07: map distance^2 != b/2 + a b^2
+SKIP S08: prerequisite value 'map_sq' missing
+SKIP S09: prerequisite value 'exp_map' missing
+SKIP S10: prerequisite value 'ratio_exp' missing
+SKIP S11: prerequisite value 'map_sq' missing
+SKIP S12: prerequisite value 'r6' missing
+SKIP P01: prerequisite value 'mu' missing
+FAIL P02: intermediate masses depend on s
+FAIL P03: t >= 0 slice formula fails
+SKIP P04: prerequisite value 'pot_slices' missing
+FAIL E01: g != 1/2
+SKIP E02: prerequisite value 'E01' missing
+SKIP G07: prerequisite value 'map_sq' missing
+FAIL C02: map exponent th/2 != sharp exponent 1/3
+family374 canonical summary v1
+source_commit fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb
+S01 holds
+S02 fails
+S03 skipped
+S04 skipped
+S05 fails
+S06 holds
+S07 fails
+S08 skipped
+S09 skipped
+S10 skipped
+S11 skipped
+S12 skipped
+P01 skipped
+P02 fails
+P03 fails
+P04 skipped
+P05 holds
+P06 holds
+P07 holds
+P08 holds
+P09 holds
+P10 holds
+M01 holds
+M02 holds
+M03 holds
+M04 holds
+M05 holds
+M06 holds
+M07 holds
+M08 holds
+M09 holds
+M10 holds
+E01 fails
+E02 skipped
+G01 holds
+G02 holds
+G03 holds
+G04 holds
+G05 holds
+G06 holds
+G07 skipped
+C01 holds
+C02 fails
+value map_sq missing
+value w2_sq missing
+value w1 missing
+value symdiff_over_b missing
+value pot_sq missing
+value pot_over_w2sq missing
+value ratio6_at_third missing
+value moment_A_const 5
+value moment_sharp_const 5/2 1
+value C0 162
+value cube_moment_eigs missing
+value slice_consts 12 24 4
+value slice_saturation_cubed missing
+value cstar_sq_cube missing
+value h_exponent missing
+end
+summary_sha256 = cd5d063b5399b741ac3cbe15e6a7cf1104d31625fd4d7af2839dbfc764ad8dd3
+RESULT: fails

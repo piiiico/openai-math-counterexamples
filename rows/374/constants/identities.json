@@ -1,0 +1,912 @@
+{
+ "schema": "family374-ledger-v1",
+ "source_commit": "fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb",
+ "paper_dir": "preprints/Sharp-One-Third-Stability-of-Brenier-Maps-September-25-2026/build/source/sections/",
+ "row_pin": {
+  "file": "introduction.tex",
+  "sha256": "73d98e5f63dc7d89b91ccb5f47737458a84a463288651ca83ae02f930c9c8b60"
+ },
+ "conventions": "K = Y = [-1,1]^d with rho uniform, so x1 and x2 are independent uniform on [-1,1]; 0 < a < 1/2, b = a/2; u_a = max{-x1, x1, a}, u~_a = max{-x1, x1, a + b x2}; R = L = sqrt(d) and P_K/|K| = d/2 on the cube; C_0 = 162. Items marked (added) are consistency checks not printed as such in the paper.",
+ "second_implementation": "independently re-derived by independent/independent_check.py from independent/TASK.md and the TeX (see independent/NOTES.md); both print the same canonical summary hash",
+ "checked": [
+  {
+   "id": "S01",
+   "location": "sharpness.tex:76-76",
+   "statement": "a/2 <= a+bx_2 <= 3a/2 < 1",
+   "verified_form": "with b = a/2: a + b(-1) = a/2, a + b(+1) = 3a/2, 1 - 3a/2 > 0 on [0, 1/2] (affine in a, checked at both ends), a + b x2 > 0",
+   "method": "exact affine identities and endpoint signs",
+   "result": "holds",
+   "kind": "cube computation",
+   "printed_fragments": [
+    {
+     "file": "sharpness.tex",
+     "lines": [
+      76,
+      76
+     ],
+     "text": "Since $a/2\\le a+bx_2\\le3a/2<1$"
+    }
+   ]
+  },
+  {
+   "id": "S02",
+   "location": "sharpness.tex:124-132",
+   "statement": "central slice probability a+bt, outer (1-a-bt)/2; mu_a, nu_a have masses (1-a)/2, (1-a)/2, a; three distinct atoms of positive mass",
+   "verified_form": "P(|x1| < a+bt) with x1 uniform on [-1,1]; masses as t-averages; sum 1; positivity on 31 rational a in (0,1/2) and by the closed forms; atoms -e1, e1, b e2 distinct",
+   "method": "sympy exact integration",
+   "result": "holds",
+   "kind": "cube computation",
+   "printed_fragments": [
+    {
+     "file": "sharpness.tex",
+     "lines": [
+      124,
+      132
+     ],
+     "text": "probability $a+bt$"
+    }
+   ]
+  },
+  {
+   "id": "S03",
+   "location": "sharpness.tex:134-145",
+   "statement": "W_2(mu_a, nu_a)^2 = a b^2",
+   "verified_form": "from the target laws (masses integrated as in S02): the index-matching cost sum m_i |y_i - z_i|^2 equals the projected moment int z2^2 d nu = a b^2, after checking that every atom of mu has second coordinate 0",
+   "method": "sympy exact integration and arithmetic",
+   "result": "holds",
+   "kind": "cube computation",
+   "premises": "The lower bound int |y - z|^2 d pi >= int |y2 - z2|^2 d pi for every coupling is the written argument of sharpness.tex:136-141; the script computes both sides of the resulting equality.",
+   "printed_fragments": [
+    {
+     "file": "sharpness.tex",
+     "lines": [
+      134,
+      145
+     ],
+     "text": "W_2(\\mu_a,\\nu_a)^2=ab^2"
+    }
+   ]
+  },
+  {
+   "id": "S04",
+   "location": "sharpness.tex:146-151",
+   "statement": "W_1 = ab = a^2/2",
+   "verified_form": "from the target laws: the index-matching cost sum m_i |y_i - z_i| equals the projected moment int |z2| d nu = ab = a^2/2",
+   "method": "sympy exact expansion to 0 (check.py)",
+   "result": "holds",
+   "kind": "cube computation",
+   "premises": "As S03, with |y - z| >= |y2 - z2| (sharpness.tex:146-148).",
+   "printed_fragments": [
+    {
+     "file": "sharpness.tex",
+     "lines": [
+      146,
+      151
+     ],
+     "text": "W_1(\\mu_a,\\nu_a)=ab=\\frac{a^2}{2}"
+    }
+   ]
+  },
+  {
+   "id": "S05",
+   "location": "sharpness.tex:153-158",
+   "statement": "symmetric difference has conditional probability b|t|; rho(A delta B) = b/2",
+   "verified_form": "per slice: 2 * int over (min, max) of the two half-widths of density 1/2 equals b|t|; average over t",
+   "method": "sympy exact integration",
+   "result": "holds",
+   "kind": "cube computation",
+   "printed_fragments": [
+    {
+     "file": "sharpness.tex",
+     "lines": [
+      153,
+      158
+     ],
+     "text": "=\\frac12\\int_{-1}^1b|t|\\,dt=\\frac b2"
+    }
+   ]
+  },
+  {
+   "id": "S06",
+   "location": "sharpness.tex:159-166",
+   "statement": "|T_mu - T_nu|^2 = 1_{A delta B} + b^2 1_B rho-a.e.",
+   "verified_form": "all 8 cases (in A or not) x (in B or not) x sign(x1): |T_mu - T_nu|^2 from the map values of sharpness.tex:120-122 equals the right side",
+   "method": "exact case enumeration",
+   "result": "holds",
+   "kind": "cube computation",
+   "printed_fragments": [
+    {
+     "file": "sharpness.tex",
+     "lines": [
+      159,
+      166
+     ],
+     "text": "=1_{A_a\\mathbin{\\triangle}B_a}+b^2 1_{B_a}"
+    }
+   ]
+  },
+  {
+   "id": "S07",
+   "location": "sharpness.tex:167-170",
+   "statement": "||T_mu - T_nu||^2 = b/2 + a b^2",
+   "verified_form": "direct integration of |T_mu - T_nu|^2 over the (x1, x2) square, not through the formula; equals b/2 + a b^2; value recorded as polynomial in a",
+   "method": "exact piecewise integration in sympy; the active piece of each maximum on each subinterval is read off from the breakpoint order, which is verified at 16 rational (a, t) samples per sign of t and follows from S01 (check.py)",
+   "result": "holds",
+   "kind": "cube computation",
+   "printed_fragments": [
+    {
+     "file": "sharpness.tex",
+     "lines": [
+      167,
+      170
+     ],
+     "text": "\\|T_{\\mu_a}-T_{\\nu_a}\\|_{L^2(\\rho)}^2=\\frac b2+ab^2"
+    }
+   ]
+  },
+  {
+   "id": "S08",
+   "location": "sharpness.tex:174-181",
+   "statement": "W_2 = a^{3/2}/2 and ||T_mu - T_nu|| = (sqrt a/2) sqrt(1+a^2)",
+   "verified_form": "squares: a b^2 = a^3/4 and b/2 + a b^2 = a(1+a^2)/4 at b = a/2",
+   "method": "sympy exact expansion to 0 (check.py)",
+   "result": "holds",
+   "kind": "cube computation",
+   "premises": "The printed distances are the positive square roots of the checked squares (a > 0).",
+   "printed_fragments": [
+    {
+     "file": "sharpness.tex",
+     "lines": [
+      174,
+      181
+     ],
+     "text": "=\\frac{\\sqrt a}{2}\\sqrt{1+a^2}"
+    }
+   ]
+  },
+  {
+   "id": "S09",
+   "location": "sharpness.tex:182-188",
+   "statement": "ratio = 2^{alpha-1} sqrt(1+a^2) a^{(1-3 alpha)/2}",
+   "verified_form": "log of computed ratio minus log of printed form is 0 for symbolic alpha > 0, a > 0",
+   "method": "sympy expand_log/powsimp with positive symbols",
+   "result": "holds",
+   "kind": "cube computation",
+   "premises": "The forced log and power simplifications are valid because a > 0 and every base and both ratios are positive.",
+   "printed_fragments": [
+    {
+     "file": "sharpness.tex",
+     "lines": [
+      182,
+      188
+     ],
+     "text": "=2^{\\alpha-1}\\sqrt{1+a^2}\\,a^{(1-3\\alpha)/2}"
+    }
+   ]
+  },
+  {
+   "id": "S10",
+   "location": "sharpness.tex:186-188",
+   "statement": "the ratio tends to +infinity as a -> 0 for every alpha > 1/3",
+   "verified_form": "the set where the exponent (1-3alpha)/2 < 0 is exactly (1/3, infinity); exact limits at alpha = 1/3+1/1000, 1/2, 2/3, 1, 3",
+   "method": "sympy solve_univariate_inequality and limit",
+   "result": "holds",
+   "kind": "cube computation",
+   "premises": "The check computes the exponent's sign set and exact limits at five sample exponents. The conclusion for every alpha > 1/3 is PROOF.md section 4: the prefactor tends to 2^(alpha-1) > 0 and the power of a diverges.",
+   "printed_fragments": [
+    {
+     "file": "sharpness.tex",
+     "lines": [
+      186,
+      188
+     ],
+     "text": "\\longrightarrow+\\infty\\qquad(a\\downarrow0)"
+    }
+   ]
+  },
+  {
+   "id": "S11",
+   "location": "sharpness.tex:182-190",
+   "statement": "(added) the family attains exactly the exponent 1/3",
+   "verified_form": "at alpha = 1/3, (map/W2^{1/3})^6 = (1+a^2)^3/16, increasing in a, with limit 1/16 at 0 and value 125/1024 at 1/2; at alpha = 1/4 the ratio tends to 0. So the ratio stays between two positive constants exactly at alpha = 1/3",
+   "method": "sympy exact rational function, derivative coefficients, limits",
+   "result": "holds",
+   "kind": "consistency check (added)",
+   "premises": "Family range 0 < a < 1/2: 1/16 is the infimum (not attained) and 125/1024 the supremum of the sixth power. The alpha < 1/3 statement for every alpha is PROOF.md section 4.",
+   "printed_fragments": [
+    {
+     "file": "sharpness.tex",
+     "lines": [
+      182,
+      190
+     ],
+     "text": "For every $\\alpha>1/3$, their ratio is"
+    }
+   ]
+  },
+  {
+   "id": "S12",
+   "location": "gradient.tex:99-110",
+   "statement": "(added) the cube family obeys gradient:finite",
+   "verified_form": "on K = Y = [-1,1]^d with R = L = sqrt d and P_K/|K| = d/2, C_*^2 = d^2(1970 + 216 sqrt 2); the family's ratio^6 is at most 125/1024 < 64 * 1970^3 <= C_*^6 for d >= 2",
+   "method": "exact arithmetic in Q(sqrt 2)",
+   "result": "holds",
+   "kind": "consistency check (added)",
+   "premises": "Uses R = L = sqrt d and P_K/|K| = d/2 for the cube, and the monotonicity in d of PROOF.md section 5.",
+   "printed_fragments": [
+    {
+     "file": "gradient.tex",
+     "lines": [
+      99,
+      110
+     ],
+     "text": "\\le C_*W_2(\\mu,\\nu)^{1/3}"
+    }
+   ]
+  },
+  {
+   "id": "P01",
+   "location": "finite_stability.tex:169-171",
+   "statement": "both potentials have weighted intercept mean a^2",
+   "verified_form": "sum of masses times intercepts (0, 0, a) with masses ((1-a)/2, (1-a)/2, a)",
+   "method": "exact arithmetic",
+   "result": "holds",
+   "kind": "cube computation",
+   "printed_fragments": [
+    {
+     "file": "finite_stability.tex",
+     "lines": [
+      169,
+      171
+     ],
+     "text": "Both potentials have weighted intercept mean $a^2$"
+    }
+   ]
+  },
+  {
+   "id": "P02",
+   "location": "finite_stability.tex:171-173",
+   "statement": "max{-x1, x1, a + s b x2} has the same cell masses for every s in [0,1]",
+   "verified_form": "central mass a and outer mass (1-a)/2 as exact t-averages for symbolic s",
+   "method": "sympy exact integration",
+   "result": "holds",
+   "kind": "cube computation",
+   "premises": "Admissibility a/2 <= a + s b t <= 3a/2 < 1 for 0 <= s <= 1, |t| <= 1 follows from S01.",
+   "printed_fragments": [
+    {
+     "file": "finite_stability.tex",
+     "lines": [
+      171,
+      173
+     ],
+     "text": "has the same three cell masses for every"
+    }
+   ]
+  },
+  {
+   "id": "P03",
+   "location": "finite_stability.tex:175-183",
+   "statement": "E[f^2 | x2 = t] = a q^2 + q^3/3 (t >= 0), a q^2 - 2q^3/3 (t < 0), q = b|t|",
+   "verified_form": "f = u~ - u integrated over x1 by pieces for each sign of t",
+   "method": "exact piecewise integration in sympy; the active piece of each maximum on each subinterval is read off from the breakpoint order, which is verified at 16 rational (a, t) samples per sign of t and follows from S01 (check.py)",
+   "result": "holds",
+   "kind": "cube computation",
+   "premises": "At t = 0 both potentials agree and both printed cases give 0.",
+   "printed_fragments": [
+    {
+     "file": "finite_stability.tex",
+     "lines": [
+      175,
+      183
+     ],
+     "text": "aq^2-2q^3/3,&t<0."
+    }
+   ]
+  },
+  {
+   "id": "P04",
+   "location": "finite_stability.tex:188-193",
+   "statement": "||u_a - u~_a||^2 = a b^2/3 - b^3/24 = 5a^3/64 = (5/16) W_2^2",
+   "verified_form": "t-average of P03 equals each printed form; ratio to W2^2 = a b^2 is 5/16",
+   "method": "sympy exact integration",
+   "result": "holds",
+   "kind": "cube computation",
+   "printed_fragments": [
+    {
+     "file": "finite_stability.tex",
+     "lines": [
+      188,
+      193
+     ],
+     "text": "=\\frac{5a^3}{64}"
+    }
+   ]
+  },
+  {
+   "id": "P05",
+   "location": "finite_stability.tex:17-21",
+   "statement": "(added) the potential bound of finite:potentials on the family",
+   "verified_form": "||u - u~|| / W2 = sqrt 5/4 and 5/16 < (1 + sqrt 162)^2 * 2 <= (1+sqrt C0)^2 R^2 (R^2 = d >= 2)",
+   "method": "exact arithmetic in Q(sqrt 2)",
+   "result": "holds",
+   "kind": "consistency check (added)",
+   "printed_fragments": [
+    {
+     "file": "finite_stability.tex",
+     "lines": [
+      17,
+      21
+     ],
+     "text": "\\le (1+\\sqrt{C_0})R\\,W_2(\\mu,\\nu)"
+    }
+   ]
+  },
+  {
+   "id": "P06",
+   "location": "finite_stability.tex:52-57",
+   "statement": "|y_i(t) - y_j(t)|^2 = (1-t)^2|a|^2 + t^2|b|^2 + 2t(1-t) a.b",
+   "verified_form": "polynomial identity for symbolic vectors in R^3 (bilinearity gives every dimension); positivity then follows from a.b >= 0 and (a, b) != 0",
+   "method": "sympy exact expansion to 0 (check.py)",
+   "result": "holds",
+   "kind": "algebraic step",
+   "premises": "Strict positivity uses the source premises 0 < t < 1, a.b >= 0 (eq:finite-monotonicity) and distinct endpoint pairs; the script checks the expansion.",
+   "printed_fragments": [
+    {
+     "file": "finite_stability.tex",
+     "lines": [
+      52,
+      57
+     ],
+     "text": "=(1-t)^2|a|^2+t^2|b|^2+2t(1-t)a\\cdot b>0"
+    }
+   ]
+  },
+  {
+   "id": "P07",
+   "location": "finite_stability.tex:50-52",
+   "statement": "a negative scalar product permits a cost-decreasing swap",
+   "verified_form": "swapped cost minus original cost = 2 (y_i^0 - y_j^0).(y_i^1 - y_j^1), symbolic vectors in R^3",
+   "method": "sympy exact expansion to 0 (check.py)",
+   "result": "holds",
+   "kind": "algebraic step",
+   "premises": "The formula is the cost change per unit of swapped mass.",
+   "printed_fragments": [
+    {
+     "file": "finite_stability.tex",
+     "lines": [
+      50,
+      52
+     ],
+     "text": "swapping equal positive"
+    }
+   ]
+  },
+  {
+   "id": "P08",
+   "location": "finite_stability.tex:76-88",
+   "statement": "the duality identity eq:finite-duality and its pairwise symmetric form",
+   "verified_form": "with DM, DB from cells.tex:46-55 and symmetric g_ij, b_ij: sum_i q_i DM_i[r,v] = mass part + site part; site part = sum_i v_i . DB_i[q,0]; sum r_i DM_i[q,0] + sum v_i . DB_i[q,0] = sum q_i DM_i[r,v] (= 0 on the fixed-mass path). N = 4 sites in R^2, all symbols generic",
+   "method": "sympy exact expansion to 0 (check.py)",
+   "result": "holds",
+   "kind": "algebraic step",
+   "premises": "Checks the generic symmetry identity. The zero right side sum_i q_i DM_i[r,v] = 0 comes from differentiating the fixed-mass constraints (cells:calculus, a source premise).",
+   "printed_fragments": [
+    {
+     "file": "finite_stability.tex",
+     "lines": [
+      76,
+      88
+     ],
+     "text": "\\(\\sum_iv_i\\cdot DB_i[q,0]\\)"
+    }
+   ]
+  },
+  {
+   "id": "P09",
+   "location": "cells.tex:163-166",
+   "statement": "q.Gq = sum_{i<j} g_ij (q_i - q_j)^2",
+   "verified_form": "N = 4 generic symmetric g",
+   "method": "sympy exact expansion to 0 (check.py)",
+   "result": "holds",
+   "kind": "algebraic step",
+   "printed_fragments": [
+    {
+     "file": "cells.tex",
+     "lines": [
+      163,
+      166
+     ],
+     "text": "q\\cdot Gq=\\sum_{i<j}g_{ij}(q_i-q_j)^2"
+    }
+   ]
+  },
+  {
+   "id": "P10",
+   "location": "finite_stability.tex:95-131",
+   "statement": "constant propagation to (1+sqrt C0) R w",
+   "verified_form": "sqrt 162 = 9 sqrt 2; E - k sqrt E = sqrt E (sqrt E - k), so E <= k sqrt E with E >= 0 gives sqrt E <= k = sqrt(C0) R w; R w + sqrt(C0) R w = (1 + sqrt C0) R w",
+   "method": "sympy exact expansion to 0 (check.py)",
+   "result": "holds",
+   "kind": "algebraic step",
+   "premises": "Premise: the source estimate E_r <= sqrt(C0) R w sqrt(E_r) (finite_stability.tex:98-108). With k = sqrt(C0) R w >= 0, E_r = 0 gives the claim at once, and E_r > 0 gives sqrt(E_r) <= k from the checked factorization.",
+   "printed_fragments": [
+    {
+     "file": "finite_stability.tex",
+     "lines": [
+      95,
+      131
+     ],
+     "text": "\\le(1+\\sqrt{C_0})Rw"
+    }
+   ]
+  },
+  {
+   "id": "M01",
+   "location": "moments.tex:167-172",
+   "statement": "Phi((X+Z)/2) = (Phi X + Phi Z)/2 + |X-Z|^2/4",
+   "verified_form": "polynomial identity, symbolic vectors in R^3",
+   "method": "sympy exact expansion to 0 (check.py)",
+   "result": "holds",
+   "kind": "algebraic step",
+   "printed_fragments": [
+    {
+     "file": "moments.tex",
+     "lines": [
+      167,
+      172
+     ],
+     "text": "=\\frac{\\Phi(X_i)+\\Phi(Z_i)}2+\\frac{|X_i-Z_i|^2}{4}"
+    }
+   ]
+  },
+  {
+   "id": "M02",
+   "location": "moments.tex:188-197",
+   "statement": "the displayed bound for A/4",
+   "verified_form": "(alpha A^- + beta A^+)/2 - gamma (A^- + A^+)/2 = ((alpha+beta)/2 - gamma)(A^-+A^+)/2 + (delta/4)(A^- - A^+), gamma = sqrt(alpha beta)",
+   "method": "sympy exact expansion to 0 (check.py)",
+   "result": "holds",
+   "kind": "algebraic step",
+   "premises": "Checks the bracket identity. The inequality itself follows from the measure domination and partition identity (not checked, N05).",
+   "printed_fragments": [
+    {
+     "file": "moments.tex",
+     "lines": [
+      188,
+      197
+     ],
+     "text": "Subtracting the averaged endpoint terms"
+    }
+   ]
+  },
+  {
+   "id": "M03",
+   "location": "moments.tex:199-203",
+   "statement": "(alpha+beta)/2 - gamma = delta^2/(2(sqrt alpha + sqrt beta)^2) <= delta^2/(8 gamma)",
+   "verified_form": "alpha = p^2, beta = q^2: the equality cancels exactly; the gap equals delta^2 (p-q)^2 / (8pq(p+q)^2) >= 0",
+   "method": "sympy cancel, exact SOS certificate",
+   "result": "holds",
+   "kind": "algebraic step",
+   "printed_fragments": [
+    {
+     "file": "moments.tex",
+     "lines": [
+      199,
+      203
+     ],
+     "text": "\\le\\frac{\\delta_i^2}{8\\gamma_i}"
+    }
+   ]
+  },
+  {
+   "id": "M04",
+   "location": "moments.tex:204-208",
+   "statement": "|A^- - A^+| <= 2R E|X - Z| <= 2R sqrt D",
+   "verified_form": "Phi X - Phi Z = (Z-X).(Z+X) (identity, R^3) and |Z + X| <= 2R; the Cauchy-Schwarz and Jensen steps are standard and only their constants are checked",
+   "method": "sympy exact expansion to 0 (check.py)",
+   "result": "holds",
+   "kind": "algebraic step",
+   "premises": "Checks the identity. |Z + X| <= 2R uses |X|, |Z| <= R (K in B(0,R)); Cauchy-Schwarz and Jensen are used as stated.",
+   "printed_fragments": [
+    {
+     "file": "moments.tex",
+     "lines": [
+      204,
+      208
+     ],
+     "text": "\\le 2R\\E|X_i-Z_i|\\le2R\\sqrt{D_i}"
+    }
+   ]
+  },
+  {
+   "id": "M05",
+   "location": "moments.tex:209-214",
+   "statement": "A/4 <= R^2 B/8 + (R/2) sqrt(A B)",
+   "verified_form": "Lagrange identity (sum x^2)(sum y^2) - (sum xy)^2 = sum_{i<j}(x_i y_j - x_j y_i)^2 for N = 4 with x_i = |delta_i|/sqrt gamma_i, y_i = sqrt(gamma_i D_i); coefficients R^2/8 (from M03 and A^+- <= R^2) and (1/4)(2R) = R/2",
+   "method": "sympy exact expansion to 0 (check.py)",
+   "result": "holds",
+   "kind": "algebraic step",
+   "premises": "Checks Lagrange's identity and the coefficients R^2/8 and R/2. The aggregate inequality is a deduction that also uses 0 <= A^+- <= R^2 (premise), M03 and M04.",
+   "printed_fragments": [
+    {
+     "file": "moments.tex",
+     "lines": [
+      209,
+      214
+     ],
+     "text": "\\le\\frac{R^2\\mathcal B}{8}"
+    }
+   ]
+  },
+  {
+   "id": "M06",
+   "location": "moments.tex:215-221",
+   "statement": "(R/2) sqrt(AB) <= A/8 + R^2 B/2, hence A <= 5 R^2 B",
+   "verified_form": "A/8 + R^2B/2 - (R/2)sqrt(AB) = (sqrt A - 2R sqrt B)^2/8; (1/8 + 1/2)/(1/4 - 1/8) = 5",
+   "method": "exact SOS and Fraction arithmetic",
+   "result": "holds",
+   "kind": "algebraic step",
+   "printed_fragments": [
+    {
+     "file": "moments.tex",
+     "lines": [
+      215,
+      221
+     ],
+     "text": "\\mathcal A\\le5R^2\\mathcal B"
+    }
+   ]
+  },
+  {
+   "id": "M07",
+   "location": "moments.tex:209-221",
+   "statement": "(added) the constant 5 has slack",
+   "verified_form": "solving z^2/4 <= 1/8 + z/2 for z = sqrt A/(R sqrt B) gives A <= (5/2 + sqrt 6) R^2 B; 5 - (5/2 + sqrt 6) > 0 since 25/4 > 6. The printed 5 is valid and not sharp for this inequality",
+   "method": "sympy exact root, exact comparison",
+   "result": "holds",
+   "kind": "consistency check (added)",
+   "premises": "Domain argument in PROOF.md section 6: R^2 B = 0 forces A = 0; otherwise the positive-leading quadratic in z bounds z by its larger root.",
+   "printed_fragments": [
+    {
+     "file": "moments.tex",
+     "lines": [
+      209,
+      221
+     ],
+     "text": "and rearranging, we obtain"
+    }
+   ]
+  },
+  {
+   "id": "M08",
+   "location": "moments.tex:224-233",
+   "statement": "Delta B_i = alpha E X - beta E Z, |Delta B_i| <= R|delta| + alpha sqrt D",
+   "verified_form": "alpha X - beta Z = delta Z + alpha (X - Z) (vector identity); |E Z| <= R and |E(X-Z)| <= sqrt D are standard",
+   "method": "sympy exact expansion to 0 (check.py)",
+   "result": "holds",
+   "kind": "algebraic step",
+   "premises": "Checks the vector decomposition; |E Z| <= R and |E(X - Z)| <= sqrt D are premises.",
+   "printed_fragments": [
+    {
+     "file": "moments.tex",
+     "lines": [
+      224,
+      233
+     ],
+     "text": "\\le R|\\delta_i|+\\alpha_i\\sqrt{D_i}"
+    }
+   ]
+  },
+  {
+   "id": "M09",
+   "location": "moments.tex:234-238",
+   "statement": "alpha^2/M <= 8 gamma and B <= 2E when alpha, beta, gamma lie in [M/2, 2M]",
+   "verified_form": "scale M = 1. On the enlarged box where alpha and gamma vary independently, max alpha^2 = 4 <= min 8 gamma = 4. With gamma = sqrt(alpha beta) (moments.tex:146), (alpha^2/gamma)^2 = alpha^3/beta is increasing in alpha and decreasing in beta, so alpha^2/gamma <= 4 at alpha = 2, beta = 1/2: the printed factor 8 holds with slack 2. gamma >= 1/2 gives 1/gamma <= 2",
+   "method": "sympy exact monotonicity and arithmetic",
+   "result": "holds",
+   "kind": "algebraic step",
+   "printed_fragments": [
+    {
+     "file": "moments.tex",
+     "lines": [
+      234,
+      238
+     ],
+     "text": "$\\alpha_i^2/M_i\\le8\\gamma_i$ and $\\mathcal B\\le2\\mathcal E$"
+    }
+   ]
+  },
+  {
+   "id": "M10",
+   "location": "moments.tex:240-245",
+   "statement": "2R^2E + 2 sum (alpha^2/M) D <= 2R^2 E + 16 A <= 162 R^2 E",
+   "verified_form": "(u+v)^2 <= 2u^2 + 2v^2 by SOS; 2 + 2*8*5*2 = 162 using M06 and M09",
+   "method": "exact SOS and integer arithmetic",
+   "result": "holds",
+   "kind": "algebraic step",
+   "premises": "Checks the scalar square bound and the coefficient chain; the aggregate inequality uses M06 and M09.",
+   "printed_fragments": [
+    {
+     "file": "moments.tex",
+     "lines": [
+      240,
+      245
+     ],
+     "text": "&\\le162R^2\\mathcal E."
+    }
+   ]
+  },
+  {
+   "id": "E01",
+   "location": "cells.tex:27-55",
+   "statement": "(added consistency) the cell differentials and the limits of moments.tex:246-249 on the cube family",
+   "verified_form": "sites -e1, e1, 0, intercepts c = (0, 0, a): the exact masses and first moments of the cells at c -+ s q give (M(c-sq) - M(c+sq))/(2s) -> -DM_i[q,0] and (B(c-sq) - B(c+sq))/(2s) -> -DB_i[q,0], with g = 1/2 and b = (1/2)(+-a) e1 from cells:face-coefficients and no outer-outer face",
+   "method": "sympy exact cancel and limit, symbolic q",
+   "result": "holds",
+   "kind": "consistency check (added)",
+   "premises": "For each fixed a and q the strict breakpoint order at s = 0 persists for small |s| (PROOF.md section 6).",
+   "printed_fragments": [
+    {
+     "file": "cells.tex",
+     "lines": [
+      27,
+      55
+     ],
+     "text": "D M_i[r,v]"
+    }
+   ]
+  },
+  {
+   "id": "E02",
+   "location": "moments.tex:8-17",
+   "statement": "(added) the moment lemma on the cube family",
+   "verified_form": "the generalized eigenvalues of the quadratic forms sum |DB_i[q,0]|^2/M_i and sum |DM_i[q,0]|^2/M_i are a and a^3, so the best constant there is a < 1/2, far below 162 R^2",
+   "method": "sympy exact characteristic polynomial and roots",
+   "result": "holds",
+   "kind": "consistency check (added)",
+   "premises": "The script checks that the denominator form is positive definite on (0, 1/2] (exact Sturm counts), so the largest generalized eigenvalue a (a^3 < a) is the best constant.",
+   "printed_fragments": [
+    {
+     "file": "moments.tex",
+     "lines": [
+      8,
+      17
+     ],
+     "text": "\\qquad C_0=162."
+    }
+   ]
+  },
+  {
+   "id": "G01",
+   "location": "gradient.tex:44-52",
+   "statement": "int_alpha^{beta-h}(d_j u(t+h) - d_j u(t)) dt = int_{beta-h}^beta d_j u - int_alpha^{alpha+h} d_j u <= 2Lh",
+   "verified_form": "identity for a generic quartic polynomial with symbolic coefficients and endpoints (change of variables gives it for integrable functions); 2Lh from |d_j u| <= L",
+   "method": "sympy exact integration",
+   "result": "holds",
+   "kind": "algebraic step",
+   "premises": "A quartic instance; the identity for integrable functions is the change of variables of PROOF.md section 7.",
+   "printed_fragments": [
+    {
+     "file": "gradient.tex",
+     "lines": [
+      44,
+      52
+     ],
+     "text": "\\le 2Lh."
+    }
+   ]
+  },
+  {
+   "id": "G02",
+   "location": "gradient.tex:55-60",
+   "statement": "int_{K_jh} delta_u^2 d rho <= 4L^2 h A_j/|K|",
+   "verified_form": "2L delta - delta^2 = delta(2L - delta) >= 0 on [0, 2L]; per slice 2L * 2Lh = 4L^2 h",
+   "method": "exact certificate",
+   "result": "holds",
+   "kind": "algebraic step",
+   "premises": "Conditional on the source's slice geometry and convexity bounds 0 <= delta_u <= 2L and int delta_u <= 2Lh (gradient.tex:38-52, N07).",
+   "printed_fragments": [
+    {
+     "file": "gradient.tex",
+     "lines": [
+      55,
+      60
+     ],
+     "text": "\\le \\frac{4L^2hA_j}{|K|}"
+    }
+   ]
+  },
+  {
+   "id": "G03",
+   "location": "gradient.tex:61-65",
+   "statement": "excluded strip with |d_j f| <= 2L",
+   "verified_form": "constant (2L)^2 = 4L^2 (the strip measure bound is geometric and not computed)",
+   "method": "exact arithmetic",
+   "result": "holds",
+   "kind": "algebraic step",
+   "premises": "The fragment cites the strip-measure estimate (geometric, not computed); the computation checks only (2L)^2 = 4L^2.",
+   "printed_fragments": [
+    {
+     "file": "gradient.tex",
+     "lines": [
+      61,
+      65
+     ],
+     "text": "\\rho(K\\setminus K_{j,h})\\le \\frac{hA_j}{|K|}"
+    }
+   ]
+  },
+  {
+   "id": "G04",
+   "location": "gradient.tex:67-72",
+   "statement": "int_{K_jh} |D_jh f|^2 <= (4/h^2) ||f||^2",
+   "verified_form": "2a^2 + 2b^2 - (a-b)^2 = (a+b)^2 and 2(1+1) = 4 (translation invariance not computed)",
+   "method": "exact SOS",
+   "result": "holds",
+   "kind": "algebraic step",
+   "premises": "The translated-integral estimate (translation invariance on the allowed set) is a premise; the script checks the square bound and 2(1+1) = 4.",
+   "printed_fragments": [
+    {
+     "file": "gradient.tex",
+     "lines": [
+      67,
+      72
+     ],
+     "text": "\\le \\frac{4}{h^2}\\|f\\|_{L^2(\\rho)}^2"
+    }
+   ]
+  },
+  {
+   "id": "G05",
+   "location": "gradient.tex:73-81",
+   "statement": "int_K |d_j f|^2 <= (12/h^2) ||f||^2 + (24+4) L^2 h A_j/|K|",
+   "verified_form": "3(a^2+b^2+c^2) - (a+b+c)^2 = (a-b)^2 + (b-c)^2 + (c-a)^2; 3*4 = 12, 3*(4+4) = 24 from G02 for both functions, + 4 from G03",
+   "method": "exact SOS and integer arithmetic",
+   "result": "holds",
+   "kind": "algebraic step",
+   "premises": "Combines G02 to G04 as premises; checks the SOS certificate and the coefficients.",
+   "printed_fragments": [
+    {
+     "file": "gradient.tex",
+     "lines": [
+      73,
+      81
+     ],
+     "text": "+\\frac{(24+4)L^2hA_j}{|K|}"
+    }
+   ]
+  },
+  {
+   "id": "G06",
+   "location": "gradient.tex:17-22",
+   "statement": "summing over j gives (gradient:slice-bound)",
+   "verified_form": "for d = 2..5 the sum over j equals 12d/h^2 ||f||^2 + 28 L^2 P_K h/|K|",
+   "method": "sympy exact expansion to 0 (check.py)",
+   "result": "holds",
+   "kind": "algebraic step",
+   "premises": "Checked for d = 2..5; the general sum over j is PROOF.md section 7 (gradient.tex:82).",
+   "printed_fragments": [
+    {
+     "file": "gradient.tex",
+     "lines": [
+      17,
+      22
+     ],
+     "text": "\\le \\frac{12d}{h^2}\\|f\\|_{L^2(\\rho)}^2"
+    }
+   ]
+  },
+  {
+   "id": "G07",
+   "location": "gradient.tex:17-22",
+   "statement": "(added) the slice bound on the cube family",
+   "verified_form": "L = 1, P_K/|K| = d/2, ||f||^2 = 5a^3/64: min over h of the right side is 3(AB^2/4)^{1/3}; (map^2)^3/min^3 -> 1/(79380 d^3) as a -> 0 and stays below 1 at a = 1/2, d = 2, so the bound holds and both sides have order a: the interpolation inequality is saturated in scaling by the family",
+   "method": "sympy exact critical point, simplify and limit",
+   "result": "holds",
+   "kind": "consistency check (added)",
+   "premises": "The objective A/h^2 + B h with A, B > 0 diverges at both ends of h > 0, so its unique stationary point is the global minimum (PROOF.md section 7).",
+   "printed_fragments": [
+    {
+     "file": "gradient.tex",
+     "lines": [
+      17,
+      22
+     ],
+     "text": "+\\frac{28L^2P_K}{|K|}h."
+    }
+   ]
+  },
+  {
+   "id": "C01",
+   "location": "gradient.tex:99-124",
+   "statement": "C_* = (12dR^2(1+sqrt C0)^2 + 28L^2P_K/|K|)^{1/2} with h = w^{2/3}",
+   "verified_form": "12d/h^2 ((1+sqrt C0)R w)^2 + 28 L^2 P_K/|K| h = C_*^2 w^{2/3} exactly at h = w^{2/3}",
+   "method": "sympy powsimp with positive symbols",
+   "result": "holds",
+   "kind": "algebraic step",
+   "premises": "Covers w > 0. The case w = 0 is the source's separate argument (gradient.tex:122-124), not computed.",
+   "printed_fragments": [
+    {
+     "file": "gradient.tex",
+     "lines": [
+      99,
+      124
+     ],
+     "text": "The resulting bound on the squared map norm is $C_*^2w^{2/3}$."
+    }
+   ]
+  },
+  {
+   "id": "C02",
+   "location": "gradient.tex:120-121",
+   "statement": "(added) h = w^{2/3} is the exponent-optimal choice",
+   "verified_form": "with h = w^theta the bound has order w^{min(2-2theta, theta)}; 2 - 2theta = theta only at theta = 2/3, and sampled theta give smaller order; the method yields exactly the map exponent 1/3",
+   "method": "exact rational arithmetic",
+   "result": "holds",
+   "kind": "consistency check (added)",
+   "premises": "theta increases and 2 - 2 theta decreases, so min(2 - 2theta, theta) is maximal exactly at the crossing theta = 2/3 (PROOF.md section 7).",
+   "printed_fragments": [
+    {
+     "file": "gradient.tex",
+     "lines": [
+      120,
+      121
+     ],
+     "text": "apply \\Cref{gradient:interpolation} with $h=w^{2/3}$"
+    }
+   ]
+  }
+ ],
+ "not_checked": [
+  {
+   "id": "N01",
+   "location": "sharpness.tex:10-45",
+   "reason": "Lemma cells:optimality (optimality and uniqueness of a finite affine-maximum gradient map): measure-theoretic argument, not a computation."
+  },
+  {
+   "id": "N02",
+   "location": "cells.tex:40-169",
+   "reason": "Proposition cells:calculus: differentiability, dominated convergence, connectivity of the face graph. Only the algebraic forms are used (P08, P09) and the formulas are confirmed on the cube family (E01)."
+  },
+  {
+   "id": "N03",
+   "location": "cells.tex:171-228",
+   "reason": "Proposition cells:weights: existence, uniqueness and C^1 dependence of prescribed-mass intercepts (coercivity, implicit function theorem)."
+  },
+  {
+   "id": "N04",
+   "location": "moments.tex:23-137",
+   "reason": "Lemma moments:midpoint (Knothe-type coupling and the density bound): analytic; the AM-GM step is standard."
+  },
+  {
+   "id": "N05",
+   "location": "moments.tex:139-180",
+   "reason": "The measure domination gamma_i Law((X+Z)/2) <= rho|_{P_i} and the partition identity int Phi d rho = (1/2) sum (alpha A^- + beta A^+): measure-theoretic, not computed."
+  },
+  {
+   "id": "N06",
+   "location": "finite_stability.tex:118-163",
+   "reason": "Lipschitz-in-time and Fubini arguments, endpoint limits, and identification of the endpoint laws in finite:potentials."
+  },
+  {
+   "id": "N07",
+   "location": "gradient.tex:34-43",
+   "reason": "The convexity inequalities 0 <= delta_u <= d_j u(x+he_j) - d_j u(x) <= 2L and the a.e. differentiability argument (gradient.tex:86-96)."
+  },
+  {
+   "id": "N08",
+   "location": "gradient.tex:127-255",
+   "reason": "Proposition gradient:extension and the proof of main:stability (finite nets, Cauchy sequence, Fenchel identity, W_2(mu_n, nu_n) <= W_2(mu, nu) + 2 eps_n)."
+  },
+  {
+   "id": "N09",
+   "location": "introduction.tex:31-41",
+   "reason": "The full theorem for all Borel targets: established by the paper's proof and by the kernel-checked Lean (openai/math lean/OAI/Analysis/Brenier); this ledger checks constants and closed forms only."
+  },
+  {
+   "id": "N10",
+   "location": "finite_stability.tex:39-43",
+   "reason": "Printed formulas not ledgered: the coupling speed sum_i m_i |v_i|^2 = w^2 (finite_stability.tex:39-43, the definition of an optimal coupling), the individual intercept speed |c_i'(t)| <= sqrt(C0) R w / sqrt(m_i) (finite_stability.tex:141-146), and the L^2 time-derivative bound (finite_stability.tex:122-132), whose constant composition is in P10."
+  }
+ ]
+}

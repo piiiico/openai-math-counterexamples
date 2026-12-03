@@ -1,0 +1,71 @@
+family374 canonical summary v1
+source_commit fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb
+S01 holds
+S02 holds
+S03 holds
+S04 holds
+S05 holds
+S06 holds
+S07 holds
+S08 holds
+S09 holds
+S10 holds
+S11 holds
+S12 holds
+P01 holds
+P02 holds
+P03 holds
+P04 holds
+P05 holds
+P06 holds
+P07 holds
+P08 holds
+P09 holds
+P10 holds
+M01 holds
+M02 holds
+M03 holds
+M04 holds
+M05 holds
+M06 holds
+M07 holds
+M08 holds
+M09 holds
+M10 holds
+E01 holds
+E02 holds
+G01 holds
+G02 holds
+G03 holds
+G04 holds
+G05 holds
+G06 holds
+G07 holds
+C01 fails
+C02 fails
+value map_sq 0 1/4 0 1/4
+value w2_sq 0 0 0 1/4
+value w1 0 0 1/2
+value symdiff_over_b 1/2
+value pot_sq 0 0 0 5/64
+value pot_over_w2sq 5/16
+value ratio6_at_third 1/16 0 3/16 0 3/16 0 1/16
+value moment_A_const 5
+value moment_sharp_const 5/2 1
+value C0 162
+value cube_moment_eigs a a^3
+value slice_consts 12 24 4
+value slice_saturation_cubed 1/79380
+value cstar_sq_cube 1970 216
+value h_exponent missing
+end
+summary_sha256 = f9146fcda23ac808cea7b090ee0c42bf7436d32e69a045df5a2cbb9bbce835b9
+# negative control: h-exponent-half
+# intended rejection: C01 fails
+# source fragments: all found
+# C01: bound != C_*^2 w^(2/3)
+# C02: printed h exponent 1/2
+# not holding: C01 C02
+# missing values: h_exponent
+# summary hash differs from the pinned hash
+RESULT: fails

@@ -1,0 +1,67 @@
+FAIL S12: sqrt(C0) not in Q(sqrt 2)
+FAIL P10: sqrt(C0) != 9 sqrt 2
+FAIL M10: chain constant != stated C0
+FAIL E02: stated C0 differs from the moment lemma
+family374 canonical summary v1
+source_commit fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb
+S01 holds
+S02 holds
+S03 holds
+S04 holds
+S05 holds
+S06 holds
+S07 holds
+S08 holds
+S09 holds
+S10 holds
+S11 holds
+S12 fails
+P01 holds
+P02 holds
+P03 holds
+P04 holds
+P05 holds
+P06 holds
+P07 holds
+P08 holds
+P09 holds
+P10 fails
+M01 holds
+M02 holds
+M03 holds
+M04 holds
+M05 holds
+M06 holds
+M07 holds
+M08 holds
+M09 holds
+M10 fails
+E01 holds
+E02 fails
+G01 holds
+G02 holds
+G03 holds
+G04 holds
+G05 holds
+G06 holds
+G07 holds
+C01 holds
+C02 holds
+value map_sq 0 1/4 0 1/4
+value w2_sq 0 0 0 1/4
+value w1 0 0 1/2
+value symdiff_over_b 1/2
+value pot_sq 0 0 0 5/64
+value pot_over_w2sq 5/16
+value ratio6_at_third 1/16 0 3/16 0 3/16 0 1/16
+value moment_A_const 5
+value moment_sharp_const 5/2 1
+value C0 missing
+value cube_moment_eigs missing
+value slice_consts 12 24 4
+value slice_saturation_cubed 1/79380
+value cstar_sq_cube missing
+value h_exponent 2/3
+end
+summary_sha256 = 4d7dcd2b1f24813d0c49fb005cfdec0d238a16172e98320d6315aa551a1db12c
+RESULT: fails
