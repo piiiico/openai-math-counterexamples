@@ -1,0 +1,78 @@
+family374 canonical summary v1
+source_commit fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb
+S01 holds
+S02 fails
+S03 fails
+S04 fails
+S05 fails
+S06 holds
+S07 fails
+S08 holds
+S09 holds
+S10 holds
+S11 holds
+S12 holds
+P01 holds
+P02 fails
+P03 fails
+P04 fails
+P05 holds
+P06 holds
+P07 holds
+P08 holds
+P09 holds
+P10 holds
+M01 holds
+M02 holds
+M03 holds
+M04 holds
+M05 holds
+M06 holds
+M07 holds
+M08 holds
+M09 holds
+M10 holds
+E01 fails
+E02 holds
+G01 holds
+G02 holds
+G03 holds
+G04 holds
+G05 holds
+G06 holds
+G07 holds
+C01 holds
+C02 holds
+value map_sq missing
+value w2_sq missing
+value w1 missing
+value symdiff_over_b missing
+value pot_sq missing
+value pot_over_w2sq missing
+value ratio6_at_third 1/16 0 3/16 0 3/16 0 1/16
+value moment_A_const 5
+value moment_sharp_const 5/2 1
+value C0 162
+value cube_moment_eigs a a^3
+value slice_consts 12 24 4
+value slice_saturation_cubed 1/79380
+value cstar_sq_cube 1970 216
+value h_exponent 2/3
+end
+summary_sha256 = c31e6388fc8906b2f84206e0e392ff4bff592f8d8df0e406075c3692978daa25
+# negative control: lebesgue-slice
+# intended rejection: S02 fails
+# source fragments: all found
+# S02: central slice probability a*t + 2*a
+# S03: W2^2 != a b^2
+# S04: W1 = 2*a**2, printed ab
+# S05: conditional prob a*t
+# S07: direct integral a**3 + a, printed b/2 + a b^2
+# P02: central mass along the path 4*a
+# P03: t sign 1: a**3*t**2*(t + 6)/12
+# P04: average 5*a**3/16
+# E01: cell L: delta/(2s) -> qC - qL
+# not holding: S02 S03 S04 S05 S07 P02 P03 P04 E01
+# missing values: map_sq w2_sq w1 symdiff_over_b pot_sq pot_over_w2sq
+# summary hash differs from the pinned hash
+RESULT: fails

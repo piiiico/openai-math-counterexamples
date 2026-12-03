@@ -1,0 +1,77 @@
+family374 canonical summary v1
+source_commit fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb
+S01 fails
+S02 holds
+S03 holds
+S04 fails
+S05 holds
+S06 holds
+S07 fails
+S08 fails
+S09 fails
+S10 holds
+S11 fails
+S12 holds
+P01 holds
+P02 holds
+P03 fails
+P04 fails
+P05 holds
+P06 holds
+P07 holds
+P08 holds
+P09 holds
+P10 holds
+M01 holds
+M02 holds
+M03 holds
+M04 holds
+M05 holds
+M06 holds
+M07 holds
+M08 holds
+M09 holds
+M10 holds
+E01 holds
+E02 holds
+G01 holds
+G02 holds
+G03 holds
+G04 holds
+G05 holds
+G06 holds
+G07 holds
+C01 holds
+C02 holds
+value map_sq missing
+value w2_sq 0 0 0 1
+value w1 missing
+value symdiff_over_b 1/2
+value pot_sq missing
+value pot_over_w2sq missing
+value ratio6_at_third missing
+value moment_A_const 5
+value moment_sharp_const 5/2 1
+value C0 162
+value cube_moment_eigs a a^3
+value slice_consts 12 24 4
+value slice_saturation_cubed 2/19845
+value cstar_sq_cube 1970 216
+value h_exponent 2/3
+end
+summary_sha256 = 99e7f07fcf62b6204a8fab9ad03ec55cb26ff1f398a0ae50686ea7b8dcf039d2
+# negative control: b-equals-a
+# intended rejection: S01 fails
+# source fragments: all found
+# S01: a + b(-1) = 0, printed a/2
+# S04: W1 = a**2, printed a^2/2
+# S07: breakpoints not ordered at {a: 1/7, t: -1}: [0, 0, 1/7, 1]
+# S08: W2^2 = a**3
+# S09: log(ratio/printed) = -alpha*log(2) - log(a**2 + 1)/2 + log(2*a**2 + 1)/2 + log(2)/2
+# S11: ratio^6 = a**6 + 3*a**4/2 + 3*a**2/4 + 1/8
+# P03: breakpoints not ordered at {a: 1/7, t: -1}: [0, 0, 1/7, 1]
+# P04: breakpoints not ordered at {a: 1/7, t: -1}: [0, 0, 1/7, 1]
+# not holding: S01 S04 S07 S08 S09 S11 P03 P04
+# missing values: map_sq w1 pot_sq pot_over_w2sq ratio6_at_third
+# summary hash differs from the pinned hash
+RESULT: fails

@@ -1,0 +1,74 @@
+FAIL S01: a/2 <= a - b fails
+FAIL S04: ab != a^2/2
+FAIL S08: W2^2 != (a^(3/2)/2)^2
+SKIP S09: prerequisite value 'exp_map' missing
+SKIP S10: prerequisite value 'ratio_exp' missing
+FAIL S11: (map/W2^(1/3))^6 != (1+a^2)^3/16
+SKIP S12: prerequisite value 'r6' missing
+FAIL P02: central half-width not positive
+FAIL P04: average != 5a^3/64
+SKIP G07: prerequisite value 'pot_sq' missing
+FAIL C02: map exponent th/2 != sharp exponent 1/3
+family374 canonical summary v1
+source_commit fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb
+S01 fails
+S02 holds
+S03 holds
+S04 fails
+S05 holds
+S06 holds
+S07 holds
+S08 fails
+S09 skipped
+S10 skipped
+S11 fails
+S12 skipped
+P01 holds
+P02 fails
+P03 holds
+P04 fails
+P05 holds
+P06 holds
+P07 holds
+P08 holds
+P09 holds
+P10 holds
+M01 holds
+M02 holds
+M03 holds
+M04 holds
+M05 holds
+M06 holds
+M07 holds
+M08 holds
+M09 holds
+M10 holds
+E01 holds
+E02 holds
+G01 holds
+G02 holds
+G03 holds
+G04 holds
+G05 holds
+G06 holds
+G07 skipped
+C01 holds
+C02 fails
+value map_sq 0 1/2 0 1
+value w2_sq 0 0 0 1
+value w1 missing
+value symdiff_over_b 1/2
+value pot_sq missing
+value pot_over_w2sq missing
+value ratio6_at_third missing
+value moment_A_const 5
+value moment_sharp_const 5/2 1
+value C0 162
+value cube_moment_eigs a a^3
+value slice_consts 12 24 4
+value slice_saturation_cubed missing
+value cstar_sq_cube missing
+value h_exponent missing
+end
+summary_sha256 = eded35caa7797761b190634df1397940a6b1deeac2991b3fdd4421e9ce2e932b
+RESULT: fails
