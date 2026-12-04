@@ -184,3 +184,16 @@ verdict.
 Contribution by Alexander Richard Towell, with Anthropic Claude (Claude Code)
 assistance in the implementation, the verification, the prose and the
 independent implementation. OpenAI Codex provided the review.
+
+## Correction, 2026-11-30
+
+In "m = 3", the bullet "A model for any bounded alphabet would settle m = 3 for
+both the paper and Lean (positively)" overstates the Lean half. A model
+settles Lean's predicate directly when, in each coordinate, its offsets on the
+nonzero residues span at most 4 (five consecutive values): shifting one
+coordinate's offsets by a constant keeps every difference, and then lands them
+in Lean's alphabet {-2, ..., 2}. A wider model settles the paper's version, and
+Lean's only if translating components of its useful-pair graph by vectors in
+3Z^3 (see the third bullet) brings it within that span. The
+original sentence is left above as submitted. Nothing else in this supplement
+changes: no checker, hash or row text depends on that sentence.
