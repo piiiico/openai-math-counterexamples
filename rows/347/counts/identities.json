@@ -1,0 +1,1376 @@
+{
+ "schema": "family347-ledger-v1",
+ "source_commit": "fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb",
+ "paper_dir": "preprints/Hamiltonian-Fixed-Points-Below-the-Stable-Morse-Number-in-Dimension-Twenty-Two-October-5-2026/build/ (sections/*.tex, appendices/handles.tex, main.tex)",
+ "row_pin": {
+  "file": "introduction.tex",
+  "sha256": "fbd2ecb705c5f1d39a8e053fbaf6a60c46373e2bca51ddec049f40732cca8d71"
+ },
+ "conventions": "Homology has integer coefficients. A graded group is a free rank and a table of cyclic orders with multiplicities, affine in m. Lambda_2 = Z + iZ with basis (1, i), Lambda_3 = Z + zeta_3 Z with basis (1, zeta_3); Z_p is multiplication by zeta_p. X_m = CP^9 blown up along m copies of Z_2 = S_2 and m copies of Z_3 = S_3 x CP^1 x CP^1; C_m = X_m x CP^1; M_m = X_m x Y. t_i is the minimal number of generators of Tor H_i, computed degree by degree; lambda = b + 2 sum t_i. Items marked (added) are consistency checks not printed as such in the paper.",
+ "kinds": {
+  "exact lattice computation": "exact computation from the definitions (lattices, matrices, charts)",
+  "count from building blocks": "a count computed from the stated building blocks (H_*(S_p), H_*(CP^n), H_*(Y)) with the stated blow-up and Kunneth formulas; the formulas themselves are premises",
+  "algebraic step": "the identity, inequality or integer arithmetic inside a printed step; the analytic or topological premises are named and not computed",
+  "consistency check (added)": "a consistency check that the paper does not print in this form"
+ },
+ "second_implementation": "independently re-derived by independent/independent_check.py from independent/TASK.md and the TeX (see independent/NOTES.md); both print the same canonical summary hash",
+ "checked": [
+  {
+   "id": "S01",
+   "location": "geometry.tex:16-29",
+   "statement": "sigma_p(z,w) = (z+1/p, zeta_p w) is well defined, has order p, and its nonidentity powers have no fixed point",
+   "verified_form": "Z_p (multiplication by zeta_p on Lambda_p; Z_2 = -I, Z_3 = [[0,-1],[1,-1]] in basis (1, zeta_3)) is integral with det 1, Z_p^p = I, Z_p^k != I for 0 < k < p, and k/p is not an integer (not a vector of Z + iZ)",
+   "method": "exact integer matrix arithmetic",
+   "result": "holds",
+   "kind": "exact lattice computation",
+   "executed": "exact finite check",
+   "printed_fragments": [
+    {
+     "file": "geometry.tex",
+     "lines": [
+      28,
+      29
+     ],
+     "text": "It has order $p$. Every nonidentity power translates the"
+    }
+   ]
+  },
+  {
+   "id": "S02",
+   "location": "geometry.tex:121-127",
+   "statement": "zeta_2 - 1 is -2I; for p = 3 the matrix [[-1,-1],[1,-2]] has determinant 3, relatively prime entries and Smith normal form diag(1,3)",
+   "verified_form": "Z_p - I computed from Z_p; equals -2I and the printed matrix; det 3, gcd of entries 1; SNF diag(1,3) for p = 3 and diag(2,2) for p = 2",
+   "method": "sympy Smith normal form over ZZ",
+   "result": "holds",
+   "kind": "exact lattice computation",
+   "executed": "exact finite check",
+   "printed_fragments": [
+    {
+     "file": "geometry.tex",
+     "lines": [
+      121,
+      121
+     ],
+     "text": "For $p=2$, multiplication by $\\zeta_p-1$ is $-2I$."
+    },
+    {
+     "file": "geometry.tex",
+     "lines": [
+      124,
+      124
+     ],
+     "text": "\\begin{pmatrix}-1&-1\\\\1&-2\\end{pmatrix}"
+    },
+    {
+     "file": "geometry.tex",
+     "lines": [
+      127,
+      127
+     ],
+     "text": "Smith normal form has diagonal $(1,3)$."
+    }
+   ]
+  },
+  {
+   "id": "S03",
+   "location": "geometry.tex:104-128",
+   "statement": "the deck group is Lambda_p x| Z^2 and H_1(S_p) = Z^2 + Lambda_p/(zeta_p - 1)Lambda_p, with finite part T_2 = (Z/2)^2, T_3 = Z/3",
+   "verified_form": "exact affine maps of R^4: a^p is translation by 1 in z, ad = da, a t_l a^-1 = t_{zeta l}, d t_l d^-1 = t_l; SNF of the abelianized relation matrix on (a, d, t1, t2) gives Z^2 + T_p",
+   "method": "exact rational affine maps (sympy matrices); sympy SNF",
+   "result": "holds",
+   "kind": "exact lattice computation",
+   "executed": "exact finite check",
+   "premises": "That these elements generate the deck group of the universal cover C^2 -> S_p, with only these relations, is the source's description (geometry.tex:104-115, N02); H_1 = pi_1^ab (Hurewicz) turns the abelianization into H_1.",
+   "printed_fragments": [
+    {
+     "file": "geometry.tex",
+     "lines": [
+      115,
+      115
+     ],
+     "text": "$\\Lambda_p\\rtimes\\Z^2$, and its abelianization is"
+    },
+    {
+     "file": "geometry.tex",
+     "lines": [
+      119,
+      119
+     ],
+     "text": "\\Z^2\\oplus\\Lambda_p/(\\zeta_p-1)\\Lambda_p."
+    }
+   ]
+  },
+  {
+   "id": "S04",
+   "location": "geometry.tex:130-141",
+   "statement": "p chi(S_p) = chi(E x E_p) = 0, ranks 1, 2, 2, 1 in degrees 0, 1, 3, 4, so rank H_2 = 2; total Betti number eight",
+   "verified_form": "chi(T^4) = sum (-1)^k C(4,k) = 0; chi(S_p) = 0; 1 - 2 + b_2 - 2 + 1 = 0 gives b_2 = 2; b(S_p) = 8",
+   "method": "exact integer arithmetic",
+   "result": "holds",
+   "kind": "algebraic step",
+   "executed": "exact arithmetic",
+   "premises": "rank H_1 = 2 from the S03 abelianization; H_0 = H_4 = Z from connectedness and orientation; multiplicativity of chi under the free degree-p cover and the duality and universal-coefficient identifications Tor H_2 = Tor H_1, H_3 = Z^2 (geometry.tex:130-137, N03). S05 recomputes all of H_*(S_p) by another route.",
+   "printed_fragments": [
+    {
+     "file": "geometry.tex",
+     "lines": [
+      139,
+      139
+     ],
+     "text": "$p\\chi(S_p)=\\chi(E\\times E_p)=0$. The ranks already computed in degrees"
+    },
+    {
+     "file": "geometry.tex",
+     "lines": [
+      58,
+      58
+     ],
+     "text": "In particular, each surface has total Betti number eight."
+    }
+   ]
+  },
+  {
+   "id": "S05",
+   "location": "geometry.tex:48-57",
+   "statement": "(added) H_*(S_p) = Z, Z^2 + T_p, Z^2 + T_p, Z^2, Z recomputed without duality",
+   "verified_form": "S_p = (mapping torus of zeta_p on E_p) x S^1; cellular chains of the minimal torus with chain map (1, Z_p, det Z_p), the algebraic mapping torus Cone(1 - f), tensored with the circle; d^2 = 0; SNF of every boundary matrix gives exactly geometry.tex:50-57 for p = 2, 3",
+   "method": "sympy SNF of the boundary matrices",
+   "result": "holds",
+   "kind": "consistency check (added)",
+   "executed": "exact finite check",
+   "premises": "The product decomposition S_p = T(zeta_p) x S^1 and the cellular chain complex of a mapping torus, with the gluing convention and the monodromy direction of PROOF.md section 1 (the other direction gives the same Smith factors); torsion of H_n read from the SNF of the boundary matrix into C_n (PROOF.md section 1).",
+   "printed_fragments": [
+    {
+     "file": "geometry.tex",
+     "lines": [
+      53,
+      53
+     ],
+     "text": "\\Z^2\\oplus T_p,&i=1,2,"
+    }
+   ]
+  },
+  {
+   "id": "S06",
+   "location": "geometry.tex:144-155",
+   "statement": "Z_2 = S_2 and Z_3 = S_3 x CP^1 x CP^1 have complex dimensions 2 and 4; the CP^1 factors put the 3-torsion at shifts 0, 2, 4 with multiplicities 1, 2, 1; b(S_2) = b(S_3) = 8 and b(Z_3) = 32",
+   "verified_form": "full Kunneth (with Tor terms, which vanish) for S_3 x CP^1 x CP^1; dimensions from top degrees; Z/3 multiplicities in degrees 1+2k and 2+2k are 1, 2, 1 for k = 0, 1, 2; b = 8, 8, 32",
+   "method": "graded-group arithmetic (check.py)",
+   "result": "holds",
+   "kind": "count from building blocks",
+   "executed": "exact computation",
+   "premises": "H_*(S_p) has ranks 1, 2, 2, 2, 1 (Lemma geo:surfaces, geometry.tex:41-58); the torsion T_p in degrees 1 and 2 is computed from the lattice (S02, S03), and the identification Tor H_2 = Tor H_1 is the source's duality argument (N03). H_*(CP^n) = Z in even degrees 0..2n (standard) is an input. The integral Kunneth theorem is used as stated (counts.tex:55-61); the script computes all its Tor terms on cyclic summands. The groups are those of closed, connected, oriented manifolds (the source's statements), so the top nonzero degree with H = Z is the real dimension.",
+   "printed_fragments": [
+    {
+     "file": "geometry.tex",
+     "lines": [
+      147,
+      147
+     ],
+     "text": "Z_2=S_2,\\qquad Z_3=S_3\\times\\CP^1\\times\\CP^1."
+    },
+    {
+     "file": "geometry.tex",
+     "lines": [
+      152,
+      152
+     ],
+     "text": "shifts by $0,2,4$, with multiplicities $1,2,1$"
+    },
+    {
+     "file": "counts.tex",
+     "lines": [
+      19,
+      19
+     ],
+     "text": "$b(Z_3)=32$"
+    }
+   ]
+  },
+  {
+   "id": "S07",
+   "location": "geometry.tex:62-71",
+   "statement": "a degree-three line bundle on an elliptic curve has three sections and embeds the curve in CP^2; the Segre product lands in CP^8",
+   "verified_form": "h^0 = deg - g + 1 with g = 1 for deg > 0: degrees 3, 2, 1 give 3, 2, 1 (each point lowers h^0 by one); 3*3 - 1 = 8",
+   "method": "exact integer arithmetic",
+   "result": "holds",
+   "kind": "algebraic step",
+   "executed": "exact arithmetic",
+   "premises": "Riemann-Roch on a genus-1 curve and the very-ampleness criterion; the embedding and the Sym^p construction (geometry.tex:61-102) are not checked (N01).",
+   "printed_fragments": [
+    {
+     "file": "geometry.tex",
+     "lines": [
+      63,
+      63
+     ],
+     "text": "of degree three on an elliptic curve has three independent sections."
+    },
+    {
+     "file": "geometry.tex",
+     "lines": [
+      70,
+      70
+     ],
+     "text": "\\iota_p:E\\times E_p\\hookrightarrow\\CP^8."
+    }
+   ]
+  },
+  {
+   "id": "P01",
+   "location": "geometry.tex:165-204",
+   "statement": "the parameter space of secant lines (a projective bundle over V_a x V_b) has dimension dim V_a + dim V_b + 1 <= 2d+1 < D, and that of tangent lines 2e <= 2d < D; with d = 4 the centers embed in CP^9 (geometry.tex:374)",
+   "verified_form": "for d = 0..12, D = 2d+2..2d+41 and all 0 <= e_a, e_b <= d: e_a + e_b + 1 <= 2d+1 < D and 2e <= 2d < D; slack identity (2d+1) - (e_a+e_b+1) = (d-e_a) + (d-e_b); max(dim Z_2, dim Z_3) = 4 and 2*4+1 = 9. These are the dimensions of the two parameter spaces; their images in CP^D can be smaller, which only helps. The loops are instances of the linear inequalities of PROOF.md section 6",
+   "method": "exhaustive integer loops; sympy identity",
+   "result": "holds",
+   "kind": "algebraic step",
+   "executed": "exact finite check and a linear identity",
+   "premises": "Sard's theorem, the injectivity and immersion argument, and the iteration of projections (geometry.tex:173-219, N04).",
+   "printed_fragments": [
+    {
+     "file": "geometry.tex",
+     "lines": [
+      191,
+      191
+     ],
+     "text": "\\dim_{\\C}V_\\alpha+\\dim_{\\C}V_\\beta+1\\leq2d+1<D."
+    },
+    {
+     "file": "geometry.tex",
+     "lines": [
+      203,
+      203
+     ],
+     "text": "Its domain has complex dimension $2e\\leq2d<D$"
+    },
+    {
+     "file": "geometry.tex",
+     "lines": [
+      374,
+      374
+     ],
+     "text": "Apply Lemma~\\ref{geo:projection} with $d=4$"
+    }
+   ]
+  },
+  {
+   "id": "B01",
+   "location": "geometry.tex:346-348",
+   "statement": "duality in degree 2n - i turns the center summands into H_{i-2c+2j}(Z); replacing j by c - j gives H_{i-2j}(Z)",
+   "verified_form": "the identity 2(n-c) - ((2n-i) - 2j) = i - 2c + 2j symbolically; the reindexing j -> c-j on {1..c-1} with i - 2c + 2(c-j) = i - 2j for n = 2..12, c = 2..n, i = 0..2n (the general argument is PROOF.md section 6)",
+   "method": "exhaustive integer loops; sympy identity",
+   "result": "holds",
+   "kind": "algebraic step",
+   "executed": "exact finite check and a symbolic identity",
+   "premises": "Integral Poincare duality on the closed oriented manifolds A^ and Z, and the cohomological splitting geometry.tex:342-345 (N05).",
+   "printed_fragments": [
+    {
+     "file": "geometry.tex",
+     "lines": [
+      347,
+      347
+     ],
+     "text": "into $H_{i-2c+2j}(Z;\\Z)$. Replacing $j$ by $c-j$ gives"
+    }
+   ]
+  },
+  {
+   "id": "B02",
+   "location": "geometry.tex:357-383",
+   "statement": "X_m is CP^9 blown up along m copies of Z_2 and of Z_3, of codimensions seven and five, with shifts r = 1..6 and r = 1..4",
+   "verified_form": "codimensions 9 - 2 = 7 and 9 - 4 = 5; shift ranges 1..c-1 have 6 and 4 elements; real codimension 2c >= 4 (geometry.tex:275); top shifted degree 2 dim Z + 2(c-1) = 16 <= 18",
+   "method": "exact integer arithmetic",
+   "result": "holds",
+   "kind": "algebraic step",
+   "executed": "exact arithmetic",
+   "premises": "The integral blow-up formula (Proposition geo:blowup, geometry.tex:230-244) is taken from the source (N05). The existence of the disjoint embedding of the centers in CP^9 (Lemma geo:projection, N04) is taken from the source.",
+   "printed_fragments": [
+    {
+     "file": "geometry.tex",
+     "lines": [
+      379,
+      379
+     ],
+     "text": "always seven and five."
+    },
+    {
+     "file": "geometry.tex",
+     "lines": [
+      367,
+      367
+     ],
+     "text": "\\bigoplus_{r=1}^{6}H_{i-2r}(Z_2;\\Z)"
+    },
+    {
+     "file": "geometry.tex",
+     "lines": [
+      368,
+      368
+     ],
+     "text": "\\bigoplus_{r=1}^{4}H_{i-2r}(Z_3;\\Z)"
+    },
+    {
+     "file": "geometry.tex",
+     "lines": [
+      275,
+      275
+     ],
+     "text": "$2c\\geq4$"
+    }
+   ]
+  },
+  {
+   "id": "X01",
+   "location": "counts.tex:15-22",
+   "statement": "b(X_m) = 10 + m(6*8 + 4*32) = 10 + 176m",
+   "verified_form": "total rank of H_*(X_m) built by the blow-up formula is 10 + 176m as an affine form in m; (c-1) b(Z) summed over the two centers is 6*8 + 4*32 = 176; explicit at m = 1..5",
+   "method": "graded-group arithmetic, sympy",
+   "result": "holds",
+   "kind": "count from building blocks",
+   "executed": "symbolic in m (sympy, affine forms); at m = 1..5 the total rank of the groups built with integer multiplicities",
+   "premises": "H_*(S_p) has ranks 1, 2, 2, 2, 1 (Lemma geo:surfaces, geometry.tex:41-58); the torsion T_p in degrees 1 and 2 is computed from the lattice (S02, S03), and the identification Tor H_2 = Tor H_1 is the source's duality argument (N03). H_*(CP^n) = Z in even degrees 0..2n (standard) is an input. The integral blow-up formula (Proposition geo:blowup, geometry.tex:230-244) is taken from the source (N05). The existence of the disjoint embedding of the centers in CP^9 (Lemma geo:projection, N04) is taken from the source. The centers are those of S06.",
+   "printed_fragments": [
+    {
+     "file": "counts.tex",
+     "lines": [
+      22,
+      22
+     ],
+     "text": "b(X_m)=10+m(6\\cdot8+4\\cdot32)=10+176m."
+    }
+   ]
+  },
+  {
+   "id": "X02",
+   "location": "counts.tex:36-42",
+   "statement": "(u+u^2+u^3+u^4)(1+2u+u^2) = u+3u^2+4u^3+4u^4+3u^5+u^6",
+   "verified_form": "the printed product expands to the printed sum, and so does the product of the computed shift polynomial sum_{r=1}^{c-1} u^r (c = 5) with the computed generating polynomial of the 3-torsion of Z_3",
+   "method": "sympy polynomial expansion",
+   "result": "holds",
+   "kind": "count from building blocks",
+   "executed": "polynomial identity",
+   "premises": "H_*(S_p) has ranks 1, 2, 2, 2, 1 (Lemma geo:surfaces, geometry.tex:41-58); the torsion T_p in degrees 1 and 2 is computed from the lattice (S02, S03), and the identification Tor H_2 = Tor H_1 is the source's duality argument (N03). The integral blow-up formula (Proposition geo:blowup, geometry.tex:230-244) is taken from the source (N05). The center Z_3 is that of S06.",
+   "printed_fragments": [
+    {
+     "file": "counts.tex",
+     "lines": [
+      40,
+      40
+     ],
+     "text": "(u+u^2+u^3+u^4)(1+2u+u^2)"
+    },
+    {
+     "file": "counts.tex",
+     "lines": [
+      41,
+      41
+     ],
+     "text": "=u+3u^2+4u^3+4u^4+3u^5+u^6."
+    }
+   ]
+  },
+  {
+   "id": "X03",
+   "location": "counts.tex:25-44",
+   "statement": "Tor H_{1+2j}(X_m) = Tor H_{2+2j}(X_m) = (Z/2)^{m a_j} + (Z/3)^{m q_j}, a = (2,2,2,2,2,2), q = (1,3,4,4,3,1); this accounts for all torsion",
+   "verified_form": "per-degree torsion of H_*(X_m): 2-rank a_j m and 3-rank q_j m in degrees 1+2j and 2+2j (j = 1..6), only orders 2 and 3, no torsion in any other degree; explicit at m = 1..5",
+   "method": "graded-group arithmetic, sympy",
+   "result": "holds",
+   "kind": "count from building blocks",
+   "executed": "symbolic in m (sympy, affine forms); at m = 1..5 the cyclic multiplicities of the groups built with integer multiplicities",
+   "premises": "H_*(S_p) has ranks 1, 2, 2, 2, 1 (Lemma geo:surfaces, geometry.tex:41-58); the torsion T_p in degrees 1 and 2 is computed from the lattice (S02, S03), and the identification Tor H_2 = Tor H_1 is the source's duality argument (N03). H_*(CP^n) = Z in even degrees 0..2n (standard) is an input. The integral blow-up formula (Proposition geo:blowup, geometry.tex:230-244) is taken from the source (N05). The existence of the disjoint embedding of the centers in CP^9 (Lemma geo:projection, N04) is taken from the source. The centers are those of S06.",
+   "printed_fragments": [
+    {
+     "file": "counts.tex",
+     "lines": [
+      30,
+      30
+     ],
+     "text": "\\cong(\\Z/2)^{ma_j}\\oplus(\\Z/3)^{mq_j},"
+    },
+    {
+     "file": "counts.tex",
+     "lines": [
+      34,
+      34
+     ],
+     "text": "a=(2,2,2,2,2,2),\\qquad q=(1,3,4,4,3,1),"
+    },
+    {
+     "file": "counts.tex",
+     "lines": [
+      44,
+      44
+     ],
+     "text": "accounts for all torsion"
+    }
+   ]
+  },
+  {
+   "id": "X04",
+   "location": "counts.tex:10-11",
+   "statement": "(added) the computed groups are consistent with simple connectivity and Poincare duality",
+   "verified_form": "for X_m, C_m, M_m (D = 18, 20, 22): H_0 = Z, H_1 = 0, rank H_i = rank H_{D-i}, Tor H_i = Tor H_{D-1-i} as affine forms in m; chi = 10, 20, 80 with no m term",
+   "method": "graded-group arithmetic, sympy",
+   "result": "holds",
+   "kind": "consistency check (added)",
+   "executed": "symbolic in m",
+   "premises": "The groups of X_m are those of X01 to X03: H_*(CP^9), the centers of S06 and the blow-up decomposition. C_m and M_m are the Kunneth products of K02. Duality and the universal coefficient theorem for closed oriented manifolds; simple connectivity is the source's (geometry.tex:274-281). This tests the bookkeeping, not those theorems.",
+   "printed_fragments": [
+    {
+     "file": "counts.tex",
+     "lines": [
+      10,
+      10
+     ],
+     "text": "Both products are simply connected"
+    }
+   ]
+  },
+  {
+   "id": "Y01",
+   "location": "dynamics.tex:198-274",
+   "statement": "the half-turn fixes the four centers; weights (1,1), (1,-1), (-1,1), (-1,-1); relative weight +-2 when the signs differ; the value at t = 1/2 is the identity on each exceptional line, and the lift is (l, v) -> (l, -v); k/2 has time-one map g_Y",
+   "verified_form": "z -> -z fixes only 0 in each chart (sympy solve); chart weights +1 at 0 and -1 at infinity (w = 1/z); beta - alpha = 0, -2, 2, 0; e^{2 pi i alpha/2} = (-1)^alpha equals (-1)^beta (identity on the line) and equals -1 (normal action -I); time 1 of V/2 = time 1/2 of V",
+   "method": "sympy exact roots of unity and chart algebra",
+   "result": "holds",
+   "kind": "exact lattice computation",
+   "executed": "exact computation",
+   "premises": "The local model of the blow-up at a fixed point (the tautological line bundle over the projectivized tangent plane, with the induced linear action), the equivariant isomorphism with Y off the exceptional curves, and the identification of the -1 eigenspace with the symplectic normal of the fixed curve; the circle action lifts and is Hamiltonian for an averaged Kahler form (dynamics.tex:233-244, N10).",
+   "printed_fragments": [
+    {
+     "file": "dynamics.tex",
+     "lines": [
+      250,
+      250
+     ],
+     "text": "(1,1),\\quad(1,-1),\\quad(-1,1),\\quad(-1,-1)."
+    },
+    {
+     "file": "dynamics.tex",
+     "lines": [
+      259,
+      259
+     ],
+     "text": "$\\beta-\\alpha=\\pm2$"
+    },
+    {
+     "file": "dynamics.tex",
+     "lines": [
+      267,
+      267
+     ],
+     "text": "(\\ell,v)\\longmapsto(\\ell,-v)."
+    },
+    {
+     "file": "dynamics.tex",
+     "lines": [
+      244,
+      244
+     ],
+     "text": "Hamiltonian $k/2$ has time-one map $g_Y$."
+    }
+   ]
+  },
+  {
+   "id": "Y02",
+   "location": "dynamics.tex:215-280",
+   "statement": "H_*(Y) = Z, 0, Z^6, 0, Z, so e = (1,6,1)",
+   "verified_form": "the blow-up formula at four points (codimension 2, shift j = 1) applied to CP^1 x CP^1 gives ranks 1, 0, 6, 0, 1 and no torsion",
+   "method": "graded-group arithmetic",
+   "result": "holds",
+   "kind": "count from building blocks",
+   "executed": "exact computation",
+   "premises": "H_*(CP^1 x CP^1) is free with ranks 1, 2, 1; Y is its blow-up at four points (dynamics.tex:202-223). The integral blow-up formula (Proposition geo:blowup, geometry.tex:230-244) is taken from the source (N05).",
+   "printed_fragments": [
+    {
+     "file": "dynamics.tex",
+     "lines": [
+      220,
+      220
+     ],
+     "text": "\\Z^6,&i=2,"
+    },
+    {
+     "file": "dynamics.tex",
+     "lines": [
+      279,
+      279
+     ],
+     "text": "Four blow-ups give"
+    },
+    {
+     "file": "counts.tex",
+     "lines": [
+      62,
+      62
+     ],
+     "text": "gives $e=(1,6,1)$"
+    }
+   ]
+  },
+  {
+   "id": "Y03",
+   "location": "dynamics.tex:208-212",
+   "statement": "(added) chi(Y) = 8 equals the Euler characteristic of the half-turn's fixed locus",
+   "verified_form": "chi(Y) = 8 = 4 chi(CP^1)",
+   "method": "exact integer arithmetic",
+   "result": "holds",
+   "kind": "consistency check (added)",
+   "executed": "exact arithmetic",
+   "premises": "The fixed set of g_Y is the four exceptional curves (Y01 and dynamics.tex:208-212). Lefschetz: g_Y is isotopic to the identity, so L(g_Y) = chi(Y), and for this involution L(g_Y) = chi(Fix g_Y). The check confirms the counts agree; it does not prove the fixed set.",
+   "printed_fragments": [
+    {
+     "file": "dynamics.tex",
+     "lines": [
+      210,
+      210
+     ],
+     "text": "has fixed locus precisely the four exceptional curves"
+    }
+   ]
+  },
+  {
+   "id": "K01",
+   "location": "morse.tex:186-193",
+   "statement": "d((Z/p)^a + (Z/q)^b) = max(a,b) for distinct primes p, q",
+   "verified_form": "for (p,q) in {(2,3), (2,5), (3,5)} and 0 <= a, b <= 8, the diagonal matrix with a entries equal to p and b entries equal to q has max(a,b) nonunit invariant factors; the gcd/lcm reduction agrees with sympy's SNF for a, b <= 4; for a single prime (p = q = 2, a = b = 1..5) the count is a + b",
+   "method": "gcd/lcm diagonal reduction and sympy SNF",
+   "result": "holds",
+   "kind": "count from building blocks",
+   "executed": "exact finite check",
+   "premises": "d(T) = number of nonunit invariant factors (structure theorem). The general statement, for all a, b and distinct primes, is the CRT argument of morse.tex:192-193 (PROOF.md section 2); the loops are instances.",
+   "printed_fragments": [
+    {
+     "file": "morse.tex",
+     "lines": [
+      189,
+      189
+     ],
+     "text": "d\\bigl((\\Z/p)^a\\oplus(\\Z/q)^b\\bigr)=\\max(a,b),"
+    },
+    {
+     "file": "counts.tex",
+     "lines": [
+      49,
+      49
+     ],
+     "text": "d\\bigl((\\Z/2)^a\\oplus(\\Z/3)^q\\bigr)=\\max(a,q)."
+    },
+    {
+     "file": "introduction.tex",
+     "lines": [
+      121,
+      121
+     ],
+     "text": "d\\bigl((\\Z/2)^a\\oplus(\\Z/3)^q\\bigr)=\\max(a,q)."
+    }
+   ]
+  },
+  {
+   "id": "K02",
+   "location": "counts.tex:54-62",
+   "statement": "Kunneth replaces a and q by their convolutions with e = (1,1) or (1,6,1); there are no additional Kunneth torsion terms",
+   "verified_form": "the full Kunneth formula for X_m x CP^1 and X_m x Y has no Tor terms (symbolic and m = 1..5), and the 2- and 3-profiles of C_m and M_m equal e * a and e * q",
+   "method": "graded-group arithmetic",
+   "result": "holds",
+   "kind": "count from building blocks",
+   "executed": "symbolic in m (sympy, affine forms); at m = 1..5 the Tor terms of the explicit Kunneth products",
+   "premises": "The groups of X_m are those of X01 to X03: H_*(CP^9), the centers of S06 and the blow-up decomposition. The integral Kunneth theorem is used as stated (counts.tex:55-61); the script computes all its Tor terms on cyclic summands. H_*(CP^n) = Z in even degrees 0..2n (standard) is an input. H_*(CP^1 x CP^1) is free with ranks 1, 2, 1; Y is its blow-up at four points (dynamics.tex:202-223). H_*(Y) is that of Y02.",
+   "printed_fragments": [
+    {
+     "file": "counts.tex",
+     "lines": [
+      61,
+      61
+     ],
+     "text": "There are no additional Künneth torsion terms."
+    }
+   ]
+  },
+  {
+   "id": "K03",
+   "location": "counts.tex:66-86",
+   "statement": "C_m: 2-primary (2,4,4,4,4,4,2) sum 24, 3-primary (1,4,7,8,7,4,1) sum 32, generators (2,4,7,8,7,4,2) sum 34, in each degree list",
+   "verified_form": "per-degree p-ranks and generator counts of H_*(C_m) divided by m, identical in the odd and even lists; generator counts by SNF at m = 1..5",
+   "method": "graded-group arithmetic; gcd/lcm SNF",
+   "result": "holds",
+   "kind": "count from building blocks",
+   "executed": "symbolic in m (sympy, affine forms) (generator count = dominating p-rank); at m = 1..5 every generator count is the number of nonunit invariant factors of the degree's diagonal relation matrix (gcd/lcm reduction, cross-checked against sympy's SNF in K01)",
+   "premises": "The groups of C_m from K02. d(T) is the number of nonunit invariant factors of T (structure theorem), equivalently the largest p-rank; check.py evaluates it by SNF at m = 1..5 and as the dominating p-rank symbolically.",
+   "printed_fragments": [
+    {
+     "file": "counts.tex",
+     "lines": [
+      73,
+      73
+     ],
+     "text": "$C_m$, $2$-primary & $(2,4,4,4,4,4,2)$ & $24$"
+    },
+    {
+     "file": "counts.tex",
+     "lines": [
+      74,
+      74
+     ],
+     "text": "$C_m$, $3$-primary & $(1,4,7,8,7,4,1)$ & $32$"
+    },
+    {
+     "file": "counts.tex",
+     "lines": [
+      75,
+      75
+     ],
+     "text": "$C_m$, generators & $(2,4,7,8,7,4,2)$ & $34$"
+    },
+    {
+     "file": "counts.tex",
+     "lines": [
+      84,
+      84
+     ],
+     "text": "once in odd degrees and once in even degrees"
+    }
+   ]
+  },
+  {
+   "id": "K04",
+   "location": "counts.tex:66-86",
+   "statement": "M_m: 2-primary (2,14,16,16,16,16,14,2) sum 96, 3-primary (1,9,23,31,31,23,9,1) sum 128, generators (2,14,23,31,31,23,14,2) sum 140",
+   "verified_form": "as K03 for H_*(M_m)",
+   "method": "graded-group arithmetic; gcd/lcm SNF",
+   "result": "holds",
+   "kind": "count from building blocks",
+   "executed": "symbolic in m (sympy, affine forms) (generator count = dominating p-rank); at m = 1..5 every generator count is the number of nonunit invariant factors of the degree's diagonal relation matrix (gcd/lcm reduction, cross-checked against sympy's SNF in K01)",
+   "premises": "The groups of M_m from K02. d(T) is the number of nonunit invariant factors of T (structure theorem), equivalently the largest p-rank; check.py evaluates it by SNF at m = 1..5 and as the dominating p-rank symbolically.",
+   "printed_fragments": [
+    {
+     "file": "counts.tex",
+     "lines": [
+      77,
+      77
+     ],
+     "text": "$M_m$, $2$-primary & $(2,14,16,16,16,16,14,2)$ & $96$"
+    },
+    {
+     "file": "counts.tex",
+     "lines": [
+      78,
+      78
+     ],
+     "text": "$M_m$, $3$-primary & $(1,9,23,31,31,23,9,1)$ & $128$"
+    },
+    {
+     "file": "counts.tex",
+     "lines": [
+      79,
+      79
+     ],
+     "text": "$M_m$, generators & $(2,14,23,31,31,23,14,2)$ & $140$"
+    }
+   ]
+  },
+  {
+   "id": "K05",
+   "location": "counts.tex:90-94",
+   "statement": "sum_i t_i(C_m) = 2*34m = 68m, sum_i t_i(M_m) = 2*140m = 280m",
+   "verified_form": "sum over all degrees of the per-degree generator counts: 68m and 280m; explicit at m = 1..5",
+   "method": "graded-group arithmetic; gcd/lcm SNF",
+   "result": "holds",
+   "kind": "count from building blocks",
+   "executed": "symbolic in m (sympy, affine forms) (generator count = dominating p-rank); at m = 1..5 every generator count is the number of nonunit invariant factors of the degree's diagonal relation matrix (gcd/lcm reduction, cross-checked against sympy's SNF in K01)",
+   "premises": "The per-degree generator counts of K03 and K04. d(T) is the number of nonunit invariant factors of T (structure theorem), equivalently the largest p-rank; check.py evaluates it by SNF at m = 1..5 and as the dominating p-rank symbolically.",
+   "printed_fragments": [
+    {
+     "file": "counts.tex",
+     "lines": [
+      92,
+      92
+     ],
+     "text": "\\sum_i t_i(C_m)&=2\\cdot34m=68m,&"
+    },
+    {
+     "file": "counts.tex",
+     "lines": [
+      93,
+      93
+     ],
+     "text": "\\sum_i t_i(M_m)&=2\\cdot140m=280m."
+    }
+   ]
+  },
+  {
+   "id": "K06",
+   "location": "counts.tex:95-99",
+   "statement": "b(C_m) = 2b(X_m), b(M_m) = 8b(X_m); lambda(C_m) = 20 + 488m, lambda(M_m) = 80 + 1968m",
+   "verified_form": "free ranks from the products; lambda = b + 2 sum_i t_i (introduction.tex:103-109) evaluated symbolically and at m = 1..5",
+   "method": "graded-group arithmetic; gcd/lcm SNF",
+   "result": "holds",
+   "kind": "count from building blocks",
+   "executed": "symbolic in m (sympy, affine forms) (generator count = dominating p-rank); at m = 1..5 every generator count is the number of nonunit invariant factors of the degree's diagonal relation matrix (gcd/lcm reduction, cross-checked against sympy's SNF in K01)",
+   "premises": "The free ranks of X01 and K02 and the generator sums of K05; lambda = b + 2 sum t_i is the source's definition (introduction.tex:103-109). d(T) is the number of nonunit invariant factors of T (structure theorem), equivalently the largest p-rank; check.py evaluates it by SNF at m = 1..5 and as the dominating p-rank symbolically.",
+   "printed_fragments": [
+    {
+     "file": "counts.tex",
+     "lines": [
+      95,
+      95
+     ],
+     "text": "The free ranks are $b(C_m)=2b(X_m)$ and $b(M_m)=8b(X_m)$, so"
+    },
+    {
+     "file": "counts.tex",
+     "lines": [
+      97,
+      97
+     ],
+     "text": "\\lambda(C_m)=20+488m,\\qquad"
+    },
+    {
+     "file": "counts.tex",
+     "lines": [
+      98,
+      98
+     ],
+     "text": "\\lambda(M_m)=80+1968m."
+    }
+   ]
+  },
+  {
+   "id": "K07",
+   "location": "counts.tex:100-105",
+   "statement": "per-prime totals of M_m are four times those of C_m; relative to the 3-primary row the maximum adds 2m (C_m) and 12m (M_m) per parity; (12 - 4*2)m = 4m",
+   "verified_form": "96 = 4*24 and 128 = 4*32; 34 - 32 = 2 and 140 - 128 = 12; 12 - 4*2 = 4 = 140 - 4*34",
+   "method": "integer arithmetic on the rows of K03, K04",
+   "result": "holds",
+   "kind": "count from building blocks",
+   "executed": "exact arithmetic on the computed rows",
+   "premises": "The rows computed in K03 and K04.",
+   "printed_fragments": [
+    {
+     "file": "counts.tex",
+     "lines": [
+      103,
+      103
+     ],
+     "text": "adds $2m$ generators per parity for $C_m$ and $12m$ for $M_m$. Thus the"
+    },
+    {
+     "file": "counts.tex",
+     "lines": [
+      105,
+      105
+     ],
+     "text": "$(12-4\\cdot2)m=4m$ per parity."
+    }
+   ]
+  },
+  {
+   "id": "K08",
+   "location": "counts.tex:107-110",
+   "statement": "lambda(M_m) - 4 lambda(C_m) = 2(280 - 4*68)m = 16m",
+   "verified_form": "the affine form lambda(M_m) - 4 lambda(C_m) is 16m; 2(280 - 4*68) = 16; explicit at m = 1..5 with SNF generator counts",
+   "method": "graded-group arithmetic; gcd/lcm SNF",
+   "result": "holds",
+   "kind": "count from building blocks",
+   "executed": "symbolic in m (sympy, affine forms) (generator count = dominating p-rank); at m = 1..5 every generator count is the number of nonunit invariant factors of the degree's diagonal relation matrix (gcd/lcm reduction, cross-checked against sympy's SNF in K01)",
+   "premises": "lambda(C_m), lambda(M_m) as in K06. d(T) is the number of nonunit invariant factors of T (structure theorem), equivalently the largest p-rank; check.py evaluates it by SNF at m = 1..5 and as the dominating p-rank symbolically.",
+   "printed_fragments": [
+    {
+     "file": "counts.tex",
+     "lines": [
+      109,
+      109
+     ],
+     "text": "=2(280-4\\cdot68)m=16m."
+    },
+    {
+     "file": "introduction.tex",
+     "lines": [
+      153,
+      153
+     ],
+     "text": "\\lambda(X_m\\times Y)-4\\lambda(X_m\\times\\CP^1)=16m"
+    }
+   ]
+  },
+  {
+   "id": "T01",
+   "location": "counts.tex:4-11",
+   "statement": "C_m and M_m have real dimensions 20 and 22, at least 9",
+   "verified_form": "top nonzero degree of the computed homology is 18, 20, 22 with H_D = Z; 20, 22 >= 9",
+   "method": "graded-group arithmetic",
+   "result": "holds",
+   "kind": "count from building blocks",
+   "executed": "exact computation",
+   "premises": "The groups of X01 to X03 and K02. The groups are those of closed, connected, oriented manifolds (the source's statements), so the top nonzero degree with H = Z is the real dimension.",
+   "printed_fragments": [
+    {
+     "file": "counts.tex",
+     "lines": [
+      10,
+      10
+     ],
+     "text": "of real dimensions $20$"
+    },
+    {
+     "file": "counts.tex",
+     "lines": [
+      118,
+      118
+     ],
+     "text": "real dimensions are at least $9$"
+    }
+   ]
+  },
+  {
+   "id": "T02",
+   "location": "counts.tex:114-120",
+   "statement": "an ordinary Morse function h_m on C_m with r_i + t_i + t_{i-1} critical points of index i, 20 + 488m in total",
+   "verified_form": "c_i = r_i + t_i + t_{i-1} for i = 0..20 as affine forms; sum c_i = lambda(C_m) = 20 + 488m; c_0 = c_20 = 1, c_1 = c_19 = 0; alternating sum chi(C_m) = 20",
+   "method": "graded-group arithmetic, sympy",
+   "result": "holds",
+   "kind": "count from building blocks",
+   "executed": "symbolic in m",
+   "premises": "The groups of C_m from K02 and the counts t_i of K03. That an ordinary Morse function with exactly r_i + t_i + t_{i-1} critical points of index i exists is Smale's index-by-index realization as stated in Theorem morse:equality (morse.tex:160-184, handles.tex; N08); SM = lambda alone does not prescribe the indices.",
+   "printed_fragments": [
+    {
+     "file": "counts.tex",
+     "lines": [
+      119,
+      119
+     ],
+     "text": "$h_m$ on $C_m$ with $20+488m$ critical points"
+    },
+    {
+     "file": "morse.tex",
+     "lines": [
+      164,
+      164
+     ],
+     "text": "r_i(W)+t_i(W)+t_{i-1}(W)"
+    }
+   ]
+  },
+  {
+   "id": "T03",
+   "location": "counts.tex:122-129",
+   "statement": "4 #Crit(h_m) = 80 + 1952m fixed points",
+   "verified_form": "number of fixed components (four, from Y01) times lambda(C_m) = 80 + 1952m",
+   "method": "sympy",
+   "result": "holds",
+   "kind": "count from building blocks",
+   "executed": "symbolic in m",
+   "premises": "The four fixed centers of Y01 give four fixed components X_m x (exceptional curve), each a copy of C_m, through the geometric facts named in Y01. Corollary dyn:product: the perturbed involution has exactly 4 #Crit(h) nondegenerate fixed points (dynamics.tex:74-310; not checked, N09, N10). SM(W) = lambda(W) for closed simply connected W of dimension >= 9 (Proposition morse:stable-lower and Theorem morse:equality, morse.tex:45-184, handles.tex; not checked, N07, N08).",
+   "printed_fragments": [
+    {
+     "file": "counts.tex",
+     "lines": [
+      125,
+      125
+     ],
+     "text": "4\\#\\Crit(h_m)=80+1952m"
+    },
+    {
+     "file": "dynamics.tex",
+     "lines": [
+      296,
+      296
+     ],
+     "text": "=4\\,\\#\\Crit(h)."
+    }
+   ]
+  },
+  {
+   "id": "T04",
+   "location": "counts.tex:131-137",
+   "statement": "(SM - Fix)/SM = 16m/(80+1968m) = m/(5+123m) >= 1/128, equivalent to m >= 1",
+   "verified_form": "the computed ratio cancels to m/(5+123m); its difference with 1/128 is 5(m-1)/(128(5+123m)), with positive denominator for m >= 0; exact comparison at m = 0..5",
+   "method": "sympy cancel; exact rationals",
+   "result": "holds",
+   "kind": "algebraic step",
+   "executed": "symbolic in m and exact at m = 0..5",
+   "premises": "SM(M_m) = lambda(M_m) (N07, N08) and #Fix = 4 lambda(C_m), with the values of K06 and T03.",
+   "printed_fragments": [
+    {
+     "file": "counts.tex",
+     "lines": [
+      134,
+      134
+     ],
+     "text": "=\\frac{16m}{80+1968m}"
+    },
+    {
+     "file": "counts.tex",
+     "lines": [
+      135,
+      135
+     ],
+     "text": "=\\frac{m}{5+123m}\\geq\\frac1{128},"
+    },
+    {
+     "file": "counts.tex",
+     "lines": [
+      137,
+      137
+     ],
+     "text": "where the inequality is equivalent to $m\\geq1$."
+    }
+   ]
+  },
+  {
+   "id": "T05",
+   "location": "counts.tex:138-140",
+   "statement": "m = max{1, ceil((R-80)/1968)} gives SM(M_m) >= R",
+   "verified_form": "80 + 1968m >= R for every R = k/8, 1 <= k <= 80000, and every R = 80 + 1968k + e, 1 <= k <= 200, e in {-1, -1/1000, 0, 1/1000}, with exact ceilings",
+   "method": "exact Fraction arithmetic",
+   "result": "holds",
+   "kind": "algebraic step",
+   "executed": "exact finite check",
+   "premises": "SM(M_m) = lambda(M_m) = 80 + 1968m (K06; N07, N08). For all real R > 0 the written argument is PROOF.md section 4 (m >= (R-80)/1968); the samples are instances.",
+   "printed_fragments": [
+    {
+     "file": "counts.tex",
+     "lines": [
+      139,
+      139
+     ],
+     "text": "$m=\\max\\{1,\\lceil(R-80)/1968\\rceil\\}$. Then"
+    }
+   ]
+  },
+  {
+   "id": "T06",
+   "location": "introduction.tex:37-52",
+   "statement": "SM(M_m) = 80 + 1968m, #Fix = 80 + 1952m, delta = 1/128, #Fix <= (1 - delta) SM; the count is at most 127/128 of SM",
+   "verified_form": "127(80 + 1968m) - 128(80 + 1952m) = 80(m - 1) >= 0 for m >= 1, with equality at m = 1; 1 - 1/128 = 127/128",
+   "method": "sympy identity",
+   "result": "holds",
+   "kind": "algebraic step",
+   "executed": "symbolic in m",
+   "premises": "SM(M_m) = lambda(M_m) (Smale and the stable lower bound) and the fixed-point realization; see T03, N07 to N10. The theorem's existence, nondegeneracy and equality with the contractible-orbit count are outside the executed check (N13), which checks the two counts and the ratio inequality.",
+   "printed_fragments": [
+    {
+     "file": "introduction.tex",
+     "lines": [
+      43,
+      43
+     ],
+     "text": "\\SM(M_m)&=80+1968m,\\\\"
+    },
+    {
+     "file": "introduction.tex",
+     "lines": [
+      45,
+      45
+     ],
+     "text": "&=\\#\\Fix_0(\\phi_{H_m}^1;H_m)=80+1952m."
+    },
+    {
+     "file": "introduction.tex",
+     "lines": [
+      47,
+      47
+     ],
+     "text": "Consequently, with $\\delta=1/128$"
+    },
+    {
+     "file": "main.tex",
+     "lines": [
+      48,
+      48
+     ],
+     "text": "is at most $127/128$ of the stable Morse number."
+    }
+   ]
+  },
+  {
+   "id": "T07",
+   "location": "counts.tex:131-140",
+   "statement": "(added) the deficit ratio increases from 1/128 at m = 1 to the limit 1/123",
+   "verified_form": "r(m+1) - r(m) = 5/((5+123m)(128+123m)) > 0, r(1) = 1/128, 1/123 - r(m) = 5/(123(5+123m)) > 0, lim r = 1/123",
+   "method": "sympy cancel and limit",
+   "result": "holds",
+   "kind": "consistency check (added)",
+   "executed": "symbolic in m",
+   "printed_fragments": [
+    {
+     "file": "counts.tex",
+     "lines": [
+      140,
+      140
+     ],
+     "text": "while the dimension and $\\delta=1/128$ remain fixed."
+    }
+   ]
+  },
+  {
+   "id": "T08",
+   "location": "introduction.tex:145-146",
+   "statement": "(added) the signed count of the 4 lambda(C_m) fixed points matches the Lefschetz number",
+   "verified_form": "the alternating sum of the T02 index counts r_i + t_i + t_{i-1} equals chi(C_m) = 20, and 4 times it equals chi(M_m) = 80",
+   "method": "graded-group arithmetic, sympy",
+   "result": "holds",
+   "kind": "consistency check (added)",
+   "executed": "exact arithmetic",
+   "premises": "The fixed points of the perturbed involution correspond to the critical points of the four functions h_j (N09), each with Lefschetz index (-1)^(Morse index) by the local argument of PROOF.md section 5; the Lefschetz number of a Hamiltonian diffeomorphism is chi(M_m). Not a proof of the fixed-point count.",
+   "printed_fragments": [
+    {
+     "file": "introduction.tex",
+     "lines": [
+      146,
+      146
+     ],
+     "text": "construction therefore realizes $4\\lambda(C_m)$ nondegenerate fixed points."
+    }
+   ]
+  },
+  {
+   "id": "R01",
+   "location": "counts.tex:143-153",
+   "statement": "total Betti numbers of M_m: 80 + 1792m (char 2), 80 + 1920m (char 3), 80 + 1408m otherwise; both of the first two are below 80 + 1952m",
+   "verified_form": "b_i(F_p) = r_i + t^(p)_i + t^(p)_{i-1} summed over all degrees for p = 2, 3, 5; p = 5 equals b(M_m), and since the computed torsion has only orders 2 and 3 (X03, K02) the same holds in every other characteristic; 80 + 1952m minus each is 160m and 32m",
+   "method": "graded-group arithmetic, sympy",
+   "result": "holds",
+   "kind": "count from building blocks",
+   "executed": "symbolic in m",
+   "premises": "The groups of M_m from K02. The universal coefficient theorem for field coefficients (counts.tex:145-147).",
+   "printed_fragments": [
+    {
+     "file": "counts.tex",
+     "lines": [
+      145,
+      145
+     ],
+     "text": "are respectively $80+1792m$ and $80+1920m$."
+    },
+    {
+     "file": "counts.tex",
+     "lines": [
+      150,
+      150
+     ],
+     "text": "number is $80+1408m$."
+    }
+   ]
+  },
+  {
+   "id": "R02",
+   "location": "counts.tex:156-174",
+   "statement": "minimal Chern number 1 (2 + (-1)); in the mod-2 grading each parity has multiplicities 96m and 128m and 128m generators; the cyclic bound is b(M_m) + 2(128m + 128m) = 80 + 1920m, 32m below the fixed-point count",
+   "verified_form": "2 + (-1) = 1; per-parity aggregate torsion of M_m has 2-rank 96m and 3-rank 128m and 128m generators (SNF at m = 1..5); b + 2(128m + 128m) = 80 + 1920m; (80 + 1952m) - (80 + 1920m) = 32m",
+   "method": "graded-group arithmetic; gcd/lcm SNF",
+   "result": "holds",
+   "kind": "count from building blocks",
+   "executed": "symbolic in m (sympy, affine forms); at m = 1..5 the nonunit invariant factors of the two parity aggregates (gcd/lcm reduction)",
+   "premises": "The groups of M_m from K02. The sphere {x} x E (E an exceptional line of Y), the restriction of the tangent bundle to it with degrees 2 (TE) and -1 (normal bundle), which puts 1 in the image of c_1 on pi_2; that N is the generator; and the Bai-Xu bound itself (counts.tex:156-163, N11).",
+   "printed_fragments": [
+    {
+     "file": "counts.tex",
+     "lines": [
+      162,
+      162
+     ],
+     "text": "tangent bundle has degree $2$ and its normal bundle has degree $-1$."
+    },
+    {
+     "file": "counts.tex",
+     "lines": [
+      166,
+      166
+     ],
+     "text": "then gives primary torsion multiplicities $96m$ and $128m$."
+    },
+    {
+     "file": "counts.tex",
+     "lines": [
+      170,
+      170
+     ],
+     "text": "b(M_m)+2(128m+128m)=80+1920m,"
+    },
+    {
+     "file": "counts.tex",
+     "lines": [
+      172,
+      172
+     ],
+     "text": "which is smaller than the fixed-point count by $32m$."
+    }
+   ]
+  },
+  {
+   "id": "M01",
+   "location": "morse.tex:20-42",
+   "statement": "rank C_i = rho_i + rank B_i + rank B_{i-1} >= rho_i + tau_i + tau_{i-1}, and the summed form",
+   "verified_form": "for symbolic sequences of length N = 1..8: sum rank C_i = sum rho_i + 2 sum rank B_i; on the two S05 chain complexes, rank C_i = rho_i + rank B_i + rank B_{i-1} and rank B_i >= tau_i in every degree (both sides from the same SNF data). The general index-shift argument is PROOF.md section 8",
+   "method": "sympy identity; sympy SNF",
+   "result": "holds",
+   "kind": "algebraic step",
+   "executed": "symbolic identity and exact instances",
+   "premises": "rank B_i >= tau_i from the Smith normal form of B_i in Z_i (morse.tex:38-41).",
+   "printed_fragments": [
+    {
+     "file": "morse.tex",
+     "lines": [
+      25,
+      25
+     ],
+     "text": "\\operatorname{rank}C_i\\geq\\rho_i+\\tau_i+\\tau_{i-1},"
+    },
+    {
+     "file": "morse.tex",
+     "lines": [
+      27,
+      27
+     ],
+     "text": "\\sum_i\\operatorname{rank}C_i\\geq\\sum_i\\rho_i+2\\sum_i\\tau_i."
+    },
+    {
+     "file": "morse.tex",
+     "lines": [
+      36,
+      36
+     ],
+     "text": "=\\rho_i+\\operatorname{rank}B_i+\\operatorname{rank}B_{i-1}."
+    }
+   ]
+  },
+  {
+   "id": "M02",
+   "location": "morse.tex:59-119",
+   "statement": "on the side boundary Q has critical points only at u = 0 or v = 0, with values T^2 and -T^2, outside [-A, A] since T^2 > A; (u,v) -> (u,(1-s)v) decreases Q and the norm",
+   "verified_form": "Q = T^2 - 2|u|^2 on the sphere; the Lagrange system factors as -2u_k(1+lam) = 0, 2v_k(1-lam) = 0 in the signatures (1,1), (1,2), (2,1), (2,2); lam != +-1 is off the sphere, lam = -1 gives v = 0 and Q = -T^2, lam = 1 gives u = 0 and Q = T^2; Q(u,v) - Q(u,(1-s)v) = s(2-s)|v|^2 >= 0 for 0 <= s <= 1, the same difference as for the squared norm. The argument for every signature, including an empty u or v block, is PROOF.md section 8",
+   "method": "sympy identities and case analysis",
+   "result": "holds",
+   "kind": "algebraic step",
+   "executed": "symbolic identity",
+   "premises": "The Morse attachment on the manifold with corners, the endpoint sublevel identification and the relative Kunneth step (morse.tex:77-133, N07).",
+   "printed_fragments": [
+    {
+     "file": "morse.tex",
+     "lines": [
+      88,
+      88
+     ],
+     "text": "or $v=0$, with respective values $T^2$ and $-T^2$ when those loci"
+    },
+    {
+     "file": "morse.tex",
+     "lines": [
+      69,
+      69
+     ],
+     "text": "T>R_0,\\qquad T^2>A."
+    },
+    {
+     "file": "morse.tex",
+     "lines": [
+      117,
+      117
+     ],
+     "text": "$(u,v)\\mapsto(u,(1-s)v)$, $0\\leq s\\leq1$, decreases both $Q$ and"
+    }
+   ]
+  },
+  {
+   "id": "M03",
+   "location": "morse.tex:137-157",
+   "statement": "on the transition annulus ||d(chi_R h)|| <= L + C(K_0/R + 2L) while ||dQ|| >= cR; critical points lie in |z| <= L/c",
+   "verified_form": "L + (K_0 + 2LR)(C/R) = L + C(K_0/R + 2L); for R >= 1 this is at most L + CK_0 + 2CL, so R > (L + CK_0 + 2CL)/c gives L + C(K_0/R + 2L) < cR (also at three rational parameter sets)",
+   "method": "sympy identity; exact rationals",
+   "result": "holds",
+   "kind": "algebraic step",
+   "executed": "symbolic identity",
+   "premises": "|h| <= K_0 + L|z| (so K_0 >= 0), ||dh|| <= L, ||dQ(z)|| >= c|z|, ||d chi_R|| <= C/R supported in R <= |z| <= 2R, 0 <= chi_R <= 1, R >= 1, and the reverse triangle inequality ||dQ + d(chi_R h)|| >= ||dQ|| - ||d(chi_R h)|| for the critical radius L/c (morse.tex:137-153).",
+   "printed_fragments": [
+    {
+     "file": "morse.tex",
+     "lines": [
+      150,
+      150
+     ],
+     "text": "\\|d(\\chi_Rh)\\|\\leq L+C(K_0/R+2L),"
+    },
+    {
+     "file": "morse.tex",
+     "lines": [
+      145,
+      145
+     ],
+     "text": "Thus all critical points lie in $|z|\\leq L/c$."
+    }
+   ]
+  },
+  {
+   "id": "H01",
+   "location": "handles.tex:69-82",
+   "statement": "sum_i rank C_i - lambda(W) = 2 sum_i (rank B_i - t_i(W))",
+   "verified_form": "with rank C_i = r_i + rank B_i + rank B_{i-1} and lambda = sum r_i + 2 sum t_i, the identity holds for symbolic sequences of length N = 1..8; the general argument is PROOF.md section 8",
+   "method": "sympy identity",
+   "result": "holds",
+   "kind": "algebraic step",
+   "executed": "symbolic identity",
+   "premises": "Equation morse:chain-rank and rank B_i >= t_i (each summand nonnegative).",
+   "printed_fragments": [
+    {
+     "file": "handles.tex",
+     "lines": [
+      76,
+      76
+     ],
+     "text": "\\sum_i\\operatorname{rank}C_i-\\lambda(W)"
+    },
+    {
+     "file": "handles.tex",
+     "lines": [
+      77,
+      77
+     ],
+     "text": "=2\\sum_i\\bigl(\\operatorname{rank}B_i-t_i(W)\\bigr)."
+    }
+   ]
+  },
+  {
+   "id": "H02",
+   "location": "handles.tex:27-184",
+   "statement": "the dimension conditions of the handle argument hold for D >= 9",
+   "verified_form": "for D = 9..64: 3 - (D-1) < 0; reversed indices D, D-1, D-3, D-2 >= 2; for 2 <= i <= D-3, D - i >= 3 and i lies in exactly one of (i >= 3 and D-1-i >= 3), i = 2, i = D-3 (reversed lower index 2); 2+2+1-(D-1) < 0; D - 1 >= 8",
+   "method": "exhaustive integer loops",
+   "result": "holds",
+   "kind": "algebraic step",
+   "executed": "exact finite check",
+   "premises": "General position, the Whitney trick and the handle calculus (handles.tex, N08). For D >= 9 each condition is linear in D, so the loop range only illustrates the linear statements.",
+   "printed_fragments": [
+    {
+     "file": "handles.tex",
+     "lines": [
+      56,
+      56
+     ],
+     "text": "in a one-parameter family are at most $3-(D-1)<0$."
+    },
+    {
+     "file": "handles.tex",
+     "lines": [
+      181,
+      181
+     ],
+     "text": "2+2+1-(D-1)<0."
+    },
+    {
+     "file": "handles.tex",
+     "lines": [
+      184,
+      184
+     ],
+     "text": "Since $D-1\\geq8$"
+    },
+    {
+     "file": "handles.tex",
+     "lines": [
+      95,
+      95
+     ],
+     "text": "have indices at least $D-i\\geq3$"
+    }
+   ]
+  },
+  {
+   "id": "D01",
+   "location": "dynamics.tex:45-66",
+   "statement": "m <= LTm, and T < tau = min{eta, 1/L} forces m = 0",
+   "verified_form": "(L/T) T (Tm) = LTm; m - LTm = (1 - LT)m; with T = theta/L, 0 < theta < 1, 1 - LT = 1 - theta > 0 (checked at three values of theta; for every 0 < LT < 1 and m >= 0 see PROOF.md section 8), so (1 - LT)m <= 0 and m >= 0 give m = 0. Observation: the integral of min(u, T - u) over a period is T^2/4, so the periodic bound gives m <= LTm/4 and tau = min(eta, 4/L) would also do",
+   "method": "sympy identity",
+   "result": "holds",
+   "kind": "algebraic step",
+   "executed": "symbolic identity",
+   "premises": "The chart, speed and Lipschitz bounds (dynamics.tex:35-55).",
+   "printed_fragments": [
+    {
+     "file": "dynamics.tex",
+     "lines": [
+      63,
+      63
+     ],
+     "text": "\\leq LTm."
+    },
+    {
+     "file": "dynamics.tex",
+     "lines": [
+      66,
+      66
+     ],
+     "text": "For $T<\\tau:=\\min\\{\\eta,1/L\\}$ this forces $m=0$, proving the claim."
+    }
+   ]
+  }
+ ],
+ "not_checked": [
+  {
+   "id": "N01",
+   "location": "geometry.tex:61-102",
+   "reason": "Projectivity of S_p: the degree-3 embeddings, the Segre product, the orbit map to P(Sym^p C^9) and the immersion argument. Only the arithmetic 3 sections and CP^8 is checked (S07)."
+  },
+  {
+   "id": "N02",
+   "location": "geometry.tex:104-115",
+   "reason": "That a, d and the t_lambda generate the deck group of C^2 -> S_p with exactly the relations used. S03 computes the abelianization of that presentation; S05 computes H_* by another route."
+  },
+  {
+   "id": "N03",
+   "location": "geometry.tex:130-137",
+   "reason": "The Poincare-duality and universal-coefficient step Tor H_2 = Tor H_1, H_3 = Z^2. S05 corroborates the result independently."
+  },
+  {
+   "id": "N04",
+   "location": "geometry.tex:165-219",
+   "reason": "Lemma geo:projection: Sard, injectivity of the projection, immersion and the iteration down to CP^{2d+1}. Only the dimension counts are checked (P01)."
+  },
+  {
+   "id": "N05",
+   "location": "geometry.tex:230-350",
+   "reason": "Proposition geo:blowup: compactness, Kahlerness, simple connectivity and the integral splitting (Leray-Hirsch, Gysin, relative cohomology, degree-one pushforward). Its homology formula is a premise of X01 to X04, Y02 and every count."
+  },
+  {
+   "id": "N06",
+   "location": "counts.tex:54-61",
+   "reason": "The integral Kunneth theorem itself. Its Tor terms are computed (K02)."
+  },
+  {
+   "id": "N07",
+   "location": "morse.tex:45-135",
+   "reason": "Proposition morse:stable-lower (SM >= lambda): admissible functions, truncation, Morse attachment on a manifold with corners, CW models and the relative Kunneth step. Only its algebra is checked (M01, M02)."
+  },
+  {
+   "id": "N08",
+   "location": "morse.tex:160-184",
+   "reason": "Theorem morse:equality and the handle appendix (handles.tex:1-215): Smale's theorem, handle slides, the Whitney trick, the Hurewicz step and the isotopy argument. Only the counting identity (H01) and the dimension conditions (H02) are checked."
+  },
+  {
+   "id": "N09",
+   "location": "dynamics.tex:74-196",
+   "reason": "Proposition dyn:involution: the invariant extension, X_f tangent to F_j, the identification of all fixed points, nondegeneracy in tangent and normal directions, and the time-dependent Hamiltonian. Only the short-period algebra (D01) is checked."
+  },
+  {
+   "id": "N10",
+   "location": "dynamics.tex:226-245",
+   "reason": "The lifted circle action, the averaged invariant Kahler form, H^1(Y; R) = 0 and the Hamiltonian k. Only the weights and the half-turn algebra (Y01) are checked."
+  },
+  {
+   "id": "N11",
+   "location": "counts.tex:156-163",
+   "reason": "The Bai-Xu theorem, the definition of the minimal Chern number and the degrees 2 and -1 of TE and the normal bundle. Only the resulting count is checked (R02)."
+  },
+  {
+   "id": "N12",
+   "location": "morse.tex:65-125",
+   "reason": "Printed formulas not ledgered: the choices of A and T (morse.tex:66-70), the endpoint pair identity (morse.tex:77-83), the disk-annulus relative homology (morse.tex:121-125), omega_x(A^+u, v) = Hess h_j(u, v) and the limits of the tangent and normal blocks (dynamics.tex:160-175), Phi_eps^2 = psi^{2 eps} (dynamics.tex:138-141), H_2(L, V; Z) = Z^h and the pi_2 cokernel identification (handles.tex:150-168), the Leray-Hirsch decomposition and the self-intersection identity (geometry.tex:286-297)."
+  },
+  {
+   "id": "N13",
+   "location": "introduction.tex:37-53",
+   "reason": "The theorem itself: SM(M_m) = 80 + 1968m and the existence of a Hamiltonian with 80 + 1952m nondegenerate fixed points rest on the paper's proofs (N05, N07 to N11). This ledger checks the counts derived from the stated building blocks. Row status stays not-finite."
+  }
+ ]
+}

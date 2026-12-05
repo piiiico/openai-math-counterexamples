@@ -1,0 +1,91 @@
+family347 canonical summary v1
+source_commit fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb
+S01 holds
+S02 holds
+S03 holds
+S04 holds
+S05 holds
+S06 holds
+S07 holds
+P01 holds
+B01 holds
+B02 holds
+X01 holds
+X02 holds
+X03 holds
+X04 holds
+Y01 holds
+Y02 holds
+Y03 holds
+K01 holds
+K02 holds
+K03 holds
+K04 holds
+K05 fails
+K06 fails
+K07 holds
+K08 fails
+T01 holds
+T02 fails
+T03 fails
+T04 fails
+T05 holds
+T06 fails
+T07 holds
+T08 holds
+R01 holds
+R02 holds
+M01 holds
+M02 holds
+M03 holds
+H01 holds
+H02 holds
+D01 holds
+value zeta_minus_one_p2 -2 0 0 -2
+value zeta_minus_one_p3 -1 -1 1 -2
+value snf_p2 2 2
+value snf_p3 1 3
+value H_S2 1 2+2.2 2+2.2 2 1
+value H_S3 1 2+3 2+3 2 1
+value b_centers 8 32
+value b_X 10 176
+value tors_a 2 2 2 2 2 2
+value tors_q 1 3 4 4 3 1
+value chi 10 20 80
+value H_Y 1 0 6 0 1
+value rel_weights 0 -2 2 0
+value C_2primary 2 4 4 4 4 4 2
+value C_3primary 1 4 7 8 7 4 1
+value C_generators 2 4 7 8 7 4 2
+value C_sums 24 32 34
+value M_2primary 2 14 16 16 16 16 14 2
+value M_3primary 1 9 23 31 31 23 9 1
+value M_generators 2 14 23 31 31 23 14 2
+value M_sums 96 128 140
+value t_sums missing
+value lambda_C missing
+value lambda_M missing
+value gap missing
+value index_counts_C missing
+value fix missing
+value deficit_ratio missing
+value delta 1/128 1/123
+value lefschetz 80 80
+value field_betti 80 1792 80 1920 80 1408
+value floer 80 1920 32
+end
+summary_sha256 = 8650c09f9deadec22d0a153b44df6d70f5c3c7e9f520ec4e319249b6e22d1bbf
+# negative control: mod2-grading
+# intended rejection: K05 fails
+# source fragments: all found
+# K05: sum t_i(C_m) = 64*m
+# K06: lambda(C_m) = 480*m + 20
+# K08: gap = 0
+# T02: sum c_i = 488*m + 20
+# T03: #Fix = 1920*m + 80
+# T04: 16m/(80+1968m)
+# T06: 80(m - 1)
+# not holding: K05 K06 K08 T02 T03 T04 T06
+# missing values: t_sums lambda_C lambda_M gap index_counts_C fix deficit_ratio
+# summary hash differs from the pinned hash
+RESULT: fails

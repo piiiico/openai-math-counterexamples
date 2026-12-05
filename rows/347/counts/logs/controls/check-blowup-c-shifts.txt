@@ -1,0 +1,106 @@
+family347 canonical summary v1
+source_commit fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb
+S01 holds
+S02 holds
+S03 holds
+S04 holds
+S05 holds
+S06 holds
+S07 holds
+P01 holds
+B01 holds
+B02 fails
+X01 fails
+X02 fails
+X03 fails
+X04 fails
+Y01 holds
+Y02 fails
+Y03 fails
+K01 holds
+K02 fails
+K03 fails
+K04 fails
+K05 fails
+K06 fails
+K07 fails
+K08 fails
+T01 fails
+T02 fails
+T03 fails
+T04 fails
+T05 holds
+T06 fails
+T07 holds
+T08 fails
+R01 fails
+R02 fails
+M01 holds
+M02 holds
+M03 holds
+H01 holds
+H02 holds
+D01 holds
+value zeta_minus_one_p2 -2 0 0 -2
+value zeta_minus_one_p3 -1 -1 1 -2
+value snf_p2 2 2
+value snf_p3 1 3
+value H_S2 1 2+2.2 2+2.2 2 1
+value H_S3 1 2+3 2+3 2 1
+value b_centers 8 32
+value b_X missing
+value tors_a missing
+value tors_q missing
+value chi missing
+value H_Y missing
+value rel_weights 0 -2 2 0
+value C_2primary missing
+value C_3primary missing
+value C_generators missing
+value C_sums missing
+value M_2primary missing
+value M_3primary missing
+value M_generators missing
+value M_sums missing
+value t_sums missing
+value lambda_C missing
+value lambda_M missing
+value gap missing
+value index_counts_C missing
+value fix missing
+value deficit_ratio missing
+value delta 1/128 1/123
+value lefschetz missing
+value field_betti missing
+value floer missing
+end
+summary_sha256 = 95a38906b67b8dde4c2285ae89dedabb48d1b6c299d5dd2205106938526c430d
+# negative control: blowup-c-shifts
+# intended rejection: X01 fails
+# source fragments: all found
+# B02: printed shift ranges r = 1..6 and r = 1..4
+# X01: b(X_m) = 216*m + 10, printed 10 + 176m
+# X02: computed u**7 + 3*u**6 + 4*u**5 + 4*u**4 + 4*u**3 + 3*u**2 + u
+# X03: 2-profile [2, 2, 2, 2, 2, 2, 2]
+# X04: rank H_0 != rank H_18
+# Y02: ranks [1, 0, 6, 0, 5]
+# Y03: chi(Y) = 12
+# K02: M 2-profile is not e * profile
+# K03: 2-primary [2, 4, 4, 4, 4, 4, 4, 2]
+# K04: 2-primary [2, 14, 24, 24, 24, 24, 24, 22, 10]
+# K05: sum t_i(C_m) = 84*m
+# K06: free ranks
+# K07: four times
+# K08: gap = 1200*m + 40
+# T01: H_top(X) != Z
+# T02: sum c_i != 20 + 488m
+# T03: #Fix = 2400*m + 80
+# T04: 16m/(80+1968m)
+# T06: 80(m - 1)
+# T08: 4 * signed count 80, chi(M_m) = 120
+# R01: [3264*m + 120, 3552*m + 120, 2592*m + 120]
+# R02: per-parity multiplicities 96m, 128m
+# not holding: B02 X01 X02 X03 X04 Y02 Y03 K02 K03 K04 K05 K06 K07 K08 T01 T02 T03 T04 T06 T08 R01 R02
+# missing values: b_X tors_a tors_q chi H_Y C_2primary C_3primary C_generators C_sums M_2primary M_3primary M_generators M_sums t_sums lambda_C lambda_M gap index_counts_C fix deficit_ratio lefschetz field_betti floer
+# summary hash differs from the pinned hash
+RESULT: fails

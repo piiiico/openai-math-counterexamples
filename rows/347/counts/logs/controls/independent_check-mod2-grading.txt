@@ -1,0 +1,123 @@
+family347 canonical summary v1
+source_commit fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb
+S01 holds
+S02 holds
+S03 holds
+S04 holds
+S05 holds
+S06 holds
+S07 holds
+P01 holds
+B01 holds
+B02 holds
+X01 holds
+X02 holds
+X03 holds
+X04 holds
+Y01 holds
+Y02 holds
+Y03 holds
+K01 holds
+K02 holds
+K03 holds
+K04 holds
+K05 fails
+K06 fails
+K07 holds
+K08 fails
+T01 holds
+T02 fails
+T03 fails
+T04 fails
+T05 holds
+T06 fails
+T07 fails
+T08 holds
+R01 fails
+R02 fails
+M01 holds
+M02 holds
+M03 holds
+H01 holds
+H02 holds
+D01 holds
+value zeta_minus_one_p2 -2 0 0 -2
+value zeta_minus_one_p3 -1 -1 1 -2
+value snf_p2 2 2
+value snf_p3 1 3
+value H_S2 1 2+2.2 2+2.2 2 1
+value H_S3 1 2+3 2+3 2 1
+value b_centers 8 32
+value b_X 10 176
+value tors_a 2 2 2 2 2 2
+value tors_q 1 3 4 4 3 1
+value chi 10 20 80
+value H_Y 1 0 6 0 1
+value rel_weights 0 -2 2 0
+value C_2primary 2 4 4 4 4 4 2
+value C_3primary 1 4 7 8 7 4 1
+value C_generators 2 4 7 8 7 4 2
+value C_sums 24 32 34
+value M_2primary 2 14 16 16 16 16 14 2
+value M_3primary 1 9 23 31 31 23 9 1
+value M_generators 2 14 23 31 31 23 14 2
+value M_sums 96 128 140
+value t_sums missing
+value lambda_C missing
+value lambda_M missing
+value gap missing
+value index_counts_C missing
+value fix missing
+value deficit_ratio missing
+value delta missing
+value lefschetz 80 80
+value field_betti missing
+value floer missing
+end
+summary_sha256 = c40c02191bbf8eb3d0507f75e148643bc39ca321f33184b2727265a20e2aabce
+# S01 holds (14 exact checks)
+# S02 holds (8 exact checks)
+# S03 holds (22 exact checks)
+# S04 holds (9 exact checks)
+# S05 holds (68 exact checks)
+# S06 holds (26 exact checks)
+# S07 holds (6 exact checks)
+# P01 holds (7 exact checks)
+# B01 holds (1 exact checks)
+# B02 holds (14 exact checks)
+# X01 holds (11 exact checks)
+# X02 holds (5 exact checks)
+# X03 holds (232 exact checks)
+# X04 holds (196 exact checks)
+# Y01 holds (21 exact checks)
+# Y02 holds (7 exact checks)
+# Y03 holds (3 exact checks)
+# K01 holds (243 exact checks)
+# K02 holds (66 exact checks)
+# K03 holds (47 exact checks)
+# K04 holds (47 exact checks)
+# K05 fails: sum_i t_i(C_m): got (0+64m), expected (0+68m); sum_i t_i(M_m): got (0+256m), expected (0+280m)
+# K06 fails: lambda(C_m): got (20+480m), expected (20+488m); lambda(M_m): got (80+1920m), expected (80+1968m)
+# K07 holds (12 exact checks)
+# K08 fails: lambda(M_m) - 4 lambda(C_m): got (0+0m), expected (0+16m)
+# T01 holds (22 exact checks)
+# T02 fails: sum of index counts = lambda(C_m): got (20+488m), expected (20+480m)
+# T03 fails: 4 lambda(C_m): got (80+1920m), expected (80+1952m)
+# T04 fails: SM - Fix: got (0+0m), expected (0+16m); SM: got (80+1920m), expected (80+1968m); lowest terms: got (0, 0, 1, 24), expected (0, 1, 5, 123) (+7 more)
+# T05 holds (2 exact checks)
+# T06 fails: 127 SM - 128 Fix: got (-80-1920m), expected (-80+80m); 80(m-1) >= 0 for m >= 1 with equality at m = 1; m=1: Fix <= (1-delta) SM (+5 more)
+# T07 fails: r(m) = m/(5 + 123m): got ([], [Fraction(1, 1), Fraction(24, 1)]), expected ([Fraction(0, 1), Fraction(1, 1)], [Fraction(5, 1), Fraction(123, 1)]); numerator of r(m+1) - r(m): got [], expected [Fraction(5, 1)]; denominator of r(m+1) - r(m... (+8 more)
+# T08 holds (2 exact checks)
+# R01 fails: F_3 count below 80 + 1952m for m >= 1
+# R02 fails: gap below 80 + 1952m: got (0+0m), expected (0+32m)
+# M01 holds (48 exact checks)
+# M02 holds (66 exact checks)
+# M03 holds (40 exact checks)
+# H01 holds (8 exact checks)
+# H02 holds (1 exact checks)
+# D01 holds (3 exact checks)
+# items holding: 31 of 41
+# summary hash differs from PINNED_SUMMARY_SHA256 = 21c26c03eca07911f2a248cb84b0032e39a3193daa990c4fd96e69d6355fe10b
+# negative control: mod2-grading
+# intended rejection: K05 fails
+RESULT: fails

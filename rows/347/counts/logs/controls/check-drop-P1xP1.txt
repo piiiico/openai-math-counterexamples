@@ -1,0 +1,102 @@
+family347 canonical summary v1
+source_commit fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb
+S01 holds
+S02 holds
+S03 holds
+S04 holds
+S05 holds
+S06 fails
+S07 holds
+P01 fails
+B01 holds
+B02 fails
+X01 fails
+X02 fails
+X03 fails
+X04 holds
+Y01 holds
+Y02 holds
+Y03 holds
+K01 holds
+K02 holds
+K03 fails
+K04 fails
+K05 fails
+K06 fails
+K07 fails
+K08 fails
+T01 holds
+T02 fails
+T03 fails
+T04 fails
+T05 holds
+T06 fails
+T07 holds
+T08 holds
+R01 fails
+R02 fails
+M01 holds
+M02 holds
+M03 holds
+H01 holds
+H02 holds
+D01 holds
+value zeta_minus_one_p2 -2 0 0 -2
+value zeta_minus_one_p3 -1 -1 1 -2
+value snf_p2 2 2
+value snf_p3 1 3
+value H_S2 1 2+2.2 2+2.2 2 1
+value H_S3 1 2+3 2+3 2 1
+value b_centers missing
+value b_X missing
+value tors_a missing
+value tors_q missing
+value chi 10 20 80
+value H_Y 1 0 6 0 1
+value rel_weights 0 -2 2 0
+value C_2primary missing
+value C_3primary missing
+value C_generators missing
+value C_sums missing
+value M_2primary missing
+value M_3primary missing
+value M_generators missing
+value M_sums missing
+value t_sums missing
+value lambda_C missing
+value lambda_M missing
+value gap missing
+value index_counts_C missing
+value fix missing
+value deficit_ratio missing
+value delta 1/128 1/123
+value lefschetz 80 80
+value field_betti missing
+value floer missing
+end
+summary_sha256 = 1e02f36dcf9969ef8c30319448ecdb7619a7008b0d1213e07891db429e0f31ba
+# negative control: drop-P1xP1
+# intended rejection: X02 fails
+# source fragments: all found
+# S06: dimensions 2, 2
+# P01: d = 4 gives CP^9
+# B02: codimensions 7, 7
+# X01: b(X_m) = 96*m + 10, printed 10 + 176m
+# X02: computed u**6 + u**5 + u**4 + u**3 + u**2 + u
+# X03: 3-profile [1, 1, 1, 1, 1, 1]
+# K03: 3-primary [1, 2, 2, 2, 2, 2, 1]
+# K04: 3-primary [1, 7, 8, 8, 8, 8, 7, 1]
+# K05: sum t_i(C_m) = 48*m
+# K06: lambda(C_m) = 288*m + 20
+# K07: max adds 12, 48
+# K08: gap = 0
+# T02: sum c_i != 20 + 488m
+# T03: #Fix = 1152*m + 80
+# T04: 16m/(80+1968m)
+# T06: 80(m - 1)
+# R01: [1152*m + 80, 960*m + 80, 768*m + 80]
+# R02: per-parity multiplicities 96m, 128m
+# not holding: S06 P01 B02 X01 X02 X03 K03 K04 K05 K06 K07 K08 T02 T03 T04 T06 R01 R02
+# missing values: b_centers b_X tors_a tors_q C_2primary C_3primary C_generators C_sums M_2primary M_3primary M_generators M_sums t_sums lambda_C lambda_M gap index_counts_C fix deficit_ratio field_betti floer
+# summary hash differs from the pinned hash
+RESULT: fails
