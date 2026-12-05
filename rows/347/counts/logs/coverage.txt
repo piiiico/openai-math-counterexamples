@@ -1,0 +1,6 @@
+# uv run --no-project --python 3.13 --with-requirements requirements.txt --with coverage==7.10.7 coverage run --branch --include=check.py -m unittest -q test_check; coverage report -m
+Name       Stmts   Miss Branch BrPart  Cover   Missing
+------------------------------------------------------
+check.py    1005      9    312     16    98%   133, 147, 168->170, 221->217, 269->267, 276->274, 606->611, 644, 1383, 1386, 1414-1415, 1438->1440, 1440->1442, 1442->1444, 1445, 1453
+------------------------------------------------------
+TOTAL       1005      9    312     16    98%

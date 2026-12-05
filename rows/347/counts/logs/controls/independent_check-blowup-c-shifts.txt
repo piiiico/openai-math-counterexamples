@@ -1,0 +1,123 @@
+family347 canonical summary v1
+source_commit fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb
+S01 holds
+S02 holds
+S03 holds
+S04 holds
+S05 holds
+S06 holds
+S07 holds
+P01 holds
+B01 holds
+B02 fails
+X01 fails
+X02 fails
+X03 fails
+X04 fails
+Y01 holds
+Y02 fails
+Y03 fails
+K01 holds
+K02 fails
+K03 fails
+K04 fails
+K05 fails
+K06 fails
+K07 fails
+K08 fails
+T01 fails
+T02 fails
+T03 fails
+T04 fails
+T05 holds
+T06 fails
+T07 fails
+T08 fails
+R01 fails
+R02 fails
+M01 holds
+M02 holds
+M03 holds
+H01 holds
+H02 holds
+D01 holds
+value zeta_minus_one_p2 -2 0 0 -2
+value zeta_minus_one_p3 -1 -1 1 -2
+value snf_p2 2 2
+value snf_p3 1 3
+value H_S2 1 2+2.2 2+2.2 2 1
+value H_S3 1 2+3 2+3 2 1
+value b_centers 8 32
+value b_X missing
+value tors_a missing
+value tors_q missing
+value chi missing
+value H_Y missing
+value rel_weights 0 -2 2 0
+value C_2primary missing
+value C_3primary missing
+value C_generators missing
+value C_sums missing
+value M_2primary missing
+value M_3primary missing
+value M_generators missing
+value M_sums missing
+value t_sums missing
+value lambda_C missing
+value lambda_M missing
+value gap missing
+value index_counts_C missing
+value fix missing
+value deficit_ratio missing
+value delta missing
+value lefschetz missing
+value field_betti missing
+value floer missing
+end
+summary_sha256 = 91bbc7ac4ea17b082cb60cc35fe1b92ffd102a26edeee3f9077b2a7cef3a0531
+# S01 holds (14 exact checks)
+# S02 holds (8 exact checks)
+# S03 holds (22 exact checks)
+# S04 holds (9 exact checks)
+# S05 holds (68 exact checks)
+# S06 holds (26 exact checks)
+# S07 holds (6 exact checks)
+# P01 holds (7 exact checks)
+# B01 holds (1 exact checks)
+# B02 fails: Z2 shift range: got [1, 2, 3, 4, 5, 6, 7], expected [1, 2, 3, 4, 5, 6]; Z2 shift range is 1..c-1: got [1, 2, 3, 4, 5, 6, 7], expected [1, 2, 3, 4, 5, 6]; Z2 top shifted degree: got 18, expected 16 (+3 more)
+# X01 fails: b(X_m): got (10+216m), expected (10+176m); Z2 number of blow-up shifts: got 7, expected 6; Z3 number of blow-up shifts: got 5, expected 4
+# X02 fails: first factor from the codimension of Z_3: got [0, 1, 1, 1, 1, 1], expected [0, 1, 1, 1, 1]; product: got [0, 1, 3, 4, 4, 4, 3, 1], expected [0, 1, 3, 4, 4, 3, 1]
+# X03 fails: degree 11: (2-primary, 3-primary): got ((0+2m), (0+4m)), expected ((0+2m), (0+3m)); degree 12: (2-primary, 3-primary): got ((0+2m), (0+4m)), expected ((0+2m), (0+3m)); degree 13: (2-primary, 3-primary): got ((0+2m), (0+3m)), expected ((0... (+35 more)
+# X04 fails: X: rank H_0 = rank H_18: got (1+0m), expected (1+2m); X: rank H_1 = rank H_17: got (0+0m), expected (0+4m); X: rank H_2 = rank H_16: got (1+2m), expected (1+8m) (+136 more)
+# Y01 holds (21 exact checks)
+# Y02 fails: shift range: got [1, 2], expected [1]; ranks H_0..H_4 of Y: got [1, 0, 6, 0, 5], expected [1, 0, 6, 0, 1]; e for Y: got [1, 6, 5], expected [1, 6, 1]
+# Y03 fails: chi(Y): got 12, expected 8; chi(Y) = chi(Fix): got 12, expected 8
+# K01 holds (243 exact checks)
+# K02 fails: C odd: 2-primary = e*a: got [2, 4, 4, 4, 4, 4, 4, 2], expected [2, 4, 4, 4, 4, 4, 2]; C odd: 3-primary = e*q: got [1, 4, 7, 8, 8, 7, 4, 1], expected [1, 4, 7, 8, 7, 4, 1]; C even: 2-primary = e*a: got [2, 4, 4, 4, 4, 4, 4, 2], expected [... (+46 more)
+# K03 fails: C odd: 2-primary: got [2, 4, 4, 4, 4, 4, 4, 2], expected [2, 4, 4, 4, 4, 4, 2]; C odd: 3-primary: got [1, 4, 7, 8, 8, 7, 4, 1], expected [1, 4, 7, 8, 7, 4, 1]; C odd: generators: got [2, 4, 7, 8, 8, 7, 4, 2], expected [2, 4, 7, 8, 7, 4, 2] (+35 more)
+# K04 fails: M odd: 2-primary: got [2, 14, 24, 24, 24, 24, 24, 22, 10], expected [2, 14, 16, 16, 16, 16, 14, 2]; M odd: 3-primary: got [1, 9, 27, 43, 48, 47, 39, 21, 5], expected [1, 9, 23, 31, 31, 23, 9, 1]; M odd: generators: got [2, 14, 27, 43, 48... (+35 more)
+# K05 fails: sum_i t_i(C_m): got (0+84m), expected (0+68m); sum_i t_i(M_m): got (0+504m), expected (0+280m)
+# K06 fails: b(M_m) = 8 b(X_m): got (120+2592m), expected (80+1728m); lambda(C_m): got (20+600m), expected (20+488m); lambda(M_m): got (120+3600m), expected (80+1968m)
+# K07 fails: odd: 2-primary total of M is 4 times that of C: got (0+168m), expected (0+112m); odd: 3-primary total of M is 4 times that of C: got (0+240m), expected (0+160m); odd: (12 - 4*2) m = generators(M) - 4 generators(C): got (0+4m), expected (... (+3 more)
+# K08 fails: lambda(M_m) - 4 lambda(C_m): got (40+1200m), expected (0+16m); free ranks cancel: got (40+864m), expected (0+0m); gap = 2 (sum t(M) - 4 sum t(C)): got (40+1200m), expected (0+336m)
+# T01 fails: X: H_D: got ((1+2m), {}), expected ((1+0m), {}); m=1 X: top degree and H_D: got (18, (3, [])), expected (18, (1, [])); m=2 X: top degree and H_D: got (18, (5, [])), expected (18, (1, [])) (+15 more)
+# T02 fails: sum of index counts = 20 + 488m: got (20+600m), expected (20+488m); c_0 and c_20: got ((1+0m), (1+2m)), expected ((1+0m), (1+0m)); c_1 and c_19: got ((0+0m), (0+6m)), expected ((0+0m), (0+0m))
+# T03 fails: 4 lambda(C_m): got (80+2400m), expected (80+1952m)
+# T04 fails: SM - Fix: got (40+1200m), expected (0+16m); SM: got (120+3600m), expected (80+1968m); lowest terms: got (1, 30, 3, 90), expected (0, 1, 5, 123) (+3 more)
+# T05 holds (2 exact checks)
+# T06 fails: 127 SM - 128 Fix: got (5000+150000m), expected (-80+80m); 80(m-1) >= 0 for m >= 1 with equality at m = 1; m=1: equality exactly at m = 1: got False, expected True
+# T07 fails: r(m) = m/(5 + 123m): got ([Fraction(1, 1), Fraction(30, 1)], [Fraction(3, 1), Fraction(90, 1)]), expected ([Fraction(0, 1), Fraction(1, 1)], [Fraction(5, 1), Fraction(123, 1)]); numerator of r(m+1) - r(m): got [], expected [Fraction(5, 1... (+14 more)
+# T08 fails: chi(M_m): got (120+0m), expected (80+0m)
+# R01 fails: total Betti number over F_2: got (120+3264m), expected (80+1792m); F_2 count below 80 + 1952m for m >= 1; total Betti number over F_3: got (120+3552m), expected (80+1920m) (+3 more)
+# R02 fails: odd: 2-primary: got (0+168m), expected (0+96m); odd: 3-primary: got (0+240m), expected (0+128m); odd: generators: got (0+240m), expected (0+128m) (+15 more)
+# M01 holds (48 exact checks)
+# M02 holds (66 exact checks)
+# M03 holds (40 exact checks)
+# H01 holds (8 exact checks)
+# H02 holds (1 exact checks)
+# D01 holds (3 exact checks)
+# items holding: 18 of 41
+# summary hash differs from PINNED_SUMMARY_SHA256 = 21c26c03eca07911f2a248cb84b0032e39a3193daa990c4fd96e69d6355fe10b
+# negative control: blowup-c-shifts
+# intended rejection: X01 fails
+RESULT: fails

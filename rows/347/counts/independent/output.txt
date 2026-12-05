@@ -1,0 +1,121 @@
+family347 canonical summary v1
+source_commit fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb
+S01 holds
+S02 holds
+S03 holds
+S04 holds
+S05 holds
+S06 holds
+S07 holds
+P01 holds
+B01 holds
+B02 holds
+X01 holds
+X02 holds
+X03 holds
+X04 holds
+Y01 holds
+Y02 holds
+Y03 holds
+K01 holds
+K02 holds
+K03 holds
+K04 holds
+K05 holds
+K06 holds
+K07 holds
+K08 holds
+T01 holds
+T02 holds
+T03 holds
+T04 holds
+T05 holds
+T06 holds
+T07 holds
+T08 holds
+R01 holds
+R02 holds
+M01 holds
+M02 holds
+M03 holds
+H01 holds
+H02 holds
+D01 holds
+value zeta_minus_one_p2 -2 0 0 -2
+value zeta_minus_one_p3 -1 -1 1 -2
+value snf_p2 2 2
+value snf_p3 1 3
+value H_S2 1 2+2.2 2+2.2 2 1
+value H_S3 1 2+3 2+3 2 1
+value b_centers 8 32
+value b_X 10 176
+value tors_a 2 2 2 2 2 2
+value tors_q 1 3 4 4 3 1
+value chi 10 20 80
+value H_Y 1 0 6 0 1
+value rel_weights 0 -2 2 0
+value C_2primary 2 4 4 4 4 4 2
+value C_3primary 1 4 7 8 7 4 1
+value C_generators 2 4 7 8 7 4 2
+value C_sums 24 32 34
+value M_2primary 2 14 16 16 16 16 14 2
+value M_3primary 1 9 23 31 31 23 9 1
+value M_generators 2 14 23 31 31 23 14 2
+value M_sums 96 128 140
+value t_sums 68 280
+value lambda_C 20 488
+value lambda_M 80 1968
+value gap 0 16
+value index_counts_C 1,0 0,0 2,2 0,6 2,14 0,22 2,31 0,41 2,48 0,53 2,54 0,53 2,48 0,41 2,31 0,22 2,14 0,6 2,2 0,0 1,0
+value fix 80 1952
+value deficit_ratio 0 1 5 123
+value delta 1/128 1/123
+value lefschetz 80 80
+value field_betti 80 1792 80 1920 80 1408
+value floer 80 1920 32
+end
+summary_sha256 = 21c26c03eca07911f2a248cb84b0032e39a3193daa990c4fd96e69d6355fe10b
+# S01 holds (14 exact checks)
+# S02 holds (8 exact checks)
+# S03 holds (22 exact checks)
+# S04 holds (9 exact checks)
+# S05 holds (68 exact checks)
+# S06 holds (26 exact checks)
+# S07 holds (6 exact checks)
+# P01 holds (7 exact checks)
+# B01 holds (1 exact checks)
+# B02 holds (14 exact checks)
+# X01 holds (11 exact checks)
+# X02 holds (5 exact checks)
+# X03 holds (232 exact checks)
+# X04 holds (196 exact checks)
+# Y01 holds (21 exact checks)
+# Y02 holds (7 exact checks)
+# Y03 holds (3 exact checks)
+# K01 holds (243 exact checks)
+# K02 holds (66 exact checks)
+# K03 holds (47 exact checks)
+# K04 holds (47 exact checks)
+# K05 holds (13 exact checks)
+# K06 holds (14 exact checks)
+# K07 holds (12 exact checks)
+# K08 holds (9 exact checks)
+# T01 holds (22 exact checks)
+# T02 holds (12 exact checks)
+# T03 holds (3 exact checks)
+# T04 holds (19 exact checks)
+# T05 holds (2 exact checks)
+# T06 holds (13 exact checks)
+# T07 holds (18 exact checks)
+# T08 holds (2 exact checks)
+# R01 holds (21 exact checks)
+# R02 holds (30 exact checks)
+# M01 holds (48 exact checks)
+# M02 holds (66 exact checks)
+# M03 holds (40 exact checks)
+# H01 holds (8 exact checks)
+# H02 holds (1 exact checks)
+# D01 holds (3 exact checks)
+# items holding: 41 of 41
+# summary hash equals PINNED_SUMMARY_SHA256
+RESULT: holds

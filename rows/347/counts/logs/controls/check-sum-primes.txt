@@ -1,0 +1,96 @@
+family347 canonical summary v1
+source_commit fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb
+S01 holds
+S02 holds
+S03 holds
+S04 holds
+S05 holds
+S06 holds
+S07 holds
+P01 holds
+B01 holds
+B02 holds
+X01 holds
+X02 holds
+X03 holds
+X04 holds
+Y01 holds
+Y02 holds
+Y03 holds
+K01 fails
+K02 holds
+K03 fails
+K04 fails
+K05 fails
+K06 fails
+K07 fails
+K08 fails
+T01 holds
+T02 fails
+T03 fails
+T04 fails
+T05 holds
+T06 fails
+T07 holds
+T08 holds
+R01 holds
+R02 fails
+M01 holds
+M02 holds
+M03 holds
+H01 holds
+H02 holds
+D01 holds
+value zeta_minus_one_p2 -2 0 0 -2
+value zeta_minus_one_p3 -1 -1 1 -2
+value snf_p2 2 2
+value snf_p3 1 3
+value H_S2 1 2+2.2 2+2.2 2 1
+value H_S3 1 2+3 2+3 2 1
+value b_centers 8 32
+value b_X 10 176
+value tors_a 2 2 2 2 2 2
+value tors_q 1 3 4 4 3 1
+value chi 10 20 80
+value H_Y 1 0 6 0 1
+value rel_weights 0 -2 2 0
+value C_2primary missing
+value C_3primary missing
+value C_generators missing
+value C_sums missing
+value M_2primary missing
+value M_3primary missing
+value M_generators missing
+value M_sums missing
+value t_sums missing
+value lambda_C missing
+value lambda_M missing
+value gap missing
+value index_counts_C missing
+value fix missing
+value deficit_ratio missing
+value delta 1/128 1/123
+value lefschetz 80 80
+value field_betti 80 1792 80 1920 80 1408
+value floer missing
+end
+summary_sha256 = aab2e14c8f1f99ecce0bbeb700d4a3d4eb9206cea7981f5c978254ed57f1618d
+# negative control: sum-primes
+# intended rejection: K08 fails
+# source fragments: all found
+# K01: d = 2 for 2^1 3^1
+# K03: generators [3, 8, 11, 12, 11, 8, 3]
+# K04: generators [3, 23, 39, 47, 47, 39, 23, 3]
+# K05: sum t_i(C_m) = 112*m
+# K06: lambda(C_m) = 576*m + 20
+# K07: max adds 24, 96
+# K08: gap = 0
+# T02: sum c_i != 20 + 488m
+# T03: #Fix = 2304*m + 80
+# T04: 16m/(80+1968m)
+# T06: 80(m - 1)
+# R02: generators per parity 224*m
+# not holding: K01 K03 K04 K05 K06 K07 K08 T02 T03 T04 T06 R02
+# missing values: C_2primary C_3primary C_generators C_sums M_2primary M_3primary M_generators M_sums t_sums lambda_C lambda_M gap index_counts_C fix deficit_ratio floer
+# summary hash differs from the pinned hash
+RESULT: fails
