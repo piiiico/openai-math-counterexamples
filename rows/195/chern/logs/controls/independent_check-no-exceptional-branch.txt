@@ -1,0 +1,92 @@
+# B06 mismatch: number of components of Delta (surface.tex:46, 54): computed 6, target 10
+# B06 mismatch: class of Delta (surface.tex:61): computed (6, -3, -3, -3, -3), target (6, -2, -2, -2, -2)
+# B06 mismatch: Delta vs -2 K_B (surface.tex:61): computed (6, -3, -3, -3, -3), target (6, -2, -2, -2, -2)
+# C01 skipped: prerequisite B06 did not hold
+# C02 skipped: prerequisite C01 did not hold
+# C03 mismatch: nodes on L_1 (surface.tex:242): computed 1, target 3
+# C03 mismatch: nodes on L_2 (surface.tex:242): computed 1, target 3
+# C03 mismatch: nodes on L_3 (surface.tex:242): computed 1, target 3
+# C03 mismatch: nodes on L_4 (surface.tex:242): computed 1, target 3
+# C03 mismatch: nodes on L_5 (surface.tex:242): computed 1, target 3
+# C03 mismatch: nodes on L_6 (surface.tex:242): computed 1, target 3
+# C03 ... and 3 more mismatches
+# C04 skipped: prerequisite C03 did not hold
+# C05 skipped: prerequisite C02, C04 did not hold
+# H04 skipped: prerequisite C05 did not hold
+# P01 skipped: prerequisite C02, C04, C05, H04 did not hold
+# P02 skipped: prerequisite C01 did not hold
+# A01 skipped: prerequisite C03 did not hold
+# A02 skipped: prerequisite C03 did not hold
+# A03 skipped: prerequisite C01, C02, C04, H04 did not hold
+# A04 skipped: prerequisite C02, C04 did not hold
+# A05 skipped: prerequisite C05, H04 did not hold
+family195 canonical summary v1
+source_commit fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb
+B01 holds
+B02 holds
+B03 holds
+B04 holds
+B05 holds
+B06 fails
+K01 holds
+K02 holds
+C01 fails
+C02 fails
+C03 fails
+C04 fails
+C05 fails
+H01 holds
+H02 holds
+H03 holds
+H04 fails
+P01 fails
+P02 fails
+O01 holds
+O02 holds
+O03 holds
+O04 holds
+O05 holds
+O06 holds
+O07 holds
+O08 holds
+O09 holds
+O10 holds
+A01 fails
+A02 fails
+A03 fails
+A04 fails
+A05 fails
+value K_B -3 1 1 1 1
+value K_B_squared 5
+value line_classes 1,-1,-1,0,0 1,-1,0,-1,0 1,-1,0,0,-1 1,0,-1,-1,0 1,0,-1,0,-1 1,0,0,-1,-1
+value opposite_pairs 1-6 2-5 3-4
+value incidence 10 15 12 3 3
+value figure 10 15
+value diagonal_points 1,1,0 1,0,1 0,1,1
+value Delta missing
+value degree 0,0,0,0,0,1
+value valuations_e 1,1,1,0,0 1,0,0,1,1 -1,0,-1,0,-1 -1,-1,0,-1,0
+value independence 720 15 1
+value K_X_multiplier missing
+value K_X_squared_over_d missing
+value euler missing
+value c2_over_d missing
+value gap_over_d missing
+value H_squared missing
+value gap missing
+value n7 missing
+value K_over_H missing
+value ideal_point_v -2
+value variance_bound 1/4
+value obstruction_constant 6
+value c2_B missing
+value complement_euler missing
+value chi_tau_n7 missing
+value miyaoka_yau_over_d missing
+value threshold missing
+end
+summary_sha256 = f784f1ecaa85d7de7e217c0edd86977af068fd61cb6f0e6d0a1b1e4de9e86d86
+# negative control: no-exceptional-branch
+# intended rejection: B06 fails
+# summary hash differs from PINNED_SUMMARY_SHA256 (expected under a control)
+RESULT: fails

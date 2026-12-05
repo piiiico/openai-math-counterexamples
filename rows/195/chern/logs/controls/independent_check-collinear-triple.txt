@@ -1,0 +1,78 @@
+# B05 mismatch: p1, p2, p4 are collinear (determinant 0)
+# B05 mismatch: points of p1..p4 on line 1: computed {1, 2, 4}, target {1, 2}
+# B05 mismatch: points of p1..p4 on line 3: computed {1, 2, 4}, target {1, 4}
+# B05 mismatch: points of p1..p4 on line 5: computed {1, 2, 4}, target {2, 4}
+# B05 mismatch: lines 1 and 3 through p1 are proportional
+# B05 mismatch: lines 1 and 5 through p2 are proportional
+# B05 ... and 4 more mismatches
+# A02 skipped: prerequisite B05 did not hold
+family195 canonical summary v1
+source_commit fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb
+B01 holds
+B02 holds
+B03 holds
+B04 holds
+B05 fails
+B06 holds
+K01 holds
+K02 holds
+C01 holds
+C02 holds
+C03 holds
+C04 holds
+C05 holds
+H01 holds
+H02 holds
+H03 holds
+H04 holds
+P01 holds
+P02 holds
+O01 holds
+O02 holds
+O03 holds
+O04 holds
+O05 holds
+O06 holds
+O07 holds
+O08 holds
+O09 holds
+O10 holds
+A01 holds
+A02 fails
+A03 holds
+A04 holds
+A05 holds
+value K_B -3 1 1 1 1
+value K_B_squared 5
+value line_classes 1,-1,-1,0,0 1,-1,0,-1,0 1,-1,0,0,-1 1,0,-1,-1,0 1,0,-1,0,-1 1,0,0,-1,-1
+value opposite_pairs 1-6 2-5 3-4
+value incidence 10 15 12 3 3
+value figure 10 15
+value diagonal_points missing
+value Delta 6,-2,-2,-2,-2
+value degree 0,0,0,0,0,1
+value valuations_e 1,1,1,0,0 1,0,0,1,1 -1,0,-1,0,-1 -1,-1,0,-1,0
+value independence 720 15 1
+value K_X_multiplier 1,-2
+value K_X_squared_over_d 5,-20,20
+value euler 7 -10 15 2
+value c2_over_d 2,-10,15
+value gap_over_d 1,0,-10
+value H_squared 0,0,0,5
+value gap 0,0,0,-10,0,1
+value n7 1715 42875 14749 13377 10290
+value K_over_H -2,1 5
+value ideal_point_v -2
+value variance_bound 1/4
+value obstruction_constant 6
+value c2_B 7
+value complement_euler missing
+value chi_tau_n7 4802 4459
+value miyaoka_yau_over_d 1,-10,25 5
+value threshold 0,0,0,-40,0,1 7
+end
+summary_sha256 = 24f50fcc9d35b7831b478ebf930d3b15c106b862920821838f483e3759f63136
+# negative control: collinear-triple
+# intended rejection: B05 fails
+# summary hash differs from PINNED_SUMMARY_SHA256 (expected under a control)
+RESULT: fails

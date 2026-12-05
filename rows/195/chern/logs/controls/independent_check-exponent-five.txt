@@ -1,0 +1,80 @@
+# P01 mismatch: H^2 at n = 5: computed 625, target 1715
+# P01 mismatch: K_X^2 - 2c_2 at n = 5: computed 1875, target 13377
+# P01 mismatch: (K_X^2 - 2c_2)/n^3 at n = 5: computed 15, target 39
+# P01 mismatch: n^2 - 10 at n = 5: computed 15, target 39
+# P01 mismatch: 6 H^2 at n = 5: computed 3750, target 10290
+# P01 mismatch: K_X^2 - 2c_2 > 6H^2 fails at n = 5
+# P02 mismatch: K_X / H at n = 5 (paper.tex:163): computed 3, target 5
+# A03 mismatch: chi(O_X) at n = 5: computed 625, target 4802
+# A03 mismatch: tau at n = 5: computed 625, target 4459
+# A05 mismatch: K_X^2 - 2c_2 - 6H^2 at n = 5: computed -1875, target 3087
+family195 canonical summary v1
+source_commit fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb
+B01 holds
+B02 holds
+B03 holds
+B04 holds
+B05 holds
+B06 holds
+K01 holds
+K02 holds
+C01 holds
+C02 holds
+C03 holds
+C04 holds
+C05 holds
+H01 holds
+H02 holds
+H03 holds
+H04 holds
+P01 fails
+P02 fails
+O01 holds
+O02 holds
+O03 holds
+O04 holds
+O05 holds
+O06 holds
+O07 holds
+O08 holds
+O09 holds
+O10 holds
+A01 holds
+A02 holds
+A03 fails
+A04 holds
+A05 fails
+value K_B -3 1 1 1 1
+value K_B_squared 5
+value line_classes 1,-1,-1,0,0 1,-1,0,-1,0 1,-1,0,0,-1 1,0,-1,-1,0 1,0,-1,0,-1 1,0,0,-1,-1
+value opposite_pairs 1-6 2-5 3-4
+value incidence 10 15 12 3 3
+value figure 10 15
+value diagonal_points 1,1,0 1,0,1 0,1,1
+value Delta 6,-2,-2,-2,-2
+value degree 0,0,0,0,0,1
+value valuations_e 1,1,1,0,0 1,0,0,1,1 -1,0,-1,0,-1 -1,-1,0,-1,0
+value independence 720 15 1
+value K_X_multiplier 1,-2
+value K_X_squared_over_d 5,-20,20
+value euler 7 -10 15 2
+value c2_over_d 2,-10,15
+value gap_over_d 1,0,-10
+value H_squared 0,0,0,5
+value gap 0,0,0,-10,0,1
+value n7 missing
+value K_over_H missing
+value ideal_point_v -2
+value variance_bound 1/4
+value obstruction_constant 6
+value c2_B 7
+value complement_euler 4 3 1 2
+value chi_tau_n7 missing
+value miyaoka_yau_over_d 1,-10,25 5
+value threshold missing
+end
+summary_sha256 = d55293e504a899c98d523eb0ca6c0774dd056aa4f63cd873f3e1335d3f79f0fb
+# negative control: exponent-five
+# intended rejection: P01 fails
+# summary hash differs from PINNED_SUMMARY_SHA256 (expected under a control)
+RESULT: fails
