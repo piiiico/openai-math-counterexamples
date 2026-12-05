@@ -1,0 +1,294 @@
+{
+  "verified_at": "2026-12-05T11:03:06Z",
+  "command": "JOBS=4 bash reproduce.sh",
+  "exit_status": 0,
+  "wall_time_seconds_approx": 37,
+  "environment": {
+    "python": "3.13.15",
+    "os": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+    "dependencies": "sympy==1.14.0, mpmath==1.3.0 (requirements.txt), run through uv --no-project; independent_check.py uses the standard library only"
+  },
+  "workspace_base": "807c29c",
+  "source_commit": "fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb",
+  "source_sha256": "76d8de92a9ef5850d2f6f185812051aeedfa100885f96fe93ef9cd7b5d94dea0",
+  "surface_tex_sha256": "efc4a3511aab3c9271ae7aeaa2dede4412b47ebc2ecfb7466123c72156a5f9c4",
+  "openai_math_head_checked": "231fff3d84657fd4e36282e32c099d048bbe6b68",
+  "preprint_tree_at_head": "same as at fd4aeeb",
+  "destination_base": "b61a6677bd3b947c81d8d6faea12dc757942dd71",
+  "destination_rechecked_at": "2026-12-05T11:01:50Z",
+  "summary_sha256": "cf3fb197b7e5f67275ae190210fbcd850710a4c662a87acd07b968fce3fc87bb",
+  "outputs": {
+    "output.txt": "4ba03088a40dbc1a0f3c7471c2b423ad4d3f9568d36074403af2244f7390b66a",
+    "independent/output.txt": "0bbae0a3e2c11a55d1270e21ea1550692cda991b8b2f73e909c0fdf6b19221f8"
+  },
+  "programs": {
+    "check.py": "e6865a44afdf561e007e055e2ff69876acd6145456b97f2a5e595e2dbcbd34ac",
+    "independent/independent_check.py": "121f53642e43de44e9780bff467dd2a3e96404c8f32b3f58224812593ad84cdc"
+  },
+  "ledger": {
+    "identities.json": "c530ca4ae9bc40e815613964d80e7e0731696e483f9ebd2d76029b09b131664e",
+    "checked": 34,
+    "holds": 34,
+    "fails": 0,
+    "corrected": 0,
+    "kinds": {
+      "exact lattice computation": 10,
+      "Chern number from the stated formulas": 9,
+      "algebraic step": 10,
+      "consistency check (added)": 5
+    },
+    "not_checked": 13
+  },
+  "results": {
+    "check_py": {
+      "items": 34,
+      "result": "holds",
+      "runtime_seconds_approx": 1.6
+    },
+    "independent": {
+      "items": 34,
+      "result": "holds",
+      "runtime_seconds_approx": 0.7
+    },
+    "tests": {
+      "check_py_tests": 16,
+      "normal": "OK",
+      "optimized": "OK"
+    },
+    "coverage": {
+      "file": "logs/coverage.txt",
+      "check_py_branch_percent": 99
+    },
+    "negative_controls": {
+      "collinear-triple": {
+        "intended_rejection": "B05",
+        "exit_status_normal_and_O": {
+          "check_py": [
+            1,
+            1
+          ],
+          "independent": [
+            1,
+            1
+          ]
+        },
+        "items_failing": {
+          "check_py": [
+            "B05",
+            "A02"
+          ],
+          "independent": [
+            "B05",
+            "A02"
+          ]
+        }
+      },
+      "no-exceptional-branch": {
+        "intended_rejection": "B06",
+        "exit_status_normal_and_O": {
+          "check_py": [
+            1,
+            1
+          ],
+          "independent": [
+            1,
+            1
+          ]
+        },
+        "items_failing": {
+          "check_py": [
+            "B06",
+            "C01",
+            "C02",
+            "C03",
+            "C04",
+            "C05",
+            "H04",
+            "P01",
+            "P02",
+            "A02",
+            "A03",
+            "A04",
+            "A05"
+          ],
+          "independent": [
+            "B06",
+            "C01",
+            "C02",
+            "C03",
+            "C04",
+            "C05",
+            "H04",
+            "P01",
+            "P02",
+            "A01",
+            "A02",
+            "A03",
+            "A04",
+            "A05"
+          ]
+        }
+      },
+      "full-ramification": {
+        "intended_rejection": "C01",
+        "exit_status_normal_and_O": {
+          "check_py": [
+            1,
+            1
+          ],
+          "independent": [
+            1,
+            1
+          ]
+        },
+        "items_failing": {
+          "check_py": [
+            "C01",
+            "C02",
+            "C05",
+            "H04",
+            "P01",
+            "P02",
+            "A03",
+            "A04",
+            "A05"
+          ],
+          "independent": [
+            "C01",
+            "C02",
+            "C05",
+            "H04",
+            "P01",
+            "P02",
+            "A03",
+            "A04",
+            "A05"
+          ]
+        }
+      },
+      "stratum-degree": {
+        "intended_rejection": "C04",
+        "exit_status_normal_and_O": {
+          "check_py": [
+            1,
+            1
+          ],
+          "independent": [
+            1,
+            1
+          ]
+        },
+        "items_failing": {
+          "check_py": [
+            "C04",
+            "C05",
+            "H04",
+            "P01",
+            "A03",
+            "A04",
+            "A05"
+          ],
+          "independent": [
+            "C04",
+            "C05",
+            "H04",
+            "P01",
+            "A03",
+            "A04",
+            "A05"
+          ]
+        }
+      },
+      "todd-P2": {
+        "intended_rejection": "O04",
+        "exit_status_normal_and_O": {
+          "check_py": [
+            1,
+            1
+          ],
+          "independent": [
+            1,
+            1
+          ]
+        },
+        "items_failing": {
+          "check_py": [
+            "O04"
+          ],
+          "independent": [
+            "O04",
+            "O05",
+            "O07",
+            "O10"
+          ]
+        }
+      },
+      "interval-two": {
+        "intended_rejection": "O09",
+        "exit_status_normal_and_O": {
+          "check_py": [
+            1,
+            1
+          ],
+          "independent": [
+            1,
+            1
+          ]
+        },
+        "items_failing": {
+          "check_py": [
+            "O09"
+          ],
+          "independent": [
+            "O09",
+            "O10"
+          ]
+        }
+      },
+      "exponent-five": {
+        "intended_rejection": "P01",
+        "exit_status_normal_and_O": {
+          "check_py": [
+            1,
+            1
+          ],
+          "independent": [
+            1,
+            1
+          ]
+        },
+        "items_failing": {
+          "check_py": [
+            "P01",
+            "P02"
+          ],
+          "independent": [
+            "P01",
+            "P02",
+            "A03",
+            "A05"
+          ]
+        }
+      }
+    }
+  },
+  "observations": [
+    "K_X^2 - 2c_2 - 6H^2 = n^3(n^2 - 40): n = 7 is the least exponent of the family with the strict inequality (A05); a re-derivation of a threshold already stated by Anghel (arXiv:2610.30027, Table 4, Corollary 9.3), the AI Proved What? episode and mathvis.net",
+    "3c_2 - K_X^2 = n^3 (n - 5)^2, zero only at n = 5 (A04; the n = 5 equality is noted on mathvis.net)",
+    "the uniform constants 1/4 (O09) and 0 (O02) are attained; parameter-dependent refinements (Bhatia-Davis, b(N - b)) exist and do not improve the constant 6 (PROOF.md section 4)",
+    "no checked printed number is wrong"
+  ],
+  "ai_review": {
+    "reviewer": "OpenAI Codex (one complete read-only session)",
+    "record": "REVIEW.md",
+    "findings": 18,
+    "blocking": 0,
+    "verdict_or_hash_changes": 0
+  },
+  "fresh_clone_reproduce": {
+    "exit_status": 0,
+    "date": "2026-12-05",
+    "wall_time_seconds_approx": 37,
+    "tree": "git clone of research/family195-cm-module-20261203 at 63c093d; the commit was then amended only to record this field"
+  }
+}

@@ -1,0 +1,77 @@
+# C04 mismatch: c_2(X) / d (surface.tex:254): computed 2 + 5*n^-1, target 2 - 10*n^-1 + 15*n^-2
+# C05 skipped: prerequisite C04 did not hold
+# H04 skipped: prerequisite C05 did not hold
+# P01 skipped: prerequisite C04, C05, H04 did not hold
+# A03 skipped: prerequisite C04, H04 did not hold
+# A04 skipped: prerequisite C04 did not hold
+# A05 skipped: prerequisite C05, H04 did not hold
+family195 canonical summary v1
+source_commit fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb
+B01 holds
+B02 holds
+B03 holds
+B04 holds
+B05 holds
+B06 holds
+K01 holds
+K02 holds
+C01 holds
+C02 holds
+C03 holds
+C04 fails
+C05 fails
+H01 holds
+H02 holds
+H03 holds
+H04 fails
+P01 fails
+P02 holds
+O01 holds
+O02 holds
+O03 holds
+O04 holds
+O05 holds
+O06 holds
+O07 holds
+O08 holds
+O09 holds
+O10 holds
+A01 holds
+A02 holds
+A03 fails
+A04 fails
+A05 fails
+value K_B -3 1 1 1 1
+value K_B_squared 5
+value line_classes 1,-1,-1,0,0 1,-1,0,-1,0 1,-1,0,0,-1 1,0,-1,-1,0 1,0,-1,0,-1 1,0,0,-1,-1
+value opposite_pairs 1-6 2-5 3-4
+value incidence 10 15 12 3 3
+value figure 10 15
+value diagonal_points 1,1,0 1,0,1 0,1,1
+value Delta 6,-2,-2,-2,-2
+value degree 0,0,0,0,0,1
+value valuations_e 1,1,1,0,0 1,0,0,1,1 -1,0,-1,0,-1 -1,-1,0,-1,0
+value independence 720 15 1
+value K_X_multiplier 1,-2
+value K_X_squared_over_d 5,-20,20
+value euler 7 -10 15 2
+value c2_over_d missing
+value gap_over_d missing
+value H_squared missing
+value gap missing
+value n7 missing
+value K_over_H -2,1 5
+value ideal_point_v -2
+value variance_bound 1/4
+value obstruction_constant 6
+value c2_B 7
+value complement_euler 4 3 1 2
+value chi_tau_n7 missing
+value miyaoka_yau_over_d missing
+value threshold missing
+end
+summary_sha256 = 016933fe6ff3495725cabf57f9ed63610b0707cb71adfd81c85162568a24e7d3
+# negative control: stratum-degree
+# intended rejection: C04 fails
+# summary hash differs from PINNED_SUMMARY_SHA256 (expected under a control)
+RESULT: fails
