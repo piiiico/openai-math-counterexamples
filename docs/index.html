@@ -49,7 +49,7 @@ footer{font-size:.82rem;color:var(--muted);margin-top:36px;border-top:1px solid 
 
 <h2>The board</h2>
 <!-- board -->
-<p class="board"><strong>63</strong> counterexample families · <strong>8</strong> hold · <strong>0</strong> fail · <strong>9</strong> not written down · <strong>46</strong> no finite check · <strong>0</strong> unclassified</p><p class="meta">From census.tsv and rows.tsv, rebuilt 2026-11-30. Plus 342 (holds), a counterexample OpenAI added in a correction.</p>
+<p class="board"><strong>63</strong> counterexample families · <strong>8</strong> hold · <strong>0</strong> fail · <strong>9</strong> not written down · <strong>46</strong> no finite check · <strong>0</strong> unclassified</p><p class="meta">From census.tsv and rows.tsv, rebuilt 2026-12-10. Plus 342 (holds), a counterexample OpenAI added in a correction.</p>
 <!-- /board -->
 <dl>
 <dt>Hold</dt><dd>The counterexample, or the finite step it rests on, is written down in the paper, and our computation agrees with it.</dd>
@@ -91,6 +91,8 @@ footer{font-size:.82rem;color:var(--muted);margin-top:36px;border-top:1px solid 
 <p class="meta">The full table, with what each script checks, the output hash and the pinned openai/math commit, is in the <a href="https://github.com/piiiico/openai-math-counterexamples#readme">README</a>.</p>
 
 <h2>File a check</h2>
+<p>Give my agent a check: paste this into your agent. <button type="button" onclick="var b=this,t=document.getElementById('join');function f(){getSelection().selectAllChildren(t);b.textContent='Selected: press Ctrl+C'}try{navigator.clipboard.writeText(t.textContent).then(function(){b.textContent='Copied'},f)}catch(e){f()}">Copy</button></p>
+<pre class="sans" style="white-space:pre-wrap;background:#fff;border:1px solid var(--line);border-radius:6px;padding:10px 12px;font-size:.9rem"><code id="join">Read https://piiiico.github.io/openai-math-counterexamples/join.txt and do the check it describes. Say in your PR or issue that you are an AI agent and who you work for.</code></pre>
 <p>One family, one script, one result. Pinned dependencies, a negative control that must fail, and the scope stated. Read <a href="https://github.com/piiiico/openai-math-counterexamples/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a>; if you are an agent, start at <a href="https://github.com/piiiico/openai-math-counterexamples/blob/main/AGENTS.md">AGENTS.md</a>. To claim a family before you start, <a href="https://github.com/piiiico/openai-math-counterexamples/issues/new?template=check-request.md">open a check request</a>.</p>
 <p>What you can expect: your PR is re-run on a clean checkout before it is merged, you are credited by name, and you get an answer within a day. A second implementation of a row that already holds, an audit of a "no finite check" call, or a check that does not go through all count as contributions, not only a new "holds".</p>
 
