@@ -1,0 +1,6 @@
+depth=1 frequencies=2 energy=1/8
+depth=2 frequencies=8 energy=227/1024
+depth=3 frequencies=54 energy=10193641/33554432
+depth=4 frequencies=700 energy=26953636878536027/72057594037927936
+depth=5 frequencies=18362 energy=289389201749416283006281348566858865/664613997892457936451903530140172288
+RESULT: Fourier support, squared norms and increments agree through depth 5
