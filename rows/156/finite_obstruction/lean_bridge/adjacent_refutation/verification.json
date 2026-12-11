@@ -10,12 +10,51 @@
   "lean_toolchain": "leanprover/lean4:v4.33.1",
   "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
   "proof_generator": "python-sat==1.9.dev6 (Cadical195)",
-  "scope": "Verified finite refutation of normalized formula and standard-axiom partial Lean proof. A kernel refutation of the complete source statement remains open.",
+  "scope": "Kernel-checked no five-field ten-label model with a nonempty tetrahedron family, omitting only downward closure. The full geometric theorem is outside the packet.",
   "sha256": {
     "certificate.json": "aaf10fc000e4a64f89589d709c228fadb81b4e87456dc08573b750d3f1851443",
     "lean/Normalize.lean": "ee2c8446abf6f05d702a99832d8a267eeb20885b916b52dc86f06001f85ecbd0",
     "lean/CycleMask.lean": "100648b0815eaeab2096887dc61418a3bc365a92f1ff6e2e7b72350decbef4a1",
     "lean/Controls.lean": "eff0a98695521eaf39c9f16441e40bee5a9b9d404b8d51015d7a52d2a98c8487",
-    "hints.py": "5fdba11081a625609ef91bcfb4e4f991b7f4b2aba05f4b81b01dd480015b6667"
+    "hints.py": "5fdba11081a625609ef91bcfb4e4f991b7f4b2aba05f4b81b01dd480015b6667",
+    "lean/AttachCycle.lean": "cf557d6b0076aa7af0942e18105a8d34fc535a78b711993967bb50b208bcc939",
+    "lean/BindClauses.lean": "5afe49393b92990d7800abfbc0c7c20f157a9a55c6fc4d1f3538eb564f897343",
+    "lean/CycleNormal.lean": "45e6b157bdf98fcb3ba5a8879551dd1b3f7b1171409e4fc693a8461177cd549a",
+    "lean/Family156Kernel.lean": "d383521459cdd5a22ec95403c67126580374d4d70e604de7106409694831ba9f",
+    "lean/KernelControls.lean": "eb96c1edbc64730cf3269ee5f55a27524867dbff2ba806612208601c9e235fb2",
+    "lean/ReducedBase.lean": "b6b9dd570e1c95130f1ed560681dedc741b4b5cb895d1ebdc8fc735e7dc07a82",
+    "lean/ReducedTrace.lean": "8488e4fadb84aa6593e50c490eac25ef0c25b83e3dd90cecbe936a6d0bc567a7",
+    "lean/RupCompute.lean": "5bbbb628530d18c1af86952afddbeab924d20f9f1541cbd12fb8d2e70e9eca38",
+    "lean/RupSound.lean": "04e511b569a3a03e1433c9a73360feb7b30b824604367d03c7273388d895453d",
+    "lean/SourceClauses.lean": "adfbdff095571bef7cdd16abf592d2e69e3dbc9b2a97c6a510931bd5850e1763",
+    "kernel-output.txt": "21ca12c423a6ba58ecb2c9d2257786ac9a3247d491cbe63ec95826e9c07ef435",
+    "reproduce_kernel.sh": "b65b0c2034dcad6a642eb8c0f6c5f4b4c80610085dc8146a5eb994e5bad9cc0f",
+    "generate_lean.py": "e3664d9e159be5784d9dc1743da07a3cc7cef74e7dbc42d69b654c88f2f240d7"
+  },
+  "kernel_verification": {
+    "theorem": "Family156Certificate.no_five_field_ten_label_model",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "source_clauses": 1104,
+    "normalization_units": 22,
+    "rup_additions": 130,
+    "proof_checks": [
+      "empty families satisfy the five fields",
+      "wrong root literal rejected",
+      "missing last conflict hint rejected"
+    ],
+    "versions": {
+      "lean": "4.33.1",
+      "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474"
+    },
+    "reproduction": "bash reproduce_kernel.sh",
+    "generated_lean_sha256": {
+      "ReducedCertificateData.lean": "324df7ef2b3f223b35fa5fc59ee453aadc89c4f62105bb051e9f1d0b15514641",
+      "ReducedBindingData.lean": "127af7bf43638b9478243d547db1b3b17ad2b38c034bc8dfbafc9381aef2151c",
+      "ReducedBaseChecks.lean": "7fd9a996e982e4977103adfaf08a8747832954eeecdadf4276fe4445bff31e24"
+    }
   }
 }

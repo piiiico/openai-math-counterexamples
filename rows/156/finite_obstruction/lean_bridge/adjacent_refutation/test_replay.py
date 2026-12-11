@@ -83,3 +83,43 @@ def test_cli_accepts_certificate_and_rejects_damaged_one(monkeypatch, capsys):
         main()
     assert failure.value.code == 1
     assert capsys.readouterr().err.startswith("REJECTED:")
+
+
+def test_lean_generator_covers_normalization_units(export, certificate):
+    from collections import Counter
+
+    from generate_lean import justification
+
+    clauses = normalized_formula(export)
+    normalized_ids = [i for i in certificate["base_indices"] if i >= len(export["clauses"])]
+    rules = [justification(clauses[i - 1], export["variables"]) for i in normalized_ids]
+    assert Counter(rule.split()[0] for rule in rules) == {
+        ".root": 1,
+        ".neighbor": 1,
+        ".link": 10,
+        ".opposite": 10,
+    }
+
+
+def test_lean_generator_rejects_an_unrecognized_unit(export):
+    from generate_lean import justification
+
+    with pytest.raises(ValueError, match="unexpected normalization unit"):
+        justification([1], export["variables"])
+
+
+def test_lean_generator_cli_writes_both_datasets(tmp_path, monkeypatch):
+    from generate_lean import main
+
+    monkeypatch.setattr("sys.argv", ["generate_lean", str(tmp_path)])
+    main()
+    proof = (tmp_path / "ReducedCertificateData.lean").read_text()
+    binding = (tmp_path / "ReducedBindingData.lean").read_text()
+    assert "def baseSize : Nat := 1126" in proof
+    assert "def stepCount : Nat := 130" in proof
+    assert "def baseRules : Array Justification" in binding
+    original_hashes = [hashlib.sha256(path.read_bytes()).digest() for path in sorted(tmp_path.iterdir())]
+    main()
+    assert original_hashes == [
+        hashlib.sha256(path.read_bytes()).digest() for path in sorted(tmp_path.iterdir())
+    ]

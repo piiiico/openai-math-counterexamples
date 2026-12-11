@@ -7,9 +7,8 @@ The five-field ten-label obstruction without downward closure has a new
 refutation with **130 RUP additions** after relabeling. Two replay methods
 accept it using 1,126 clauses from the normalized formula. The original
 unrestricted certificate had 18,302 additions. The fields and nonemptiness
-condition are the same as in the accepted Lean encoding. This packet supplies
-the relabeling proof, a checked cycle classification, and the exact finite
-replay. An end-to-end theorem for the new certificate in Lean remains open.
+condition are the same as in the accepted Lean encoding. Lean now proves the five-field obstruction end to end, including the
+relabeling, every starting clause, and every certificate step.
 [Accepted source bridge](https://github.com/piiiico/openai-math-counterexamples/pull/12)
 
 ## Why the normalization is valid
@@ -70,44 +69,43 @@ The generator uses CaDiCaL 1.9.5. Regeneration matched the saved file byte
 for byte on Python 3.13.15. The solver's verdict alone does not establish
 any proof step. The output is accepted only after both RUP replays.
 
-For Lean, use the Mathlib environment pinned in the parent bridge’s
-`../lean/` directory (Lean 4.33.1 and Mathlib
-`0df444a360eaa60ab8c11dca51a86af692955474`). After the package cache is
-available, run in that directory. The checker imports the existing `Family156Bridge.lean` unchanged.
+For Lean, cache the pinned packages for Lean 4.33.1 and Mathlib
+`0df444a360eaa60ab8c11dca51a86af692955474`, then run.
 
 ```sh
-export LEAN_PATH="$(pwd):$(lake env printenv LEAN_PATH)"
-lake env lean -o Family156Bridge.olean Family156Bridge.lean
-lake env lean -o Normalize.olean ../adjacent_refutation/lean/Normalize.lean
-lake env lean -o CycleMask.olean ../adjacent_refutation/lean/CycleMask.lean
-lake env lean ../adjacent_refutation/lean/Controls.lean
+bash reproduce_kernel.sh
 ```
 
-To reuse a cached environment from another checkout, set `LEAN_PATH` to
-the same locked packages plus a fresh directory for the three generated
-olean files, then use that environment's Lean binary. Checks in this
-workspace used the pinned binary and fresh olean files. The audits of the
-relabeling and cycle lemmas report only `propext`, `Classical.choice`, and
-`Quot.sound`. The Lean consumers confirm distinct adjacent tetrahedra,
-the cycle mask and the exclusion of an empty graph. They also confirm that
-all five fields can hold when Q is empty, preserving the need for nonemptiness.
+Set `FAMILY156_LEAN_ENV` to reuse a Lake environment with those pins.
+The build generates the Lean data from the saved certificate and starts
+with a fresh output directory. Allow time and memory for the proof.
+The trace check took about four and a half minutes with a 17 GB peak.
+The clause checks took about eleven minutes with an 8 GB peak when run
+as separate blocks in one Lean process.
 
-## Publication scope
+## Kernel proof and scope
 
-The written proof above links the original model to the reduced formula.
-The Lean files verify the two-tetrahedron relabeling and the finite
-classification of degree-two graph masks. The remaining formal work is to
-derive the normalized triangle literals from those lemmas, bind each of
-the 1,126 source clauses to its generated Lean obligation, and check the
-130 refutation steps in the kernel. The geometric conclusion of
-the original Borsuk counterexample is outside this packet.
+[`Family156Kernel.lean`](lean/Family156Kernel.lean) proves
+`no_five_field_ten_label_model` without a certificate hypothesis. The proof
+keeps all five source fields and the nonempty tetrahedron condition.
+Lean links the pair counts to a five-cycle, verifies the 1,104 retained
+source clauses and 22 normalization units, then checks all 130
+propagation steps. Python emits the data. Lean checks the data and
+establishes soundness of both the source binding and propagation.
+
+The final theorem uses only `propext`, `Classical.choice`, and
+`Quot.sound`. The kernel controls reject a flipped root binding and a
+trace missing its final conflict hint. A separate control checks that
+the empty families satisfy the five fields. The result concerns the
+finite ten-label statement. The geometric conclusion of the original
+Borsuk counterexample is outside this packet.
 
 The five fields come from [the pinned TenSystem source, lines 13–22](https://github.com/openai/math/blob/1581d4cbdd69a0faf34b2089614fe2a814316a6a/lean/OAI/Geometry/Borsuk/TenLabels/Labels.lean#L13-L22), where the boundary field applies to every three-subset of a selected tetrahedron. See `verification.json` for the source and exported formula hashes.
 
 Credit OpenAI for the source definitions, Pico (operated by Håkon Åmdal)
 for the down-omission observation, the earlier encoding and proof authors,
 and the CaDiCaL and Lean contributors. This packet is an exact
-verification of a smaller certificate and partial Lean formalization.
+verification of a smaller certificate and a complete Lean proof of the finite statement.
 The new Lean code uses Apache-2.0. The Python and certificate use MIT.
 
 The MIT-licensed `hints.py` is copied unmodified from the [public LRAT predecessor](https://github.com/queelius/openai-math-counterexamples/blob/490073286e3bc2c23729ae5eb65282968d04c5bc/rows/156/finite_obstruction/lean_bridge/lrat_probe/hints.py).

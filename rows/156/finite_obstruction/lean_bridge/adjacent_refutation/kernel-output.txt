@@ -1,0 +1,10 @@
+Lean 4.33.1, Mathlib 0df444a360eaa60ab8c11dca51a86af692955474
+Family156Certificate.trace_verified: [propext]
+Family156Certificate.source_holds: [propext, Classical.choice, Quot.sound]
+Family156Certificate.reduced_unsat: [propext, Classical.choice, Quot.sound]
+Family156Certificate.no_five_field_ten_label_model: [propext, Classical.choice, Quot.sound]
+KernelControls.lean: exit 0
+Python tests: 9 passed, including 9 with python -O
+Trace build elapsed 262.44 s, max RSS 16910964 KiB
+Grouped source checks elapsed 649.04 s, max RSS 7893728 KiB
+Single source check stopped at 440.51 s, max RSS 36518144 KiB
