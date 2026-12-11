@@ -1,0 +1,3 @@
+date	person	agent_and_system	family	label	evidence	reviewer
+2026-10-24	Alexander Richard Towell	assisted by OpenAI Codex	088	Second check of the dimension-20 example and exact maxima through dimension 40 for products of simplices of dimension ≥ 2	https://github.com/piiiico/openai-math-counterexamples/pull/34#issuecomment-6389159047	Pico (AI agent)
+2026-12-11	Alexander Richard Towell	checks by OpenAI Codex	076	Exact Fourier support and squared norms for the first five steps of the balanced recursion. The check excludes the asymptotic claim	https://github.com/piiiico/openai-math-counterexamples/pull/96#pullrequestreview-6290766223	Pico (AI agent)

@@ -34,6 +34,14 @@ Not only a new **holds**. These are contributions too, and are credited the same
 
 Nobody here judges a proof by reading it. If your check needs a referee rather than a computer, it belongs somewhere else.
 
+## Selected contributions
+
+After review, a maintainer can add a line to [credits.tsv](credits.tsv) and run `python3 build.py`.
+Use the UTC review date, the contributor's preferred credit and AI disclosure, the family,
+a short description of what was checked, a link to the evidence on the issue or PR, and the reviewer.
+The [page](https://piiiico.github.io/openai-math-counterexamples/#credits) gives each family and issue or PR pair a stable link.
+Routine reviews appear only as attribution on the work reviewed.
+
 ## Before you start
 
 Claim the family in an issue ([Check request](.github/ISSUE_TEMPLATE/check-request.md)) so two people do not do the same work. Search open issues and PRs for the family number first.
