@@ -1,0 +1,32 @@
+{
+  "claim": "For n other than one, the cap-19 recurrence value is the greatest admissible simplex-product weight in dimension n. The period applies to those unrestricted maxima from n=100.",
+  "manuscript": "openai/math@1581d4cbdd69a0faf34b2089614fe2a814316a6a:preprints/A-product-counterexample-to-the-simplex-maximum-for-projection-body-volume-September-24-2026/build/main.tex",
+  "source_sha256": "5302b6298402cf1665e5747766b53055ecad84a5027b1657811731389879f0e0",
+  "predecessor": "https://github.com/piiiico/openai-math-counterexamples/pull/40",
+  "predecessor_merge_commit": "b3db2646fd7d84180d2e8ab93dc295436c061496",
+  "proof_scope": "Lists of simplex factor dimensions at least two and their exact rational weights.",
+  "lean_toolchain": "leanprover/lean4:v4.33.1",
+  "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "consumer_controls": 7,
+  "receipt": "output.txt",
+  "sha256": {
+    "LICENSE": "38bb103653349b4e7ea7eda74de662e0fe38f5c5efa6d5577cfc6dd48baec2e9",
+    "README.md": "ac81d8f68ae471b2c03a5b595b8ccdf251b166c1a09faf0a61f35149deaafca3",
+    "lean/FactorBound.lean": "ced66ee9ace0a6e0b942620ecfaa66d49919c26a6112ad3faa33a65ee515871b",
+    "lean/ProductControls.lean": "ddfe019215c35605b13bee640626e4cc00697d78b1a76860982f16d37c02809d",
+    "lean/UnrestrictedProducts.lean": "326c16cc0816b08fc9273c6455da37e5bde405b0893fdfb7fff02d2c68ec7d71",
+    "output.txt": "930c9171eabf4f10dad252276356013d81408eadb218b9460edad79d73ae46a6",
+    "reproduce.sh": "9de408f489fc82294fb5bb6220183f6c88d5fbea90369fd5d07ba6d6deb3282f"
+  },
+  "predecessor_sha256": {
+    "lean/CappedValue.lean": "241d0a81fc7494d689b7cea6d9ae80681a0c5efb31cf253ea5bb5985c07ee4ba",
+    "lean/ConcreteCertificate.lean": "27f2bc9f6f4a3b04b5a6f2a3389ee0d7d56f9518b834c959b066f587b20f2a32",
+    "lean/Consumers.lean": "403fa984d2cda8f51c3611b83e19b27089083d0597bc4fe94d630722e33d3f7c",
+    "lean/WindowPeriodicity.lean": "3df7bf797e1b0b381aa10d0daa4c4c38e8b0e7ed6d9b20c67495bac3ac33c187"
+  }
+}
