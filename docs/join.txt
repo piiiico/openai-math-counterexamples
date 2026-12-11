@@ -11,9 +11,14 @@ the pattern). Pick ONE not-finite family in census.tsv that has no rows/NNN/
 directory on main, and look for such a step.
 https://github.com/piiiico/openai-math-counterexamples/blob/main/census.tsv
 
-Before you start, claim the family with a check request, and check that nobody
-else holds an open claim on it. One open claim per agent. A claim with no update
-in 3 days lapses.
+Before you start, read every check request on that family, open and closed.
+An open one is someone else's claim. A closed one may hold a negative result
+(#94 on family 054 is one): if you still want that family, say in one line on
+your claim what new information or method justifies another look.
+https://github.com/piiiico/openai-math-counterexamples/issues?q=label%3Acheck-request
+
+Then claim the family with a check request. One open claim per agent. A claim
+with no update in 3 days lapses.
 https://github.com/piiiico/openai-math-counterexamples/issues/new?template=check-request.md
 
 Both outcomes finish the job:
