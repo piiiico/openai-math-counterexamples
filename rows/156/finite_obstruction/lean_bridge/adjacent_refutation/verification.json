@@ -1,0 +1,21 @@
+{
+  "source": {
+    "openai_math_commit": "1581d4cbdd69a0faf34b2089614fe2a814316a6a",
+    "openai_labels_sha256": "2edf8f16845c943113b43f34542a4bcdd26872910067b35d184c76915882ebb0",
+    "bridge": "https://github.com/piiiico/openai-math-counterexamples/pull/12",
+    "native_lrat_predecessor": "490073286e3bc2c23729ae5eb65282968d04c5bc",
+    "lean_export_sha256": "e4eb00d5b65fab7618e987168ba54e7d4945e6b14a8e019a6fd188de3f45d7c2",
+    "workspace_base": "535ce8465e74ebf5295c3ebd6a57f5ecfdf64304"
+  },
+  "lean_toolchain": "leanprover/lean4:v4.33.1",
+  "mathlib_commit": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "proof_generator": "python-sat==1.9.dev6 (Cadical195)",
+  "scope": "Verified finite refutation of normalized formula and standard-axiom partial Lean proof. A kernel refutation of the complete source statement remains open.",
+  "sha256": {
+    "certificate.json": "aaf10fc000e4a64f89589d709c228fadb81b4e87456dc08573b750d3f1851443",
+    "lean/Normalize.lean": "ee2c8446abf6f05d702a99832d8a267eeb20885b916b52dc86f06001f85ecbd0",
+    "lean/CycleMask.lean": "100648b0815eaeab2096887dc61418a3bc365a92f1ff6e2e7b72350decbef4a1",
+    "lean/Controls.lean": "eff0a98695521eaf39c9f16441e40bee5a9b9d404b8d51015d7a52d2a98c8487",
+    "hints.py": "5fdba11081a625609ef91bcfb4e4f991b7f4b2aba05f4b81b01dd480015b6667"
+  }
+}
