@@ -1,0 +1,1 @@
+RESULT: 12 complement patterns, 1126 base clauses, 130 RUP additions
