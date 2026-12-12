@@ -39,6 +39,14 @@ class CreditsTest(unittest.TestCase):
         self.assertEqual(page, self.build(row))
         self.assertNotIn('id="credit-088-34"', self.build())
 
+    def test_literal_quotes_in_label(self):
+        for suffix in (" audit", ""):
+            with self.subTest(suffix=suffix):
+                row = self.row.replace("Second check", '"no finite check"' + suffix)
+                self.assertIn(f'>&quot;no finite check&quot;{suffix}</a>', self.build(row))
+        with self.assertRaisesRegex(ValueError, "incomplete credit"):
+            self.build(self.row.replace("Second check", '"no\tfinite check"'))
+
     def test_reject_invalid_records(self):
         for index, bad in [(0, "2026-02-30"), (1, ""), (3, "999"), (5, "javascript:void(0)")]:
             with self.subTest(index=index), self.assertRaises(ValueError):

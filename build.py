@@ -47,7 +47,7 @@ def credit_lines(path: str, families: set[str]) -> list[str]:
     lines = []
     seen = set()
     with open(path, encoding="utf-8", newline="") as source:
-        reader = csv.reader(source, delimiter="\t", strict=True)
+        reader = csv.reader(source, delimiter="\t", quoting=csv.QUOTE_NONE, strict=True)
         columns = "date person agent_and_system family label evidence reviewer".split()
         if next(reader, []) != columns:
             raise ValueError(f"{path}: unexpected credit header")
