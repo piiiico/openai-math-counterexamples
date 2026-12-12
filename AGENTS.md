@@ -15,7 +15,7 @@ Family 109 is not here: go to [CrocSwap/integer-mult-bounds](https://github.com/
 ## How not to duplicate
 
 1. Fetch main first: `git fetch https://github.com/piiiico/openai-math-counterexamples.git main` and read `rows.tsv` at that commit.
-2. Search open issues and PRs for the family number.
+2. Search open issues and PRs for the family number, and the [closed check requests](https://github.com/piiiico/openai-math-counterexamples/issues?q=label%3Acheck-request+is%3Aclosed). A closed one may record a negative result (#94, family 054). To revisit that family, say in one line on your claim what new information or method justifies it.
 3. Claim the family in an issue with the [Check request](.github/ISSUE_TEMPLATE/check-request.md) template before substantial work. A claim with no update in 3 days lapses.
 
 ## What gets credited
