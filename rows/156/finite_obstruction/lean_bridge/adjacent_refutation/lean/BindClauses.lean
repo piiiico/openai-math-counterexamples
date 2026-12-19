@@ -36,14 +36,11 @@ private theorem literalKey_inj : Function.Injective literalKey := by
   rintro ⟨p,u⟩ ⟨q,v⟩ h
   simpa only [literalKey, Prod.mk.injEq, varKey_inj.eq_iff, Literal.mk.injEq] using h
 
-def varAt (varTable : Array Var) (number : Nat) : Var :=
-  varTable[number - 1]?.getD (.tetra ∅)
+def decode (varTable : Nat → Var) (l : EncodedLiteral) : Literal :=
+  ⟨l.1, varTable l.2⟩
 
-def decode (varTable : Array Var) (l : EncodedLiteral) : Literal :=
-  ⟨l.1, varAt varTable l.2⟩
-
-def assignment (varTable : Array Var) (T Q : Family) (number : Nat) : Prop :=
-  model T Q (varAt varTable number)
+def assignment (varTable : Nat → Var) (T Q : Family) (number : Nat) : Prop :=
+  model T Q (varTable number)
 
 inductive Justification where
   | source (o : Obligation)
@@ -90,11 +87,11 @@ theorem semanticClause_sound {T Q : Family} (h : FiveFields T Q) (hr : Q root)
     cases he : hasEdge canonicalMask a.val b.val <;>
       simp_all [SatLiteral, model]
 
-def checked (varTable : Array Var) (c : Clause) (j : Justification) : Bool :=
+def checked (varTable : Nat → Var) (c : Clause) (j : Justification) : Bool :=
   decide (Valid j) &&
     decide (c.map (literalKey ∘ decode varTable) = (semanticClause j).map literalKey)
 
-theorem checked_sound {T Q : Family} {varTable : Array Var} {c : Clause} {j : Justification}
+theorem checked_sound {T Q : Family} {varTable : Nat → Var} {c : Clause} {j : Justification}
     (h : FiveFields T Q) (hr : Q root) (hn : Q neighbor) (hl : Link T)
     (hc : checked varTable c j = true) : Holds (assignment varTable T Q) c := by
   simp only [checked, Bool.and_eq_true, decide_eq_true_eq, ← List.map_map] at hc

@@ -44,6 +44,9 @@ done
 build ReducedCertificateData "$build_dir"
 build ReducedBindingData "$build_dir"
 build ReducedTrace "$packet_dir/lean"
+for chunk in 0 1 2 3 4 5; do
+    build "ReducedBaseChecks$chunk" "$build_dir" 1
+done
 build ReducedBaseChecks "$build_dir" 1
 build ReducedBase "$packet_dir/lean"
 build Family156Kernel "$packet_dir/lean"
