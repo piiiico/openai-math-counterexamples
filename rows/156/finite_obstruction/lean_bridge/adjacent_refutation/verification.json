@@ -18,18 +18,18 @@
     "lean/Controls.lean": "eff0a98695521eaf39c9f16441e40bee5a9b9d404b8d51015d7a52d2a98c8487",
     "hints.py": "5fdba11081a625609ef91bcfb4e4f991b7f4b2aba05f4b81b01dd480015b6667",
     "lean/AttachCycle.lean": "cf557d6b0076aa7af0942e18105a8d34fc535a78b711993967bb50b208bcc939",
-    "lean/BindClauses.lean": "5afe49393b92990d7800abfbc0c7c20f157a9a55c6fc4d1f3538eb564f897343",
+    "lean/BindClauses.lean": "e9124a855f3e2cb960806b07de835f8835e737bd650e91ea213aef022517a1d7",
     "lean/CycleNormal.lean": "45e6b157bdf98fcb3ba5a8879551dd1b3f7b1171409e4fc693a8461177cd549a",
     "lean/Family156Kernel.lean": "d383521459cdd5a22ec95403c67126580374d4d70e604de7106409694831ba9f",
     "lean/KernelControls.lean": "eb96c1edbc64730cf3269ee5f55a27524867dbff2ba806612208601c9e235fb2",
     "lean/ReducedBase.lean": "b6b9dd570e1c95130f1ed560681dedc741b4b5cb895d1ebdc8fc735e7dc07a82",
-    "lean/ReducedTrace.lean": "8488e4fadb84aa6593e50c490eac25ef0c25b83e3dd90cecbe936a6d0bc567a7",
+    "lean/ReducedTrace.lean": "cbbc403a532228c127101380b3c6f652635727e9f59697c9edbc3f3e8f7701df",
     "lean/RupCompute.lean": "5bbbb628530d18c1af86952afddbeab924d20f9f1541cbd12fb8d2e70e9eca38",
     "lean/RupSound.lean": "04e511b569a3a03e1433c9a73360feb7b30b824604367d03c7273388d895453d",
     "lean/SourceClauses.lean": "adfbdff095571bef7cdd16abf592d2e69e3dbc9b2a97c6a510931bd5850e1763",
-    "kernel-output.txt": "21ca12c423a6ba58ecb2c9d2257786ac9a3247d491cbe63ec95826e9c07ef435",
-    "reproduce_kernel.sh": "b65b0c2034dcad6a642eb8c0f6c5f4b4c80610085dc8146a5eb994e5bad9cc0f",
-    "generate_lean.py": "e3664d9e159be5784d9dc1743da07a3cc7cef74e7dbc42d69b654c88f2f240d7"
+    "kernel-output.txt": "73c5232504a167189dcee316f321c4be65a15e7771dd5e06ea487e1dbeb1c459",
+    "reproduce_kernel.sh": "3790ffcd3c4a395a7170d9e10bf8c6c0b6c1ef80c9e2a8dbd289c60072801c20",
+    "generate_lean.py": "16f01c7afa375600f5a47597847c10cc38a47a873790bfaa8b19a8099b701b86"
   },
   "kernel_verification": {
     "theorem": "Family156Certificate.no_five_field_ten_label_model",
@@ -52,9 +52,15 @@
     },
     "reproduction": "bash reproduce_kernel.sh",
     "generated_lean_sha256": {
-      "ReducedCertificateData.lean": "324df7ef2b3f223b35fa5fc59ee453aadc89c4f62105bb051e9f1d0b15514641",
-      "ReducedBindingData.lean": "127af7bf43638b9478243d547db1b3b17ad2b38c034bc8dfbafc9381aef2151c",
-      "ReducedBaseChecks.lean": "7fd9a996e982e4977103adfaf08a8747832954eeecdadf4276fe4445bff31e24"
+      "ReducedBaseChecks.lean": "3035168efbb40a447535dc089da74e3980419f776913912f2935521bfb14d808",
+      "ReducedBaseChecks0.lean": "248afa187164fc021c71f8a0c9901ef738a40f5a504217ec3afe06400526638e",
+      "ReducedBaseChecks1.lean": "4e14b84694e7242d664fd54751bd89738937239eca9e19f3523b11f304f209e3",
+      "ReducedBaseChecks2.lean": "b92ad6ba4c0ad07070b8af6c992bada8198d3c229f0fe73572a01fd0fda552bd",
+      "ReducedBaseChecks3.lean": "b0d73a81b31da57d64ef102362074a46da7911f92052db8083a0adb0c0820470",
+      "ReducedBaseChecks4.lean": "4a26370fe964ff9f2591334d12f6fc95ca7d2c1ab48152e17cb1a17b5dc0f742",
+      "ReducedBaseChecks5.lean": "add754f5401899994e4cbf544de75a0794e2fc9fd74f48b71b4bca832a0c0bf3",
+      "ReducedBindingData.lean": "7148fa8f6065950183a7d86917eef91a7b4be9d5e51b3eedb2e0263b0a76bfa5",
+      "ReducedCertificateData.lean": "ac744a8f7ac3de6fb106ad64ef5584ac1b416dd3d8ca79e0a3730ed1445f720b"
     }
   }
 }
