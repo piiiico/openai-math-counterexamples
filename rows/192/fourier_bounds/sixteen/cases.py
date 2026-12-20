@@ -1,4 +1,4 @@
-"""The discrete cases for the sixteen-input, degree-seven estimate."""
+"""Cases for the degree-seven estimates on sixteen to eighteen signs."""
 
 from __future__ import annotations
 
@@ -36,6 +36,8 @@ class Case(Enum):
     TWO_SINGLES = "two_singles"
     SLICE_POSITIVE_PAIRS = "slice_positive_pairs"
     SLICE_NEGATIVE_PAIR = "slice_negative_pair"
+    ODD_17 = "odd_17"
+    ODD_18 = "odd_18"
 
     @property
     def slice(self) -> bool:
@@ -43,7 +45,19 @@ class Case(Enum):
 
     @property
     def n(self) -> int:
+        if self is Case.ODD_17:
+            return 17
+        if self is Case.ODD_18:
+            return 18
         return 15 if self.slice else 16
+
+    @property
+    def threshold(self) -> Q:
+        if self is Case.ODD_17:
+            return Q(87, 32)
+        if self is Case.ODD_18:
+            return Q(89, 32)
+        return LIMIT
 
     @property
     def levels(self) -> tuple[int, ...]:
@@ -51,6 +65,8 @@ class Case(Enum):
 
     @property
     def assumptions(self) -> tuple[Assumption, ...]:
+        if self.n > 16:
+            return ()
         first = Assumption(0, Q(-1))
         if self is Case.TWO_SINGLES:
             return first, Assumption(1, Q(1) - Q(4, self.n), True)

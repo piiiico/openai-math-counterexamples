@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Family 192. Exact bounds for degree seven on sixteen signs. See PROOF.md."""
+"""Family 192. Exact bounds for degree seven on 16 to 18 signs. See PROOF.md."""
 
 from __future__ import annotations
 
@@ -30,9 +30,12 @@ class Report:
     linear: Q
     bounds: tuple[tuple[Case, Q], ...]
 
-    @property
-    def rounded(self) -> Q:
-        peak = max(self.linear, *(value for _, value in self.bounds))
+    def rounded(self, n: int) -> Q:
+        # Both 15-sign slices bound the objective in dimension 16.
+        peaks = [value for case, value in self.bounds if max(case.n, 16) == n]
+        if n == 16:
+            peaks.append(self.linear)
+        peak = max(peaks)
         return Q(peak // Q(1, 32), 32)
 
 
@@ -90,10 +93,10 @@ def replay(folder: Path = ROOT, control: Control = Control.NONE) -> Report:
         c = perturb(case.read(folder), control)
         bound = match(c)
         require(probe(c) == bound, "different bounds in the two calculations")
-        require(bound < LIMIT, "upper bound misses the strict threshold")
+        require(bound < case.threshold, "upper bound misses the strict threshold")
         bounds.append((case, bound))
     result = Report(linear, tuple(bounds))
-    require(result.rounded**2 < 7, "square-root comparison")
+    require(result.rounded(16) ** 2 < 7, "square-root comparison")
     return result
 
 
@@ -116,9 +119,8 @@ def main() -> int:
     print(f"positive origin   {result.linear}")
     for case, value in result.bounds:
         print(f"{case.value}   {value}   all 8 blocks positive in both checks")
-    print(
-        f"RESULT: six bounds below {LIMIT}. The written reduction gives A(16,7) <= {result.rounded}."
-    )
+    for n in (16, 17, 18):
+        print(f"RESULT: the written reduction gives A({n},7) <= {result.rounded(n)}.")
     return 0
 
 

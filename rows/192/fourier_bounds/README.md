@@ -13,7 +13,10 @@ required singleton sum $85/32$.
 
 The [sixteen-variable follow-up](sixteen/PROOF.md) eliminates that value
 by proving $A(16,7)\le 21/8$. It uses one linear identity and five
-quadratic certificates. [Its README](sixteen/README.md) gives the
+quadratic certificates. [Two more certificates](sixteen/PROOF.md#6-two-larger-cubes)
+give $A(17,7)\le43/16$ and $A(18,7)\le11/4$. At seventeen signs, a
+violation would give an odd function with singleton sum $170/64$ or
+$172/64$. [The degree-seven README](sixteen/README.md) gives the
 additional file format, checks and negative controls.
 
 The [eighteen-variable check](eighteen/PROOF.md) proves

@@ -1,4 +1,4 @@
-# A degree-seven bound on sixteen signs
+# Degree-seven bounds on sixteen to eighteen signs
 
 Alexander Richard Towell, with substantial assistance from OpenAI Codex (Shannon)
 
@@ -24,6 +24,11 @@ Since $(21/8)^2=441/64<7$, for every nonconstant Boolean function on
 $\sum_i|a_{\{i\}}|\le\sqrt{\deg f}$ with equality precisely for $f=\pm x_i$.
 This consequence uses the previous bounds for the other degrees. The proof
 of the theorem here is self-contained.
+
+**Larger cubes.** The same method gives
+$A(17,7)\le 43/16$ and $A(18,7)\le11/4$. The new estimates
+are proved in Section 6. These two dimensions still allow a strict
+violation in degree seven.
 
 ## 1. Why a strict upper bound of 85/32 suffices
 
@@ -316,3 +321,34 @@ union, with the rest running between the two differences. Each pair has
 two orders. This gives the matrices of $2(n)_{2r}\mathcal Q$ on the
 probe spaces. Fraction-free elimination verifies their positive leading
 principal minors. The two implementations agree on every upper bound.
+
+## 6. Two larger cubes
+
+Write $A(n,d)$ for the largest absolute singleton sum at degree at most
+$d$. Section 1 applies unchanged to both $n=17$ and $n=18$. For each
+dimension consider **every** odd function of degree at most seven.
+Use levels $1,3,5,7$ and $J(p)=L(p)$ in Sections 3–5. The list of
+conditions is empty. No endpoint, singleton-layer or pair-layer value
+is prescribed, and no split into cases is needed.
+
+| File | $n$ | Upper bound before rounding | Strict threshold | Upper bound on $A(n,7)$ |
+| --- | ---: | ---: | ---: | ---: |
+| `odd_17.json` | 17 | $2700796561/10^9$ | $87/32$ | $43/16$ |
+| `odd_18.json` | 18 | $3469243/1250000$ | $89/32$ | $11/4$ |
+
+For each row the homogeneous sum of squares uses all eight ranks.
+In the seventeen-sign row, the six triples, two Fourier terms and
+two finite differences have nonnegative integer multipliers. The
+eighteen-sign row uses five triples, one Fourier term and one finite
+difference. The exact arithmetic checks the equality of all
+coefficient classes and positivity as before. Thus each unrounded
+bound holds on the whole odd subspace restricted to Boolean outputs.
+The $1/32$ grid for an odd maximizer gives the last column.
+
+In particular, $169^2<7\cdot64^2<170^2$ and $64\cdot43/16=172$.
+On seventeen signs a violation of the square-root bound in degree
+seven must have absolute singleton sum in
+$\{170/64,171/64,172/64\}$. If any such example exists then an
+odd one exists with sum $170/64$ or $172/64$. The middle value
+is left in the general list since an arbitrary witness need not
+have mean zero. These are necessary conditions only.

@@ -15,8 +15,9 @@ from probes import probe
 class BoundsTest(unittest.TestCase):
     def test_full_replay_and_strict_rejection(self) -> None:
         result = replay()
-        self.assertEqual(result.rounded, Fraction(21, 8))
-        self.assertEqual(len(result.bounds), 5)
+        for n, units in ((16, 84), (17, 86), (18, 88)):
+            self.assertEqual(result.rounded(n), Fraction(units, 32))
+        self.assertEqual(len(result.bounds), 7)
         for control in Control:
             if control is not Control.NONE:
                 with self.subTest(control=control), self.assertRaises(Invalid):
@@ -36,6 +37,14 @@ class BoundsTest(unittest.TestCase):
         for check in (match, probe):
             with self.subTest(check=check), self.assertRaises(Invalid):
                 check(corrupt)
+
+    def test_unrestricted_odd_cube_cannot_assume_an_endpoint(self) -> None:
+        certificate = Case.ODD_17.read()
+        conditional = replace(
+            certificate, conditions=Case.NEGATIVE_PAIR.read().conditions
+        )
+        with self.assertRaises(ValueError):
+            match(conditional)
 
     def test_slice_needs_both_endpoints(self) -> None:
         c = Case.SLICE_POSITIVE_PAIRS.read()

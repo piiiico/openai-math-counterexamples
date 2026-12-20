@@ -1,4 +1,4 @@
-# Family 192 · The remaining degree on sixteen signs
+# Family 192 · Degree seven on sixteen to eighteen signs
 
 **Every Boolean function of degree at most seven on sixteen signs has
 absolute singleton Fourier sum at most $21/8$.** This excludes the
@@ -13,6 +13,12 @@ and bound an integer finite difference on a face. These inequalities
 improve the rational upper bound enough to use the $1/32$ grid for an
 odd maximizer.
 
+[Two more certificates](PROOF.md#6-two-larger-cubes) give
+$A(17,7)\le 43/16$ and $A(18,7)\le 11/4$.
+At seventeen signs the only possible violating values of the absolute
+singleton sum are $170/64,171/64,172/64$. To decide existence one can
+restrict attention to odd functions and the two endpoints of this list.
+
 ## Replay
 
 From this directory, with Python 3.10 or later and the standard library
@@ -24,9 +30,9 @@ python3 -O check16.py --negative-control loose-slack  # must exit 1
 sh reproduce.sh
 ```
 
-The first command checks the linear identity and all five quadratic
+The first command checks the linear identity and all seven quadratic
 certificates. The [expected output](output.txt) has SHA-256
-`cc1b8c96dd60b632e3ab5bad47840a3b05bd5a5883a710494a8c5599a8582683`.
+`c56083e439cbd7f16021241b1a763b6ed24f9850a07be96278232784eb835cb0`.
 The shell script compares the output, runs the tests and checks five
 deliberate errors in normal and optimized Python.
 
@@ -39,7 +45,8 @@ deliberate errors in normal and optimized Python.
 | `loose-slack` | Add enough slack that the matrices stay positive but the conclusion fails. |
 
 `cases.py` specifies the hypotheses, dimensions, allowed levels and
-threshold independently of the JSON files. Each file uses scale $10^7$.
+thresholds independently of the JSON files. The seventeen-input file uses
+scale $10^9$ and the others use $10^7$.
 `matching.py` reconstructs the full sum of squares by exact permutation
 class sums. `probes.py` checks paired differences by a second computation.
 Both use the same parser and certificates. The proof of the reduction is
