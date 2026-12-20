@@ -21,6 +21,16 @@ $A(18,6)\le39/16$ and $A(18,9)\le3$. Only degree seven remains
 for a strict violation on seventeen or eighteen variables. Equality
 at degree nine is undecided. [Replay details](eighteen/README.md).
 
+## A finite gain with three triples
+
+The [observation supplement](observations/README.md) checks the
+different question of how much variance a partition retains.
+On nine signs, reporting one of three labels gives $81/16$ at cost
+five. The sharp unrestricted values at this cost are $36/7$ on nine
+signs and $11/2$ on ten. The Boolean readouts still satisfy the
+square-root bound. This is a one-step gain. Iteration is outside
+the check.
+
 ## Replay
 
 Run from this directory with Python 3.10 or later (tested on 3.13.15).
@@ -30,14 +40,15 @@ Only the standard library is needed.
 python3 check.py
 python3 sixteen/check16.py
 python3 eighteen/check18.py
+python3 observations/check_observations.py
 python3 -O check.py --negative-control omit-energy  # must exit 1
 sh reproduce.sh
 ```
 
 The [first output](output.txt) has SHA-256
 `44a11160a2ead557066274f256213e878e88aeabab38a9a63849d84d411f70bf`.
-The shell script checks all three packets. It compares outputs byte for byte,
-runs the tests and checks five deliberate errors per packet under normal
+The shell script checks all four packets. It compares outputs byte for byte,
+runs the tests and checks each packet’s negative controls under normal
 Python and `-O`. The first five are listed below.
 
 - `negative-weight` makes a multiplier of a Boolean inequality negative.
