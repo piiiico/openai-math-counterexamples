@@ -1,18 +1,21 @@
 # Family 192 · Sharp low-degree singleton sums
 
-**A witness to the source inequality for $C\ge1$ needs at least 16
-variables and degree at least six.** For every nonconstant Boolean function
-on at most 15 signs, the sum of the absolute singleton Fourier coefficients
-is at most the square root of the real degree. Only signed dictators attain
-equality. Among functions of degree at most four the sharp bound in any
-dimension is $7/4$, attained on seven variables. For degree at most five it
-is $17/8$, attained on ten. [The proof](PROOF.md) gives the exact smaller
-values in every dimension below these thresholds.
+**A witness to the source inequality for $C\ge1$ needs at least 17
+variables and degree at least six.** On at most sixteen inputs the
+square-root bound holds with equality in the absolute version precisely
+for signed dictators. The family remains `not-explicit`.
 
-At 16 variables a strict violation would require degree seven and singleton
-sum $85/32$, giving squared ratio $7225/7168$. This packet leaves that
-case open. It supplies no violating function. The family remains
-`not-explicit`.
+The [first proof](PROOF.md) gives sharp bounds $7/4$ and $17/8$ at
+degree caps four and five in arbitrary dimension. It settles the
+square-root bound through fifteen inputs and reduces dimensions sixteen
+and seventeen to degree seven. On sixteen inputs a violation would have
+required singleton sum $85/32$.
+
+The [sixteen-variable follow-up](sixteen/PROOF.md) eliminates that value
+by proving $A(16,7)\le 21/8$. It uses one linear identity and five
+quadratic certificates. [Its README](sixteen/README.md) gives the
+additional file format, checks and negative controls. Dimension seventeen
+at degree seven remains undecided here.
 
 ## Replay
 
@@ -21,14 +24,16 @@ Only the standard library is needed.
 
 ```sh
 python3 check.py
+python3 sixteen/check16.py
 python3 -O check.py --negative-control omit-energy  # must exit 1
 sh reproduce.sh
 ```
 
-The [expected output](output.txt) has SHA-256
+The [first output](output.txt) has SHA-256
 `44a11160a2ead557066274f256213e878e88aeabab38a9a63849d84d411f70bf`.
-The shell command compares the output byte for byte, runs the unit tests
-and checks all five deliberate errors under both normal Python and `-O`.
+The shell script checks both packets. It compares outputs byte for byte,
+runs the tests and checks five deliberate errors per packet under normal
+Python and `-O`. The first five are listed below.
 
 - `negative-weight` makes a multiplier of a Boolean inequality negative.
 - `omit-energy` drops the degree-three integrality term from the degree-five
@@ -41,7 +46,7 @@ and checks all five deliberate errors under both normal Python and `-O`.
 One test also changes the intersection of two masks without changing their
 sizes. Both quadratic checks reject the resulting file.
 
-## Evidence and scope
+## First packet evidence and scope
 
 `check.py` evaluates 11 rational linear estimates, checks all three Boolean
 examples by a full Walsh transform, and performs the finite comparisons and

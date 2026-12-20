@@ -23,3 +23,4 @@ for flag in "" -O; do
 done
 cat "$tmp/report"
 echo "Both modes passed, including all negative controls."
+sh sixteen/reproduce.sh

@@ -1,0 +1,7 @@
+positive origin   34867/13200
+positive_pairs   5311751/2000000   all 8 blocks positive in both checks
+negative_pair   1592588341/600000000   all 8 blocks positive in both checks
+two_singles   106120609/40000000   all 8 blocks positive in both checks
+slice_positive_pairs   415011/156250   all 8 blocks positive in both checks
+slice_negative_pair   174299579/65625000   all 8 blocks positive in both checks
+RESULT: six bounds below 85/32. The written reduction gives A(16,7) <= 21/8.
