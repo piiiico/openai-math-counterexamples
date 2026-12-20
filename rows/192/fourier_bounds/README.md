@@ -14,8 +14,12 @@ required singleton sum $85/32$.
 The [sixteen-variable follow-up](sixteen/PROOF.md) eliminates that value
 by proving $A(16,7)\le 21/8$. It uses one linear identity and five
 quadratic certificates. [Its README](sixteen/README.md) gives the
-additional file format, checks and negative controls. Dimension seventeen
-at degree seven remains undecided here.
+additional file format, checks and negative controls.
+
+The [eighteen-variable check](eighteen/PROOF.md) proves
+$A(18,6)\le39/16$ and $A(18,9)\le3$. Only degree seven remains
+for a strict violation on seventeen or eighteen variables. Equality
+at degree nine is undecided. [Replay details](eighteen/README.md).
 
 ## Replay
 
@@ -25,13 +29,14 @@ Only the standard library is needed.
 ```sh
 python3 check.py
 python3 sixteen/check16.py
+python3 eighteen/check18.py
 python3 -O check.py --negative-control omit-energy  # must exit 1
 sh reproduce.sh
 ```
 
 The [first output](output.txt) has SHA-256
 `44a11160a2ead557066274f256213e878e88aeabab38a9a63849d84d411f70bf`.
-The shell script checks both packets. It compares outputs byte for byte,
+The shell script checks all three packets. It compares outputs byte for byte,
 runs the tests and checks five deliberate errors per packet under normal
 Python and `-O`. The first five are listed below.
 
