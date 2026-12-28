@@ -78,10 +78,15 @@ bash reproduce_kernel.sh
 
 Set `FAMILY156_LEAN_ENV` to reuse a Lake environment with those pins.
 The build generates the Lean data from the saved certificate and starts
-with a fresh output directory. Allow time and memory for the proof.
-The trace check took about four and a half minutes with a 17 GB peak.
-The clause checks took about eleven minutes with an 8 GB peak when run
-as separate blocks in one Lean process.
+with a fresh output directory. Clauses, hints, variables, and base rules
+are indexed with balanced binary tries (`BinTrie`), the trace check is
+grouped into 13 ten-step blocks, and the 1,126 base-clause checks are
+split across six separate Lean processes (`ReducedBaseChecks0` through
+`ReducedBaseChecks5`). On Lean 4.33.1, the trace check took about 42
+seconds with a 0.90 GB peak (down from 16.9 GB), and each base-check
+chunk stayed under 7.0 GB max RSS (below `CycleMask`'s Mathlib-loaded
+baseline), totaling about 4.2 minutes across all six chunks and the
+combiner.
 
 ## Kernel proof and scope
 

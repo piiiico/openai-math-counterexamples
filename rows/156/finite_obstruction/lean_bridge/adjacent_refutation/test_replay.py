@@ -117,7 +117,9 @@ def test_lean_generator_cli_writes_both_datasets(tmp_path, monkeypatch):
     binding = (tmp_path / "ReducedBindingData.lean").read_text()
     assert "def baseSize : Nat := 1126" in proof
     assert "def stepCount : Nat := 130" in proof
-    assert "def baseRules : Array Justification" in binding
+    assert "def baseRulesTrie : BinTrie (Justification)" in binding
+    for chunk in range(6):
+        assert (tmp_path / f"ReducedBaseChecks{chunk}.lean").exists()
     original_hashes = [hashlib.sha256(path.read_bytes()).digest() for path in sorted(tmp_path.iterdir())]
     main()
     assert original_hashes == [
