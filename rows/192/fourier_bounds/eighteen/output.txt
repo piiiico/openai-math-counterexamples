@@ -1,0 +1,7 @@
+degree 6   249973/100000   grid 39/16   7 positive blocks, 155 entries agree
+degree 9   30077889/10000000   grid 3   10 positive blocks, 121 entries agree
+degrees 8..8   865/308   square below 8
+degrees 10..10   1195/396   square below 10
+degrees 11..12   2169/704   square below 11
+degrees 13..18   109395/32768   square below 13
+RESULT: through 18 signs, no strict violation in degrees 6 or 8..18.

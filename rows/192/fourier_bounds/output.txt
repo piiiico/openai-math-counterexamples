@@ -1,0 +1,9 @@
+11 exact linear bounds
+n=13 d=5   C=22436738931/10000000000   grid upper=17/8   45 triangles   6 positive blocks in both checks
+n=17 d=6   C=3089601267/1250000000   grid upper=39/16   15 triangles   7 positive blocks in both checks
+n=16 d=7   C=1337944107/500000000   grid upper=85/32   37 triangles   8 positive blocks in both checks
+n=7 d=4   attained=7/4
+n=9 d=5   attained=2
+n=10 d=5   attained=17/8
+degree-five extension   candidate n=17   0 surviving edge values
+RESULT: exact arithmetic agrees with the written bounds. Row 192 remains not-explicit.
