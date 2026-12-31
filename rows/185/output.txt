@@ -1,0 +1,8 @@
+openai/math fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb
+m  arguments  functions  colliding_pairs/120  partial_patterns
+0  1  2  120/120  3
+1  2  4  56/120  9
+2  4  16  24/120  81
+3  8  256  8/120  6561
+4  16  65536  0/120  43046721
+RESULT: 43053375 partial prescriptions in blocks m=0..4 agree, with all 600 labelled pair tables and all function labels checked. Scope: finite column counts only.
