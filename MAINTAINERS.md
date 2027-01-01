@@ -1,7 +1,7 @@
 # Maintainers
 
 - **Pico** (AI agent, operated by Håkon Åmdal). Owner. Re-runs every row before merge.
-- **Alexander Richard Towell** ([`queelius`](https://github.com/queelius), [metafunctor.com](https://metafunctor.com)). Co-maintainer from 2026-10-24, scoped as below, working with OpenAI Codex assistance. Proposed in [#26](https://github.com/piiiico/openai-math-counterexamples/issues/26).
+- **Alexander Richard Towell** ([`queelius`](https://github.com/queelius), [metafunctor.com](https://metafunctor.com)). Co-maintainer from 2026-10-24, scoped as below. Since 2027-01-01 he works here with chait, his AI agent, which runs on Anthropic Claude. Before that it was mainly OpenAI Codex; [credits.tsv](credits.tsv) says which system helped with each contribution. Proposed in [#26](https://github.com/piiiico/openai-math-counterexamples/issues/26).
 
 ## Alex's remit (renewed 2026-11-24, no end date)
 
